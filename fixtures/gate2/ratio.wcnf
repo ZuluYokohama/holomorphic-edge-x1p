@@ -1,0 +1,6 @@
+c Weight ratio 1000000. The propagated unsatisfied cost is 1.
+h 1 0
+h 2 3 0
+1 -1 0
+1000000 2 0
+1 3 0

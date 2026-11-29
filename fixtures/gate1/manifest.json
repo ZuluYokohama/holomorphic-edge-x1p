@@ -1,0 +1,225 @@
+{
+  "cases": [
+    {
+      "bytes": 409,
+      "family": "planted",
+      "feasible_assignments": 1728,
+      "file": "case-01.wcnf",
+      "id": "case-01",
+      "optimum": "18446744073709551625",
+      "seed": "11033410848805575865",
+      "sha256": "c5eea528aac92a4d8870f43a107782e809de156ecc55e8de904df84794eed066",
+      "variables": 14
+    },
+    {
+      "bytes": 362,
+      "family": "clustered",
+      "feasible_assignments": 24,
+      "file": "case-02.wcnf",
+      "id": "case-02",
+      "optimum": "18446744073709551763",
+      "seed": "13949308806455146069",
+      "sha256": "5d9ab1d21bfe20f983a83d8ad09bcc33bdccf9d2849867823ca4410d095f516b",
+      "variables": 9
+    },
+    {
+      "bytes": 460,
+      "family": "sparse",
+      "feasible_assignments": 4320,
+      "file": "case-03.wcnf",
+      "id": "case-03",
+      "optimum": "18446744073709551655",
+      "seed": "10256575550193281343",
+      "sha256": "cadee07e7448511b43b961e082d69b9d1e534209c3cb627e645f3e4fd84ba95b",
+      "variables": 16
+    },
+    {
+      "bytes": 391,
+      "family": "mixed",
+      "feasible_assignments": 96,
+      "file": "case-04.wcnf",
+      "id": "case-04",
+      "optimum": "18446744073709551627",
+      "seed": "16166041004783022887",
+      "sha256": "fc2a473eaa5b0239260c7701b60c370dd26e0bfcb6c8aeeb1daa5f32c7832bba",
+      "variables": 11
+    },
+    {
+      "bytes": 421,
+      "family": "planted",
+      "feasible_assignments": 512,
+      "file": "case-05.wcnf",
+      "id": "case-05",
+      "optimum": "18446744073709551639",
+      "seed": "8249150655014309586",
+      "sha256": "e50fc08cf6a5b03829a451107bac08405a57490c05eb77cb3dbf8b465b356ffc",
+      "variables": 12
+    },
+    {
+      "bytes": 481,
+      "family": "clustered",
+      "feasible_assignments": 6400,
+      "file": "case-06.wcnf",
+      "id": "case-06",
+      "optimum": "18446744073709551630",
+      "seed": "17492140203846606663",
+      "sha256": "d4e9801d36aa644273e80dc410f2644fc789251e8628e1e5ff7a65ffb9f2b4f4",
+      "variables": 16
+    },
+    {
+      "bytes": 365,
+      "family": "sparse",
+      "feasible_assignments": 48,
+      "file": "case-07.wcnf",
+      "id": "case-07",
+      "optimum": "18446744073709617182",
+      "seed": "15253653150012258730",
+      "sha256": "5b78b2f20173a289a8a04a26cfdd043639b596a51c9cf14737e1175a562fbe18",
+      "variables": 9
+    },
+    {
+      "bytes": 495,
+      "family": "mixed",
+      "feasible_assignments": 1440,
+      "file": "case-08.wcnf",
+      "id": "case-08",
+      "optimum": "18446744073709551630",
+      "seed": "12294683293900337153",
+      "sha256": "700185245a857ff1893b3d84f2e2b01d51781e24a00d4186d17f262cdebdd041",
+      "variables": 15
+    },
+    {
+      "bytes": 402,
+      "family": "planted",
+      "feasible_assignments": 256,
+      "file": "case-09.wcnf",
+      "id": "case-09",
+      "optimum": "18446744073709551646",
+      "seed": "9566149865144536051",
+      "sha256": "fd2dbffbf114d4524688f31e6645696d2867e5d67cd131473adbb679f13d833a",
+      "variables": 11
+    },
+    {
+      "bytes": 392,
+      "family": "clustered",
+      "feasible_assignments": 288,
+      "file": "case-10.wcnf",
+      "id": "case-10",
+      "optimum": "18446744073709551760",
+      "seed": "11360257844614230433",
+      "sha256": "4cbaf61fa93d0884c3728c7319effd795fcc4f334bd257d6dbcddb2ae30fef55",
+      "variables": 12
+    },
+    {
+      "bytes": 451,
+      "family": "sparse",
+      "feasible_assignments": 2400,
+      "file": "case-11.wcnf",
+      "id": "case-11",
+      "optimum": "18446744073709617182",
+      "seed": "8715661284574434387",
+      "sha256": "2dce16bd153c5b325f38214c7e387a0072ddd7fffc41cbdb28b5d5a1dfd0ac15",
+      "variables": 15
+    },
+    {
+      "bytes": 377,
+      "family": "mixed",
+      "feasible_assignments": 28,
+      "file": "case-12.wcnf",
+      "id": "case-12",
+      "optimum": "18446744082299486396",
+      "seed": "8551240041035943640",
+      "sha256": "01d3197a8d30f1dcb033d0e6829561e801c7f65bac2162cc88bcdce0090b5c7a",
+      "variables": 9
+    },
+    {
+      "bytes": 434,
+      "family": "planted",
+      "feasible_assignments": 2304,
+      "file": "case-13.wcnf",
+      "id": "case-13",
+      "optimum": "18446744073709551657",
+      "seed": "2653583578695073930",
+      "sha256": "3f3ce9171cb2253291c90418bab9c631a33f6234ee8438cc8e900958e6af2c4b",
+      "variables": 14
+    },
+    {
+      "bytes": 395,
+      "family": "clustered",
+      "feasible_assignments": 208,
+      "file": "case-14.wcnf",
+      "id": "case-14",
+      "optimum": "18446744073709551666",
+      "seed": "8579008011143173065",
+      "sha256": "d266b23fab505b4fb6453bf7152f4487f4030e13f4e1d3324550460f149010cf",
+      "variables": 11
+    },
+    {
+      "bytes": 410,
+      "family": "sparse",
+      "feasible_assignments": 336,
+      "file": "case-15.wcnf",
+      "id": "case-15",
+      "optimum": "18446744073709551639",
+      "seed": "10354030106655198892",
+      "sha256": "6a985987fe3f2e28a800c0ea0ff6e6de3cef9b8e28a30731cdf8991130822feb",
+      "variables": 12
+    },
+    {
+      "bytes": 429,
+      "family": "mixed",
+      "feasible_assignments": 640,
+      "file": "case-16.wcnf",
+      "id": "case-16",
+      "optimum": "18446744073709551651",
+      "seed": "14340039628861484214",
+      "sha256": "2fffdeecfa6b63cb11eb34988b89b77088946e6fb889f68b70477cba0df8c2c2",
+      "variables": 14
+    },
+    {
+      "bytes": 335,
+      "family": "planted",
+      "feasible_assignments": 48,
+      "file": "case-17.wcnf",
+      "id": "case-17",
+      "optimum": "18446744073709551641",
+      "seed": "4609761784177030226",
+      "sha256": "1b582c9dfa773e1b76d5adf81545ccb8cd6ec55466cae16a729ab4b74d4b8bca",
+      "variables": 9
+    },
+    {
+      "bytes": 453,
+      "family": "clustered",
+      "feasible_assignments": 5760,
+      "file": "case-18.wcnf",
+      "id": "case-18",
+      "optimum": "18446744073709551640",
+      "seed": "561098736035425138",
+      "sha256": "6ad15dccfb3f6a6bf5adb2aff4ad54d2274e80cdbc27146b43ddac2133538122",
+      "variables": 16
+    },
+    {
+      "bytes": 391,
+      "family": "sparse",
+      "feasible_assignments": 120,
+      "file": "case-19.wcnf",
+      "id": "case-19",
+      "optimum": "18446744073709551690",
+      "seed": "4448570689556229055",
+      "sha256": "33f449ca07f3a2a95111e7cb9d0bbd666a494a03b22df8e737d446962afdc52d",
+      "variables": 11
+    },
+    {
+      "bytes": 419,
+      "family": "mixed",
+      "feasible_assignments": 264,
+      "file": "case-20.wcnf",
+      "id": "case-20",
+      "optimum": "18446744073709551660",
+      "seed": "17819805152538093488",
+      "sha256": "3ad9ce453d686086ca3c3d8bb3532d3d6162224c764f6d4f1427386ae762b468",
+      "variables": 12
+    }
+  ],
+  "schema": "hhx-edge-x1p-pilot.v1"
+}

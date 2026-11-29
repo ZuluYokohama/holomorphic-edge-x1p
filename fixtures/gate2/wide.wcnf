@@ -1,0 +1,12 @@
+c All models exceed two-to-the-sixty-four after hard-UP.
+h 1 0
+h -1 2 0
+h 3 4 5 0
+18446744073709551615 -1 0
+7 -2 0
+119 3 0
+121 -3 0
+123 4 0
+125 -4 0
+127 5 0
+129 -5 0

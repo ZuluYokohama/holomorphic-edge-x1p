@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holomorphic Edge X1P</title>
+<meta name="description" content="Heterogeneous weighted partial MaxSAT on a consumer Snapdragon X laptop: Oryon CPU, Adreno GPU and Hexagon NPU, with machine-checked evidence for every result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1b1d21; --muted:#5d636e; --line:#dcd8cf;
+  --a:#5b6372; --b:#c2562f; --c:#1f7a6d; --d:#6a4fb3; --accent:#1f7a6d; --chip:#ece8df;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1113; --surface:#171a1d; --ink:#e9e7e2; --muted:#9aa0a8; --line:#2a2f35;
+  --a:#9aa3b2; --b:#e77b52; --c:#3fb8a5; --d:#a48af0; --accent:#3fb8a5; --chip:#20252a;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1113; --surface:#171a1d; --ink:#e9e7e2; --muted:#9aa0a8; --line:#2a2f35;
+  --a:#9aa3b2; --b:#e77b52; --c:#3fb8a5; --d:#a48af0; --accent:#3fb8a5; --chip:#20252a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+a{color:var(--accent)}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+header.top .mark{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+header.top nav a{margin-left:18px;font-size:14px;color:var(--muted);text-decoration:none}
+header.top nav a:hover{color:var(--ink)}
+@media(max-width:640px){header.top nav{display:none}}
+.hero{padding:72px 0 48px}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,7vw,76px);line-height:1.02;margin:0 0 20px;letter-spacing:-.01em}
+.hero p.lede{font-size:clamp(17px,2.2vw,20px);max-width:720px;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-family:"IBM Plex Mono",monospace}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:40px 0 0}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);padding:20px}
+.stat .v{font-family:"Instrument Serif",serif;font-size:42px;line-height:1}
+.stat .k{font-size:13px;color:var(--muted);margin-top:8px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(30px,4vw,42px);margin:0 0 8px;line-height:1.1}
+section .sub{color:var(--muted);max-width:720px;margin:0 0 32px}
+.grid3{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:800px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.card .role{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;overflow:hidden}
+.chartbox h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.chartbox .note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.two{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+svg text{fill:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:11px}
+svg .lbl{fill:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{text-align:left;}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.tbl th{font-weight:500;text-align:center;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tblwrap{overflow-x:auto}
+.heat td.h{font-family:"IBM Plex Mono",monospace;text-align:center;border-radius:4px}
+.gates{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:800px){.gates{grid-template-columns:repeat(5,1fr)}}
+.gate{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:16px;position:relative}
+.gate .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.gate .s{position:absolute;top:14px;right:14px;font-size:11px;font-family:"IBM Plex Mono",monospace;padding:2px 8px;border-radius:999px}
+.gate .s.pass{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.gate .s.pend{background:var(--chip);color:var(--muted)}
+.gate h4{margin:8px 0 6px;font-size:15px}
+.gate p{margin:0;font-size:13px;color:var(--muted)}
+.limits li{margin-bottom:10px}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:13px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.toggle{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;font:12px "IBM Plex Mono",monospace;cursor:pointer;margin-left:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="mark">Holomorphic Edge · X1P</div>
+  <nav><a href="#silicon">Silicon</a><a href="#results">Results</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="#reproduce">Reproduce</a><button class="toggle" id="theme">theme</button></nav>
+</header>
+
+<div class="hero">
+  <h1>Three processors, one optimization problem, and a receipt for every answer.</h1>
+  <p class="lede">A native Windows ARM64 weighted partial MaxSAT solver that runs the Oryon CPU, Adreno GPU and Hexagon NPU of a consumer Snapdragon X laptop together. A separate verifier program checks every reported answer, and every run is signed into a tamper-evident log.</p>
+  <div class="chips"><span class="chip">C11 · MSVC /W4 /WX</span><span class="chip">ARM64 NEON FP64</span><span class="chip">OpenCL · Adreno X1-45</span><span class="chip">QNN · Hexagon v73</span><span class="chip">CDCL + branch-and-bound</span><span class="chip">HMAC-SHA256 receipts</span></div>
+  <div class="stats">
+    <div class="stat"><div class="v">768</div><div class="k">trials in the study, interrupted and resumed on purpose</div></div>
+    <div class="stat"><div class="v">0.996</div><div class="k">mean verified score, CPU + GPU at 30 s (CPU alone: 0.943)</div></div>
+    <div class="stat"><div class="v">5,329</div><div class="k">answers independently re-verified, with energy measured</div></div>
+    <div class="stat"><div class="v">4 / 5</div><div class="k">evidence gates passed; Gate 4 is pending</div></div>
+  </div>
+</div>
+
+<section id="silicon">
+  <h2>What each processor does</h2>
+  <p class="sub">The reference machine is an ASUS Zenbook A14 with a Snapdragon X Plus X1P-42-100. The CPU search starts immediately and never waits on the accelerators. Each side passes only answers that have already been verified.</p>
+  <div class="grid3">
+    <div class="card"><div class="role">Exact search</div><h3>Oryon CPU</h3><p>A complete solver: watched literals, clause learning, a VSIDS heap, phase saving and exact branch-and-bound. Costs use 128-bit integer arithmetic, so large weights never round.</p></div>
+    <div class="card"><div class="role">Parallel local search</div><h3>Adreno GPU</h3><p>Hundreds of independent search chains in OpenCL with deterministic seeding. A test checks that splitting a batch gives bit-identical results to running it whole. The GPU's best answers feed the CPU's search and the CPU's feed back.</p></div>
+    <div class="card"><div class="role">Numerical guidance</div><h3>Hexagon NPU</h3><p>FP16 matrix multiplication on scaled linear systems. Results are unscaled and refined in FP64 on the CPU and checked against the original system. If the system is badly conditioned, it falls back to an explicit Jacobi solver.</p></div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <p class="sub">Gate 3 study: 96 generated instances in four problem families, four arms, and 10 s and 30 s deadlines. The score is the verified cost relative to the best cost any arm found for that case (1.0 = matched the best).</p>
+  <div class="legend">
+    <span><i style="background:var(--a)"></i>A · CPU only</span>
+    <span><i style="background:var(--b)"></i>B · GPU only</span>
+    <span><i style="background:var(--c)"></i>C · CPU + GPU sharing answers</span>
+    <span><i style="background:var(--d)"></i>D · C + NPU guidance</span>
+  </div>
+  <div class="two">
+    <div class="chartbox"><h3>Mean verified score</h3><p class="note">All 96 cases per bar.</p><svg id="score" viewBox="0 0 460 260" width="100%" role="img" aria-label="Mean verified score by arm and deadline"></svg></div>
+    <div class="chartbox"><h3>Energy per verified answer, hard tier</h3><p class="note">Joules from the SYS power rail, 30 s deadline, covered trials only.</p><svg id="energy" viewBox="0 0 460 260" width="100%" role="img" aria-label="Joules per verified answer by arm"></svg></div>
+  </div>
+  <div class="chartbox" style="margin-top:16px">
+    <h3>Score by problem family, 30 s</h3>
+    <p class="note">Sharing answers between CPU and GPU (C) helps most on F3 coalition hypergraphs, where the CPU alone stalls at 0.87.</p>
+    <div class="tblwrap"><table class="tbl heat" id="heat"></table></div>
+  </div>
+  <div class="chartbox" style="margin-top:16px">
+    <h3>Time to first verified answer, all cases, 30 s</h3>
+    <p class="note">Kaplan–Meier median, where runs that never found an answer count as censored. The CPU is fastest to a first answer because the accelerators take time to start. Across all paired comparisons, the CPU won 420 of 576 on time.</p>
+    <svg id="ttff" viewBox="0 0 900 150" width="100%" role="img" aria-label="Median time to first feasible answer by arm"></svg>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>The evidence pipeline</h2>
+  <p class="sub">Gates run in order, and each one needs a signed pass from the gate before it. Each receipt records hashes of the source, syntax tree, hardware, executables and raw evidence. An offline replay recomputes every gate's pass criteria and checks the authenticated chain head without running the hardware again.</p>
+  <div class="gates">
+    <div class="gate"><span class="s pass">pass</span><div class="n">Gate 0</div><h4>Native build</h4><p>Exact 128-bit cost, 24+ rejection controls, UNSAT and wide-weight optima checked by enumeration, NEON residual &lt; 1e-12, live probes of the GPU and NPU.</p></div>
+    <div class="gate"><span class="s pass">pass</span><div class="n">Gate 1</div><h4>Concurrent pilot</h4><p>240 / 240 runs: 20 frozen cases, 3 deadlines, 4 arms. Paired seeds, alternating order, and a complete list of every run the CPU alone won.</p></div>
+    <div class="gate"><span class="s pass">pass</span><div class="n">Gate 2</div><h4>GPU determinism</h4><p>20 / 20 live trials and 10 bit-exact pairs: whole batch of 192 vs. 3 × 64 slices, and 229 vs. 3 × 64 + 37.</p></div>
+    <div class="gate"><span class="s pass">pass</span><div class="n">Gate 3</div><h4>Resumable study</h4><p>768 trials with a deliberate mid-study interrupt and resume. Wilson intervals, censored timing statistics, scores and energy.</p></div>
+    <div class="gate"><span class="s pend">pending</span><div class="n">Gate 4</div><h4>Three-processor numerics</h4><p>27 matched systems: NPU Schur, GPU Schur and NEON Jacobi, with QNN profiles and cold and warm timings.</p></div>
+  </div>
+  <p style="margin-top:24px;font-size:14px;color:var(--muted)">Evidence from the scored run is in <a href="https://github.com/ZuluYokohama/holomorphic-edge-x1p/tree/main/evidence/run-20261129T090436Z-3d7f4c27">evidence/</a>: cohort, comparison, energy and telemetry tables plus the receipt chain. The full write-up is <a href="https://github.com/ZuluYokohama/holomorphic-edge-x1p/blob/main/PIPELINE_VERDICT.md">PIPELINE_VERDICT.md</a>.</p>
+</section>
+
+<section id="limits">
+  <h2>What this does not show yet</h2>
+  <p class="sub">These are stated here so nobody has to find them.</p>
+  <ul class="limits">
+    <li><strong>No outside baselines.</strong> The instances come from this project's own generator. It has not yet been compared with established MaxSAT solvers or the MaxSAT Evaluation benchmarks.</li>
+    <li><strong>One device.</strong> Every result comes from a single X1P-42-100 laptop.</li>
+    <li><strong>The NPU's contribution is unproven.</strong> Arm D does not beat Arm C, and the numerical comparison in Gate 4 has not run.</li>
+    <li><strong>The GPU only helps with the CPU.</strong> GPU-only search found answers in 65 of 96 cases, and none in the F1 family.</li>
+    <li><strong>Energy coverage is partial.</strong> 578 of 768 trials met the meter boundary checks. Direct EMI access was denied, so power comes from Windows performance counters (PDH).</li>
+  </ul>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce</h2>
+  <p class="sub">Requires a Windows ARM64 machine, VS 2022 ARM64 tools, a native Python 3.12, and a Qualcomm AI Runtime with the signed v73 files.</p>
+<pre>$python = Join-Path $env:APPDATA 'uv\python\cpython-3.12.13-windows-aarch64-none\python.exe'
+.\tools\gate0.ps1 -PythonExe $python -QnnRuntime 'C:\path\to\qairt-runtime' -ThroughGate1
+
+# exact CPU replay of any instance
+build\hx1p_cpu.exe instance.wcnf &gt; run.log
+build\hhx_wcnf_verify.exe instance.wcnf run.log   # 0 = valid, 42 = rejected</pre>
+  <p style="font-size:14px;color:var(--muted)">The full specification is <a href="https://github.com/ZuluYokohama/holomorphic-edge-x1p/blob/main/SPEC_HHX_WOA_V1.md">SPEC_HHX_WOA_V1.md</a>.</p>
+</section>
+
+<footer>Holomorphic Edge X1P · research workbench · results as of 29 Nov 2026</footer>
+</div>
+
+<script>
+const C={A:'var(--a)',B:'var(--b)',C:'var(--c)',D:'var(--d)'};
+const ns='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a={}){const t=el('text',Object.assign({x,y},a),p);t.textContent=s;return t}
+
+// grouped bars: score
+(function(){
+  const s=document.getElementById('score');
+  const d={A:[0.9086,0.9431],B:[0.4058,0.4403],C:[0.9587,0.996],D:[0.9535,0.9916]};
+  const L=40,T=12,W=400,H=200;
+  [0,0.25,0.5,0.75,1].forEach(v=>{const y=T+H-v*H;el('line',{x1:L,x2:L+W,y1:y,y2:y,stroke:'var(--line)'},s);txt(s,L-6,y+4,v.toFixed(2),{'text-anchor':'end'})});
+  const g=W/4;Object.keys(d).forEach((k,i)=>{
+    d[k].forEach((v,j)=>{const bw=30,x=L+i*g+g/2-bw-2+j*(bw+4),h=v*H;
+      el('rect',{x,y:T+H-h,width:bw,height:h,rx:3,fill:C[k],opacity:j?1:.5},s);
+      txt(s,x+bw/2,T+H-h-5,v.toFixed(3),{'text-anchor':'middle',class:'lbl'})});
+    txt(s,L+i*g+g/2,T+H+18,k+'  ·  10s / 30s',{'text-anchor':'middle'})});
+})();
+
+// energy bars
+(function(){
+  const s=document.getElementById('energy');
+  const d={A:15.21,B:168.4,C:16.43,D:16.13};
+  const L=40,T=12,W=400,H=200,max=180;
+  [0,60,120,180].forEach(v=>{const y=T+H-v/max*H;el('line',{x1:L,x2:L+W,y1:y,y2:y,stroke:'var(--line)'},s);txt(s,L-6,y+4,v,{'text-anchor':'end'})});
+  const g=W/4;Object.keys(d).forEach((k,i)=>{const v=d[k],bw=48,x=L+i*g+g/2-bw/2,h=v/max*H;
+    el('rect',{x,y:T+H-h,width:bw,height:h,rx:3,fill:C[k]},s);
+    txt(s,x+bw/2,T+H-h-5,v+' J',{'text-anchor':'middle',class:'lbl'});txt(s,x+bw/2,T+H+18,k,{'text-anchor':'middle'})});
+})();
+
+// heat table
+(function(){
+  const t=document.getElementById('heat');
+  const rows=[['F1 spectrum k-coloring',[0.9989,0,1,1]],['F2 hazard sensor',[0.915,0.9751,0.9994,0.9994]],['F3 coalition hypergraph',[0.8665,0.1079,0.9861,0.9792]],['F4 coupled separator',[0.9919,0.6784,0.9984,0.9879]]];
+  let h='<tr><th style="text-align:left">Family</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>';
+  rows.forEach(([n,v])=>{h+='<tr><td>'+n+'</td>'+v.map(x=>'<td class="h" style="background:color-mix(in srgb,var(--c) '+Math.round(x*55)+'%,transparent)">'+x.toFixed(3)+'</td>').join('')+'</tr>'});
+  t.innerHTML=h;
+})();
+
+// ttff dot plot (log scale)
+(function(){
+  const s=document.getElementById('ttff');
+  const d={A:0.1024,B:1.971,C:0.1029,D:0.1354};
+  const L=60,R=860,lo=Math.log10(0.05),hi=Math.log10(3);const X=v=>L+(Math.log10(v)-lo)/(hi-lo)*(R-L);
+  [0.05,0.1,0.25,0.5,1,2].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:10,y2:120,stroke:'var(--line)'},s);txt(s,X(v),138,v+' s',{'text-anchor':'middle'})});
+  Object.keys(d).forEach((k,i)=>{const y=22+i*26;txt(s,L-12,y+4,k,{'text-anchor':'end',class:'lbl'});
+    el('line',{x1:L,x2:X(d[k]),y1:y,y2:y,stroke:C[k],'stroke-width':2,opacity:.4},s);
+    el('circle',{cx:X(d[k]),cy:y,r:6,fill:C[k]},s);txt(s,X(d[k])+12,y+4,d[k]+' s',{class:'lbl'})});
+})();
+
+// theme toggle
+(function(){const r=document.documentElement,b=document.getElementById('theme');
+  try{const t=localStorage.getItem('hx-theme');if(t)r.dataset.theme=t}catch(e){}
+  b.onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('hx-theme',r.dataset.theme)}catch(e){}}})();
+</script>
+</body>
+</html>

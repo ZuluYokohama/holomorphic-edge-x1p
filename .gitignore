@@ -1,0 +1,9 @@
+/build/
+/mission_lab/runs/
+/__pycache__/
+**/__pycache__/
+*.pyc
+/MISSION_LAB.zip
+/.ruff_cache/
+*.exe
+*.obj

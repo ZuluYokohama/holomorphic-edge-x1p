@@ -1,0 +1,54 @@
+!IF "$(VSCMD_ARG_HOST_ARCH)" != "arm64" || "$(VSCMD_ARG_TGT_ARCH)" != "arm64"
+!ERROR Run NMAKE from the native ARM64 Visual C++ environment.
+!ENDIF
+
+CC=cl.exe
+LINKER=link.exe
+FLAGS=/nologo /std:c11 /W4 /WX /O2 /fp:strict /Iinclude
+LDFLAGS=/NOLOGO /MACHINE:ARM64 /INCREMENTAL:NO /Brepro
+WCNF=build\hx1p_types.obj build\hx1p_wcnf.obj
+CPU=$(WCNF) build\hx1p_oryon_cdcl_wmaxsat.obj
+
+all: build\hhx_wcnf_verify.exe build\hx1p_cpu.exe build\hx1p_cpu_selftest.exe build\hx1p_numeric_selftest.exe build\hx1p_probe_woa.exe
+
+gate1: all build\hx1p_gate1.exe
+
+gate2: build\hx1p_gate2.exe
+
+{src}.c{build}.obj:
+	$(CC) $(FLAGS) /c /Fo$@ $<
+
+build\hx1p_types.obj: include\hx1p_types.h
+build\hx1p_wcnf.obj build\hx1p_wcnf_io_verify.obj: include\hx1p_wcnf.h include\hx1p_types.h
+build\hx1p_oryon_cdcl_wmaxsat.obj build\hx1p_cpu_main.obj build\hx1p_cpu_selftest.obj: include\hx1p_cpu.h include\hx1p_wcnf.h include\hx1p_types.h
+build\hx1p_oryon_neon_ir.obj build\hx1p_numeric_selftest.obj: include\hx1p_numeric.h include\hx1p_types.h
+
+build\hx1p_probe_woa.obj: src\hx1p_probe_woa.c build\deps\qairt\headers-manifest.json
+	$(CC) $(FLAGS) /Ibuild\deps\qairt\include\QNN /c /Fo$@ src\hx1p_probe_woa.c
+
+build\hx1p_gate1_htp.obj: src\hx1p_gate1_htp.c include\hx1p_gate1_htp.h include\hx1p_numeric.h include\hx1p_types.h build\deps\qairt\headers-manifest.json
+	$(CC) $(FLAGS) /Ibuild\deps\qairt\include\QNN /c /Fo$@ src\hx1p_gate1_htp.c
+
+build\hx1p_gate1.obj build\hx1p_gate1_adreno.obj: include\hx1p_gate1_adreno.h include\hx1p_gate1_htp.h include\hx1p_cpu.h include\hx1p_wcnf.h include\hx1p_types.h
+build\hx1p_gate2.obj: include\hx1p_gate1_adreno.h include\hx1p_numeric.h include\hx1p_wcnf.h include\hx1p_types.h
+
+build\hhx_wcnf_verify.exe: $(WCNF) build\hx1p_wcnf_io_verify.obj
+	$(LINKER) $(LDFLAGS) /OUT:$@ $** psapi.lib
+
+build\hx1p_cpu.exe: $(CPU) build\hx1p_cpu_main.obj
+	$(LINKER) $(LDFLAGS) /OUT:$@ $**
+
+build\hx1p_cpu_selftest.exe: $(CPU) build\hx1p_cpu_selftest.obj
+	$(LINKER) $(LDFLAGS) /OUT:$@ $**
+
+build\hx1p_numeric_selftest.exe: build\hx1p_oryon_neon_ir.obj build\hx1p_numeric_selftest.obj
+	$(LINKER) $(LDFLAGS) /OUT:$@ $**
+
+build\hx1p_probe_woa.exe: build\hx1p_probe_woa.obj
+	$(LINKER) $(LDFLAGS) /OUT:$@ $** psapi.lib
+
+build\hx1p_gate1.exe: $(CPU) build\hx1p_gate1.obj build\hx1p_gate1_adreno.obj build\hx1p_gate1_htp.obj build\hx1p_oryon_neon_ir.obj
+	$(LINKER) $(LDFLAGS) /OUT:$@ $** psapi.lib
+
+build\hx1p_gate2.exe: $(WCNF) build\hx1p_gate2.obj build\hx1p_gate1_adreno.obj build\hx1p_oryon_neon_ir.obj
+	$(LINKER) $(LDFLAGS) /OUT:$@ $** psapi.lib

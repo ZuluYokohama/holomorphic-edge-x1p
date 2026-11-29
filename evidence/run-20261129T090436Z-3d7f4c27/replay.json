@@ -1,0 +1,1 @@
+{"algorithm":"HMAC-SHA256","count":8,"enrollment_sha256":"1801d5dd236f57746365ee910a5d89b0410dc252ea1885328ca76a0b2bdd8538","gate_states":["pass","pass","pass","pass","pending"],"head_sha256":"24f8dc63a11cc383ffcc84e77f8107d460a32d47552d3df98842e048d743917a","offline_replay":true,"schema":"jovin.hx1p.head.v1","verified":true}

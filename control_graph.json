@@ -1,0 +1,10 @@
+{
+  "schema": "hhx-edge-x1p-control.v1",
+  "gates": [
+    {"id": 0, "depends_on": [], "name": "Native build and anti-stub checks", "checks": ["wcnf", "cpu", "numeric", "hardware", "witness_roundtrip"]},
+    {"id": 1, "depends_on": [0], "name": "Concurrent pilot", "checks": ["paired_native_schedule", "cluster_affinity_qpc", "adreno_dispatch", "htp_fp16_cache_dcvs", "restricted_guidance", "independent_witness_replay", "shared_binary_identity"]},
+    {"id": 2, "depends_on": [1], "name": "Adreno dispatch determinism", "checks": ["strict_driver_build", "bit_exact_paired_dispatches", "stagnation_steps_32_40_48", "wide_cost_election", "guard_pages_and_canaries", "reverse_incumbent_regression", "independent_witness_replay"]},
+    {"id": 3, "depends_on": [2], "name": "Resumable production study", "checks": ["sealed_gate2_predecessor", "native_cpu_calibrated_corpus", "frozen_rotated_paired_schedule", "system_required_and_ecoqos", "sys_pulse_units_and_wrap", "stale_meter_exclusion", "nested_job_kill_on_close", "settle_and_ac_continuity", "slot_385_live_interrupt_and_resume", "durable_authenticated_unique_commits", "verified_witness_curves", "wilson_ttff_score_auc_and_energy", "all_paired_cpu_wins"]},
+    {"id": 4, "depends_on": [3], "name": "Tri-silicon numerical comparison"}
+  ]
+}
