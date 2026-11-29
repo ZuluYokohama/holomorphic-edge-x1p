@@ -1,0 +1,104 @@
+CC := gcc
+CFLAGS := -std=c11 -Wall -Wextra -Werror -O2 -ffp-contract=off \
+          -MMD -MP -I.deps/ubuntu/usr/include \
+          -Iinclude
+LDFLAGS := -lm -lpthread -ldl -l:libOpenCL.so.1
+
+WCNF := build/hx1p_types.o build/hx1p_wcnf.o
+CPU := $(WCNF) build/hx1p_oryon_cdcl_wmaxsat.o
+IR := build/hx1p_x86_avx2_ir.o
+SWARM := build/hx1p_gate1_swarm.o build/hx1p_opencl.o
+SCHUR := build/hx1p_gate1_fp16_schur.o
+
+.PHONY: all gate0 gate1 gate2 gate3 clean
+
+all: gate0 gate1 gate2 gate3
+
+gate0: build/hhx_wcnf_verify build/hx1p_cpu build/hx1p_cpu_selftest build/hx1p_numeric_selftest build/hx1p_probe_linux
+
+gate1: gate0 build/hx1p_gate1
+
+gate2: gate0 build/hx1p_gate2
+
+gate3: gate0 build/hx1p_gate3
+
+build:
+	mkdir -p build
+
+build/hx1p_types.o: src/hx1p_types.c include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_wcnf.o: src/hx1p_wcnf.c include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_wcnf_io_verify.o: src/hx1p_wcnf_io_verify.c include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_oryon_cdcl_wmaxsat.o: src/hx1p_oryon_cdcl_wmaxsat.c include/hx1p_cpu.h include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_cpu_main.o: src/hx1p_cpu_main.c include/hx1p_cpu.h include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_cpu_selftest.o: src/hx1p_cpu_selftest.c include/hx1p_cpu.h include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_x86_avx2_ir.o: src/hx1p_x86_avx2_ir.c include/hx1p_numeric.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_numeric_selftest.o: src/hx1p_numeric_selftest.c include/hx1p_numeric.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_probe_linux.o: src/hx1p_probe_linux.c include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_gate1_swarm.o: src/hx1p_gate1_swarm.c include/hx1p_gate1_adreno.h include/hx1p_numeric.h include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_gate1_fp16_schur.o: src/hx1p_gate1_fp16_schur.c include/hx1p_gate1_htp.h include/hx1p_numeric.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_gate1.o: src/hx1p_gate1.c include/hx1p_gate1_adreno.h include/hx1p_gate1_htp.h include/hx1p_cpu.h include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -DHX1P_GATE3=0 -c $< -o $@
+
+build/hx1p_gate3.o: src/hx1p_gate1.c include/hx1p_gate1_adreno.h include/hx1p_gate1_htp.h include/hx1p_cpu.h include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -DHX1P_GATE3=1 -c $< -o $@
+
+build/hx1p_gate2.o: src/hx1p_gate2.c include/hx1p_gate1_adreno.h include/hx1p_numeric.h include/hx1p_wcnf.h include/hx1p_types.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hhx_wcnf_verify: $(WCNF) build/hx1p_wcnf_io_verify.o
+	$(CC) $^ -o $@ $(LDFLAGS)
+
+build/hx1p_cpu: $(CPU) build/hx1p_cpu_main.o
+	$(CC) $^ -o $@ $(LDFLAGS)
+
+build/hx1p_cpu_selftest: $(CPU) build/hx1p_cpu_selftest.o
+	$(CC) $^ -o $@ $(LDFLAGS)
+
+build/hx1p_numeric_selftest: $(IR) build/hx1p_numeric_selftest.o
+	$(CC) $^ -o $@ $(LDFLAGS)
+
+build/hx1p_probe_linux: build/hx1p_types.o build/hx1p_opencl.o build/hx1p_probe_linux.o
+	$(CC) $^ -o $@ $(LDFLAGS)
+
+build/hx1p_gate1: $(CPU) $(IR) $(SWARM) $(SCHUR) build/hx1p_gate1.o
+	$(CC) $^ -o $@ $(LDFLAGS)
+
+build/hx1p_gate2: $(WCNF) $(IR) $(SWARM) build/hx1p_gate2.o
+	$(CC) $^ -o $@ $(LDFLAGS)
+
+build/hx1p_gate3: $(CPU) $(IR) $(SWARM) $(SCHUR) build/hx1p_gate3.o
+	$(CC) $^ -o $@ $(LDFLAGS)
+
+clean:
+	rm -rf build/*.o build/hhx_wcnf_verify build/hx1p_cpu build/hx1p_cpu_selftest \
+	       build/hx1p_numeric_selftest build/hx1p_probe_linux build/hx1p_gate1 \
+	       build/hx1p_gate2 build/hx1p_gate3
+
+build/hx1p_opencl.o: src/hx1p_opencl.c include/hx1p_opencl.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/hx1p_x86_avx2_ir.o: CFLAGS += -mavx2
+build/hx1p_gate1_fp16_schur.o: CFLAGS += -mf16c
+-include $(wildcard build/*.d)

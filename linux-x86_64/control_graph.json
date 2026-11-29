@@ -1,0 +1,70 @@
+{
+  "schema": "hhx.linux-pascal.v2",
+  "gates": [
+    {
+      "id": 0,
+      "depends_on": [],
+      "name": "Host and independent solver controls",
+      "checks": [
+        "wcnf",
+        "cpu",
+        "numeric",
+        "hardware",
+        "witness_roundtrip"
+      ]
+    },
+    {
+      "id": 1,
+      "depends_on": [
+        0
+      ],
+      "name": "Paired CPU and GTX 1060 pilot",
+      "checks": [
+        "240_paired_runs",
+        "verified_witnesses",
+        "schur_guidance",
+        "cpu_only_wins"
+      ]
+    },
+    {
+      "id": 2,
+      "depends_on": [
+        1
+      ],
+      "name": "OpenCL dispatch determinism",
+      "checks": [
+        "20_successful_trials",
+        "10_exact_pairs",
+        "steps_32_40_48",
+        "wide_cost",
+        "reverse",
+        "memory_guards"
+      ]
+    },
+    {
+      "id": 3,
+      "depends_on": [
+        2
+      ],
+      "name": "Full production study",
+      "checks": [
+        "host_calibration",
+        "768_unique_slots",
+        "live_interrupt_385",
+        "verified_curves",
+        "paired_statistics",
+        "sensor_coverage"
+      ]
+    },
+    {
+      "id": 4,
+      "depends_on": [
+        3
+      ],
+      "name": "Original Snapdragon three-processor comparison",
+      "checks": [],
+      "status": "unavailable",
+      "reason": "The original comparison requires Oryon, Adreno and Hexagon."
+    }
+  ]
+}

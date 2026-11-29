@@ -1,0 +1,19 @@
+{
+  "branch_sign": 1,
+  "first_changed_decision": 3,
+  "first_changed_variable": 23,
+  "fixed_exclusion": true,
+  "frozen_seed_parity_runs": 12,
+  "hard_unsat_modes": 4,
+  "known_costs": [
+    "0",
+    "2",
+    "18446744073709551620"
+  ],
+  "late_guidance_overwrite": true,
+  "passed": true,
+  "seed_sign": -1,
+  "shadow_ranking_matched": true,
+  "verified_incumbent_overwrite": true,
+  "zero_bias_modes": 3
+}

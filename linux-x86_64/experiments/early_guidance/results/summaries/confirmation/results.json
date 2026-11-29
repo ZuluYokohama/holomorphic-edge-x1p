@@ -1,0 +1,1340 @@
+{
+  "cases": 72,
+  "cohort": "confirmation",
+  "comparisons": {
+    "compute-only_vs_baseline": {
+      "candidate": "compute-only",
+      "case_votes_by_seed": {
+        "f1-frontier-03": [
+          0,
+          0
+        ],
+        "f1-frontier-04": [
+          0,
+          0
+        ],
+        "f1-frontier-05": [
+          0,
+          0
+        ],
+        "f1-frontier-06": [
+          0,
+          0
+        ],
+        "f1-frontier-07": [
+          0,
+          0
+        ],
+        "f1-frontier-08": [
+          0,
+          0
+        ],
+        "f1-hard-03": [
+          0,
+          0
+        ],
+        "f1-hard-04": [
+          0,
+          0
+        ],
+        "f1-hard-05": [
+          0,
+          0
+        ],
+        "f1-hard-06": [
+          0,
+          0
+        ],
+        "f1-hard-07": [
+          0,
+          0
+        ],
+        "f1-hard-08": [
+          0,
+          0
+        ],
+        "f1-medium-03": [
+          0,
+          0
+        ],
+        "f1-medium-04": [
+          0,
+          0
+        ],
+        "f1-medium-05": [
+          0,
+          0
+        ],
+        "f1-medium-06": [
+          0,
+          0
+        ],
+        "f1-medium-07": [
+          0,
+          0
+        ],
+        "f1-medium-08": [
+          0,
+          0
+        ],
+        "f2-frontier-03": [
+          0,
+          0
+        ],
+        "f2-frontier-04": [
+          0,
+          0
+        ],
+        "f2-frontier-05": [
+          0,
+          0
+        ],
+        "f2-frontier-06": [
+          0,
+          0
+        ],
+        "f2-frontier-07": [
+          0,
+          0
+        ],
+        "f2-frontier-08": [
+          0,
+          0
+        ],
+        "f2-hard-03": [
+          0,
+          0
+        ],
+        "f2-hard-04": [
+          0,
+          0
+        ],
+        "f2-hard-05": [
+          0,
+          0
+        ],
+        "f2-hard-06": [
+          0,
+          0
+        ],
+        "f2-hard-07": [
+          -1,
+          0
+        ],
+        "f2-hard-08": [
+          0,
+          0
+        ],
+        "f2-medium-03": [
+          1,
+          0
+        ],
+        "f2-medium-04": [
+          0,
+          0
+        ],
+        "f2-medium-05": [
+          0,
+          0
+        ],
+        "f2-medium-06": [
+          0,
+          0
+        ],
+        "f2-medium-07": [
+          0,
+          0
+        ],
+        "f2-medium-08": [
+          0,
+          0
+        ],
+        "f3-frontier-03": [
+          0,
+          0
+        ],
+        "f3-frontier-04": [
+          0,
+          1
+        ],
+        "f3-frontier-05": [
+          0,
+          0
+        ],
+        "f3-frontier-06": [
+          0,
+          0
+        ],
+        "f3-frontier-07": [
+          1,
+          1
+        ],
+        "f3-frontier-08": [
+          1,
+          0
+        ],
+        "f3-hard-03": [
+          0,
+          0
+        ],
+        "f3-hard-04": [
+          0,
+          -1
+        ],
+        "f3-hard-05": [
+          0,
+          0
+        ],
+        "f3-hard-06": [
+          0,
+          0
+        ],
+        "f3-hard-07": [
+          0,
+          0
+        ],
+        "f3-hard-08": [
+          0,
+          0
+        ],
+        "f3-medium-03": [
+          0,
+          0
+        ],
+        "f3-medium-04": [
+          0,
+          0
+        ],
+        "f3-medium-05": [
+          0,
+          -1
+        ],
+        "f3-medium-06": [
+          0,
+          0
+        ],
+        "f3-medium-07": [
+          0,
+          0
+        ],
+        "f3-medium-08": [
+          0,
+          0
+        ],
+        "f4-frontier-03": [
+          0,
+          0
+        ],
+        "f4-frontier-04": [
+          0,
+          0
+        ],
+        "f4-frontier-05": [
+          1,
+          1
+        ],
+        "f4-frontier-06": [
+          0,
+          0
+        ],
+        "f4-frontier-07": [
+          0,
+          0
+        ],
+        "f4-frontier-08": [
+          0,
+          0
+        ],
+        "f4-hard-03": [
+          1,
+          1
+        ],
+        "f4-hard-04": [
+          0,
+          -1
+        ],
+        "f4-hard-05": [
+          1,
+          1
+        ],
+        "f4-hard-06": [
+          0,
+          1
+        ],
+        "f4-hard-07": [
+          0,
+          0
+        ],
+        "f4-hard-08": [
+          0,
+          0
+        ],
+        "f4-medium-03": [
+          0,
+          0
+        ],
+        "f4-medium-04": [
+          0,
+          0
+        ],
+        "f4-medium-05": [
+          0,
+          0
+        ],
+        "f4-medium-06": [
+          -1,
+          0
+        ],
+        "f4-medium-07": [
+          0,
+          0
+        ],
+        "f4-medium-08": [
+          0,
+          0
+        ]
+      },
+      "feasibility_lost_slots": [],
+      "non_tied_cases": 13,
+      "one_sided_p_exact": "595/2048",
+      "one_sided_p_nominal": 0.29052734375,
+      "paired_cases": {
+        "losses": 5,
+        "ties": 59,
+        "wins": 8
+      },
+      "paired_seeds": {
+        "losses": 5,
+        "ties": 127,
+        "wins": 12
+      },
+      "passes_nominal_criterion": false,
+      "preserved_feasibility": true,
+      "reference": "baseline"
+    },
+    "diagonal_vs_baseline": {
+      "candidate": "diagonal",
+      "case_votes_by_seed": {
+        "f1-frontier-03": [
+          1,
+          0
+        ],
+        "f1-frontier-04": [
+          1,
+          -1
+        ],
+        "f1-frontier-05": [
+          1,
+          1
+        ],
+        "f1-frontier-06": [
+          -1,
+          -1
+        ],
+        "f1-frontier-07": [
+          -1,
+          0
+        ],
+        "f1-frontier-08": [
+          0,
+          0
+        ],
+        "f1-hard-03": [
+          1,
+          1
+        ],
+        "f1-hard-04": [
+          -1,
+          -1
+        ],
+        "f1-hard-05": [
+          0,
+          -1
+        ],
+        "f1-hard-06": [
+          1,
+          0
+        ],
+        "f1-hard-07": [
+          0,
+          1
+        ],
+        "f1-hard-08": [
+          0,
+          1
+        ],
+        "f1-medium-03": [
+          0,
+          1
+        ],
+        "f1-medium-04": [
+          0,
+          0
+        ],
+        "f1-medium-05": [
+          0,
+          0
+        ],
+        "f1-medium-06": [
+          0,
+          0
+        ],
+        "f1-medium-07": [
+          0,
+          0
+        ],
+        "f1-medium-08": [
+          1,
+          0
+        ],
+        "f2-frontier-03": [
+          0,
+          0
+        ],
+        "f2-frontier-04": [
+          0,
+          0
+        ],
+        "f2-frontier-05": [
+          0,
+          0
+        ],
+        "f2-frontier-06": [
+          0,
+          0
+        ],
+        "f2-frontier-07": [
+          0,
+          0
+        ],
+        "f2-frontier-08": [
+          0,
+          0
+        ],
+        "f2-hard-03": [
+          0,
+          0
+        ],
+        "f2-hard-04": [
+          0,
+          0
+        ],
+        "f2-hard-05": [
+          0,
+          0
+        ],
+        "f2-hard-06": [
+          0,
+          0
+        ],
+        "f2-hard-07": [
+          0,
+          0
+        ],
+        "f2-hard-08": [
+          0,
+          0
+        ],
+        "f2-medium-03": [
+          0,
+          0
+        ],
+        "f2-medium-04": [
+          0,
+          0
+        ],
+        "f2-medium-05": [
+          0,
+          0
+        ],
+        "f2-medium-06": [
+          0,
+          0
+        ],
+        "f2-medium-07": [
+          0,
+          0
+        ],
+        "f2-medium-08": [
+          0,
+          0
+        ],
+        "f3-frontier-03": [
+          1,
+          -1
+        ],
+        "f3-frontier-04": [
+          0,
+          -1
+        ],
+        "f3-frontier-05": [
+          -1,
+          1
+        ],
+        "f3-frontier-06": [
+          1,
+          1
+        ],
+        "f3-frontier-07": [
+          -1,
+          1
+        ],
+        "f3-frontier-08": [
+          1,
+          1
+        ],
+        "f3-hard-03": [
+          0,
+          0
+        ],
+        "f3-hard-04": [
+          0,
+          -1
+        ],
+        "f3-hard-05": [
+          1,
+          1
+        ],
+        "f3-hard-06": [
+          0,
+          0
+        ],
+        "f3-hard-07": [
+          -1,
+          0
+        ],
+        "f3-hard-08": [
+          0,
+          -1
+        ],
+        "f3-medium-03": [
+          0,
+          0
+        ],
+        "f3-medium-04": [
+          0,
+          0
+        ],
+        "f3-medium-05": [
+          -1,
+          0
+        ],
+        "f3-medium-06": [
+          1,
+          0
+        ],
+        "f3-medium-07": [
+          0,
+          -1
+        ],
+        "f3-medium-08": [
+          0,
+          0
+        ],
+        "f4-frontier-03": [
+          0,
+          0
+        ],
+        "f4-frontier-04": [
+          1,
+          0
+        ],
+        "f4-frontier-05": [
+          -1,
+          1
+        ],
+        "f4-frontier-06": [
+          0,
+          0
+        ],
+        "f4-frontier-07": [
+          0,
+          0
+        ],
+        "f4-frontier-08": [
+          1,
+          0
+        ],
+        "f4-hard-03": [
+          1,
+          1
+        ],
+        "f4-hard-04": [
+          0,
+          -1
+        ],
+        "f4-hard-05": [
+          1,
+          1
+        ],
+        "f4-hard-06": [
+          0,
+          1
+        ],
+        "f4-hard-07": [
+          0,
+          0
+        ],
+        "f4-hard-08": [
+          0,
+          0
+        ],
+        "f4-medium-03": [
+          0,
+          0
+        ],
+        "f4-medium-04": [
+          0,
+          0
+        ],
+        "f4-medium-05": [
+          0,
+          0
+        ],
+        "f4-medium-06": [
+          -1,
+          -1
+        ],
+        "f4-medium-07": [
+          0,
+          1
+        ],
+        "f4-medium-08": [
+          0,
+          -1
+        ]
+      },
+      "feasibility_lost_slots": [],
+      "non_tied_cases": 31,
+      "one_sided_p_exact": "15875597/67108864",
+      "one_sided_p_nominal": 0.23656482994556427,
+      "paired_cases": {
+        "losses": 13,
+        "ties": 41,
+        "wins": 18
+      },
+      "paired_seeds": {
+        "losses": 21,
+        "ties": 93,
+        "wins": 30
+      },
+      "passes_nominal_criterion": false,
+      "preserved_feasibility": true,
+      "reference": "baseline"
+    },
+    "rational_vs_baseline": {
+      "candidate": "rational",
+      "case_votes_by_seed": {
+        "f1-frontier-03": [
+          1,
+          0
+        ],
+        "f1-frontier-04": [
+          1,
+          -1
+        ],
+        "f1-frontier-05": [
+          1,
+          1
+        ],
+        "f1-frontier-06": [
+          -1,
+          -1
+        ],
+        "f1-frontier-07": [
+          -1,
+          0
+        ],
+        "f1-frontier-08": [
+          0,
+          0
+        ],
+        "f1-hard-03": [
+          1,
+          1
+        ],
+        "f1-hard-04": [
+          -1,
+          -1
+        ],
+        "f1-hard-05": [
+          0,
+          -1
+        ],
+        "f1-hard-06": [
+          1,
+          0
+        ],
+        "f1-hard-07": [
+          0,
+          1
+        ],
+        "f1-hard-08": [
+          0,
+          1
+        ],
+        "f1-medium-03": [
+          0,
+          1
+        ],
+        "f1-medium-04": [
+          0,
+          0
+        ],
+        "f1-medium-05": [
+          0,
+          0
+        ],
+        "f1-medium-06": [
+          0,
+          0
+        ],
+        "f1-medium-07": [
+          0,
+          0
+        ],
+        "f1-medium-08": [
+          1,
+          0
+        ],
+        "f2-frontier-03": [
+          0,
+          0
+        ],
+        "f2-frontier-04": [
+          0,
+          0
+        ],
+        "f2-frontier-05": [
+          0,
+          0
+        ],
+        "f2-frontier-06": [
+          0,
+          0
+        ],
+        "f2-frontier-07": [
+          0,
+          0
+        ],
+        "f2-frontier-08": [
+          0,
+          0
+        ],
+        "f2-hard-03": [
+          0,
+          0
+        ],
+        "f2-hard-04": [
+          0,
+          0
+        ],
+        "f2-hard-05": [
+          0,
+          0
+        ],
+        "f2-hard-06": [
+          0,
+          0
+        ],
+        "f2-hard-07": [
+          -1,
+          0
+        ],
+        "f2-hard-08": [
+          0,
+          0
+        ],
+        "f2-medium-03": [
+          0,
+          0
+        ],
+        "f2-medium-04": [
+          0,
+          0
+        ],
+        "f2-medium-05": [
+          0,
+          0
+        ],
+        "f2-medium-06": [
+          0,
+          0
+        ],
+        "f2-medium-07": [
+          0,
+          0
+        ],
+        "f2-medium-08": [
+          0,
+          0
+        ],
+        "f3-frontier-03": [
+          1,
+          -1
+        ],
+        "f3-frontier-04": [
+          0,
+          -1
+        ],
+        "f3-frontier-05": [
+          -1,
+          1
+        ],
+        "f3-frontier-06": [
+          1,
+          1
+        ],
+        "f3-frontier-07": [
+          -1,
+          1
+        ],
+        "f3-frontier-08": [
+          1,
+          1
+        ],
+        "f3-hard-03": [
+          0,
+          0
+        ],
+        "f3-hard-04": [
+          0,
+          -1
+        ],
+        "f3-hard-05": [
+          1,
+          1
+        ],
+        "f3-hard-06": [
+          0,
+          0
+        ],
+        "f3-hard-07": [
+          -1,
+          0
+        ],
+        "f3-hard-08": [
+          0,
+          -1
+        ],
+        "f3-medium-03": [
+          0,
+          0
+        ],
+        "f3-medium-04": [
+          0,
+          0
+        ],
+        "f3-medium-05": [
+          -1,
+          -1
+        ],
+        "f3-medium-06": [
+          1,
+          0
+        ],
+        "f3-medium-07": [
+          0,
+          -1
+        ],
+        "f3-medium-08": [
+          0,
+          0
+        ],
+        "f4-frontier-03": [
+          0,
+          0
+        ],
+        "f4-frontier-04": [
+          1,
+          0
+        ],
+        "f4-frontier-05": [
+          -1,
+          1
+        ],
+        "f4-frontier-06": [
+          0,
+          0
+        ],
+        "f4-frontier-07": [
+          0,
+          0
+        ],
+        "f4-frontier-08": [
+          0,
+          0
+        ],
+        "f4-hard-03": [
+          1,
+          1
+        ],
+        "f4-hard-04": [
+          0,
+          0
+        ],
+        "f4-hard-05": [
+          -1,
+          1
+        ],
+        "f4-hard-06": [
+          0,
+          1
+        ],
+        "f4-hard-07": [
+          0,
+          0
+        ],
+        "f4-hard-08": [
+          -1,
+          0
+        ],
+        "f4-medium-03": [
+          0,
+          0
+        ],
+        "f4-medium-04": [
+          0,
+          0
+        ],
+        "f4-medium-05": [
+          0,
+          0
+        ],
+        "f4-medium-06": [
+          -1,
+          -1
+        ],
+        "f4-medium-07": [
+          0,
+          1
+        ],
+        "f4-medium-08": [
+          0,
+          -1
+        ]
+      },
+      "feasibility_lost_slots": [],
+      "non_tied_cases": 30,
+      "one_sided_p_exact": "57414019/134217728",
+      "one_sided_p_nominal": 0.427767775952816,
+      "paired_cases": {
+        "losses": 14,
+        "ties": 42,
+        "wins": 16
+      },
+      "paired_seeds": {
+        "losses": 24,
+        "ties": 92,
+        "wins": 28
+      },
+      "passes_nominal_criterion": false,
+      "preserved_feasibility": true,
+      "reference": "baseline"
+    },
+    "rational_vs_diagonal": {
+      "candidate": "rational",
+      "case_votes_by_seed": {
+        "f1-frontier-03": [
+          0,
+          0
+        ],
+        "f1-frontier-04": [
+          0,
+          0
+        ],
+        "f1-frontier-05": [
+          0,
+          0
+        ],
+        "f1-frontier-06": [
+          0,
+          0
+        ],
+        "f1-frontier-07": [
+          0,
+          0
+        ],
+        "f1-frontier-08": [
+          0,
+          0
+        ],
+        "f1-hard-03": [
+          0,
+          1
+        ],
+        "f1-hard-04": [
+          0,
+          0
+        ],
+        "f1-hard-05": [
+          0,
+          0
+        ],
+        "f1-hard-06": [
+          0,
+          0
+        ],
+        "f1-hard-07": [
+          0,
+          0
+        ],
+        "f1-hard-08": [
+          0,
+          0
+        ],
+        "f1-medium-03": [
+          0,
+          0
+        ],
+        "f1-medium-04": [
+          0,
+          0
+        ],
+        "f1-medium-05": [
+          0,
+          0
+        ],
+        "f1-medium-06": [
+          0,
+          0
+        ],
+        "f1-medium-07": [
+          0,
+          0
+        ],
+        "f1-medium-08": [
+          0,
+          0
+        ],
+        "f2-frontier-03": [
+          0,
+          0
+        ],
+        "f2-frontier-04": [
+          0,
+          0
+        ],
+        "f2-frontier-05": [
+          0,
+          0
+        ],
+        "f2-frontier-06": [
+          0,
+          0
+        ],
+        "f2-frontier-07": [
+          0,
+          0
+        ],
+        "f2-frontier-08": [
+          0,
+          0
+        ],
+        "f2-hard-03": [
+          0,
+          0
+        ],
+        "f2-hard-04": [
+          0,
+          0
+        ],
+        "f2-hard-05": [
+          0,
+          0
+        ],
+        "f2-hard-06": [
+          0,
+          0
+        ],
+        "f2-hard-07": [
+          -1,
+          0
+        ],
+        "f2-hard-08": [
+          0,
+          0
+        ],
+        "f2-medium-03": [
+          0,
+          0
+        ],
+        "f2-medium-04": [
+          0,
+          0
+        ],
+        "f2-medium-05": [
+          0,
+          0
+        ],
+        "f2-medium-06": [
+          0,
+          0
+        ],
+        "f2-medium-07": [
+          0,
+          0
+        ],
+        "f2-medium-08": [
+          0,
+          0
+        ],
+        "f3-frontier-03": [
+          -1,
+          0
+        ],
+        "f3-frontier-04": [
+          0,
+          0
+        ],
+        "f3-frontier-05": [
+          0,
+          0
+        ],
+        "f3-frontier-06": [
+          0,
+          0
+        ],
+        "f3-frontier-07": [
+          0,
+          -1
+        ],
+        "f3-frontier-08": [
+          1,
+          1
+        ],
+        "f3-hard-03": [
+          0,
+          0
+        ],
+        "f3-hard-04": [
+          0,
+          0
+        ],
+        "f3-hard-05": [
+          0,
+          1
+        ],
+        "f3-hard-06": [
+          0,
+          0
+        ],
+        "f3-hard-07": [
+          1,
+          0
+        ],
+        "f3-hard-08": [
+          0,
+          -1
+        ],
+        "f3-medium-03": [
+          0,
+          0
+        ],
+        "f3-medium-04": [
+          0,
+          0
+        ],
+        "f3-medium-05": [
+          0,
+          -1
+        ],
+        "f3-medium-06": [
+          0,
+          0
+        ],
+        "f3-medium-07": [
+          0,
+          0
+        ],
+        "f3-medium-08": [
+          0,
+          0
+        ],
+        "f4-frontier-03": [
+          0,
+          0
+        ],
+        "f4-frontier-04": [
+          0,
+          0
+        ],
+        "f4-frontier-05": [
+          0,
+          0
+        ],
+        "f4-frontier-06": [
+          0,
+          0
+        ],
+        "f4-frontier-07": [
+          0,
+          0
+        ],
+        "f4-frontier-08": [
+          -1,
+          0
+        ],
+        "f4-hard-03": [
+          0,
+          0
+        ],
+        "f4-hard-04": [
+          0,
+          1
+        ],
+        "f4-hard-05": [
+          -1,
+          0
+        ],
+        "f4-hard-06": [
+          0,
+          0
+        ],
+        "f4-hard-07": [
+          0,
+          0
+        ],
+        "f4-hard-08": [
+          -1,
+          0
+        ],
+        "f4-medium-03": [
+          0,
+          0
+        ],
+        "f4-medium-04": [
+          0,
+          0
+        ],
+        "f4-medium-05": [
+          0,
+          0
+        ],
+        "f4-medium-06": [
+          1,
+          1
+        ],
+        "f4-medium-07": [
+          0,
+          0
+        ],
+        "f4-medium-08": [
+          0,
+          0
+        ]
+      },
+      "feasibility_lost_slots": [],
+      "non_tied_cases": 14,
+      "one_sided_p_exact": "12911/16384",
+      "one_sided_p_nominal": 0.78802490234375,
+      "paired_cases": {
+        "losses": 8,
+        "ties": 58,
+        "wins": 6
+      },
+      "paired_seeds": {
+        "losses": 8,
+        "ties": 128,
+        "wins": 8
+      },
+      "passes_nominal_criterion": false,
+      "preserved_feasibility": true,
+      "reference": "diagonal"
+    }
+  },
+  "decision": {
+    "alpha": "1/20",
+    "diagonal_vs_baseline_nominal_passed": false,
+    "p_values": "one-sided nominal; rational vs diagonal is descriptive when its gate is closed",
+    "rational_vs_baseline_passed": false,
+    "rational_vs_diagonal_passed": null,
+    "rational_vs_diagonal_tested": false,
+    "selected_mode": "baseline",
+    "unit_of_inference": "formula"
+  },
+  "trials": 576,
+  "variants": {
+    "baseline": {
+      "feasible": 144,
+      "median_changed_signs": 0.0,
+      "median_decisions": 65575.0,
+      "median_first_changed_branch_ms": null,
+      "median_first_changed_decision_number": null,
+      "median_preparation_end_ms_from_origin": 0.3169445,
+      "median_preparation_ms": 0.0001895,
+      "median_process_ms": 2138.9126505,
+      "median_selected_variables": 0.0,
+      "median_ttff_ms_among_feasible": 0.4200035,
+      "proof_closures": 26,
+      "restricted_mean_ttff_ms": 0.5204577152777777,
+      "trials": 144,
+      "trials_with_changed_branch": 0,
+      "trials_with_changed_branch_after_deadline": 0,
+      "trials_with_changed_branch_before_first_witness": 0,
+      "trials_with_later_guidance_consumed": 69,
+      "verified_curve_points": 3540
+    },
+    "compute-only": {
+      "feasible": 144,
+      "median_changed_signs": 0.0,
+      "median_decisions": 65572.0,
+      "median_first_changed_branch_ms": null,
+      "median_first_changed_decision_number": null,
+      "median_preparation_end_ms_from_origin": 0.6823185,
+      "median_preparation_ms": 0.3646485,
+      "median_process_ms": 2139.8634755,
+      "median_selected_variables": 11.0,
+      "median_ttff_ms_among_feasible": 0.7534385,
+      "proof_closures": 24,
+      "restricted_mean_ttff_ms": 0.8584310347222223,
+      "trials": 144,
+      "trials_with_changed_branch": 0,
+      "trials_with_changed_branch_after_deadline": 0,
+      "trials_with_changed_branch_before_first_witness": 0,
+      "trials_with_later_guidance_consumed": 70,
+      "verified_curve_points": 3550
+    },
+    "diagonal": {
+      "feasible": 144,
+      "median_changed_signs": 5.0,
+      "median_decisions": 65571.0,
+      "median_first_changed_branch_ms": 0.360502,
+      "median_first_changed_decision_number": 12,
+      "median_preparation_end_ms_from_origin": 0.3362375,
+      "median_preparation_ms": 0.0130415,
+      "median_process_ms": 2135.067988,
+      "median_selected_variables": 11.0,
+      "median_ttff_ms_among_feasible": 0.438879,
+      "proof_closures": 22,
+      "restricted_mean_ttff_ms": 0.5297480694444444,
+      "trials": 144,
+      "trials_with_changed_branch": 119,
+      "trials_with_changed_branch_after_deadline": 0,
+      "trials_with_changed_branch_before_first_witness": 119,
+      "trials_with_later_guidance_consumed": 72,
+      "verified_curve_points": 3414
+    },
+    "rational": {
+      "feasible": 144,
+      "median_changed_signs": 5.0,
+      "median_decisions": 65571.0,
+      "median_first_changed_branch_ms": 0.690965,
+      "median_first_changed_decision_number": 12,
+      "median_preparation_end_ms_from_origin": 0.669426,
+      "median_preparation_ms": 0.326092,
+      "median_process_ms": 2133.875101,
+      "median_selected_variables": 11.0,
+      "median_ttff_ms_among_feasible": 0.7466155,
+      "proof_closures": 24,
+      "restricted_mean_ttff_ms": 0.8556989166666666,
+      "trials": 144,
+      "trials_with_changed_branch": 117,
+      "trials_with_changed_branch_after_deadline": 0,
+      "trials_with_changed_branch_before_first_witness": 117,
+      "trials_with_later_guidance_consumed": 70,
+      "verified_curve_points": 3398
+    }
+  },
+  "verified_curve_points": 13902
+}

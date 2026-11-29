@@ -30,3 +30,7 @@ Each compiled executable is staged once in the shared run `bin` directory. The v
 Use `tools/gate2.ps1 -PythonExe $python -RunId <gate1-run-id> -Gate1Seal <preserved-Gate1-seal>`. The launcher verifies the passing predecessor, builds the native Gate 2 runner, and appends to the same receipt chain. If the source changed, the chain preserves both source trees under `source-revisions/` and binds their transition to the passing Gate 1 receipt.
 
 Gate 2 compares live Adreno fused and sliced traces, including the 37-lane tail and inactive padding. The runner archives the driver build options, exact per-chain costs, stagnation milestones, guards, and reverse-use flags. The shared `hhx_wcnf_verify.exe` independently replays the credited witnesses and reverse inputs. `MISSION_LAB.seal.json` binds the updated verdict and ZIP to the extended chain head.
+
+## Linux x86-64 qualification
+
+The i7-7700HQ and GTX 1060 port includes the matched solver studies, exact witness verifier, and experimental local-to-global guidance. [Linux source and study results](linux-x86_64/README.md)

@@ -1,0 +1,77 @@
+{
+  "all_local_enclosing_band": [
+    0.9736708502885799,
+    1.0263291497114202
+  ],
+  "cases": 96,
+  "first16_eigenvalue_range": [
+    0.9908197008213115,
+    1.0065118617634456
+  ],
+  "full_blocks_range": [
+    5,
+    26
+  ],
+  "max_cpu_gpu_absolute_difference": 5.218048215738236e-15,
+  "max_original_relative_residual": 9.68225499775599e-13,
+  "max_partition_error": 2.220446049250313e-16,
+  "max_relative_forward_error": 9.906224228406816e-13,
+  "pade_max_relative_error_bound": 5.935867119841913e-07,
+  "profiles": {
+    "0/cpu": {
+      "context_open_ns": 0,
+      "median_elapsed_ns": 257830.0,
+      "median_kernel_ns": 0.0,
+      "median_map_ns": 42263.0,
+      "median_sweeps": 6.0,
+      "runs": 288,
+      "total_dispatches": 0
+    },
+    "0/diagonal": {
+      "context_open_ns": 0,
+      "median_elapsed_ns": 218501.0,
+      "median_kernel_ns": 0.0,
+      "median_map_ns": 4211.0,
+      "median_sweeps": 7.0,
+      "runs": 288,
+      "total_dispatches": 0
+    },
+    "0/gpu": {
+      "context_open_ns": 87162512,
+      "median_elapsed_ns": 649965.5,
+      "median_kernel_ns": 41760.0,
+      "median_map_ns": 308218.5,
+      "median_sweeps": 6.0,
+      "runs": 288,
+      "total_dispatches": 1731
+    },
+    "16/cpu": {
+      "context_open_ns": 0,
+      "median_elapsed_ns": 7981.5,
+      "median_kernel_ns": 0.0,
+      "median_map_ns": 904.0,
+      "median_sweeps": 2.0,
+      "runs": 288,
+      "total_dispatches": 0
+    },
+    "16/gpu": {
+      "context_open_ns": 82043479,
+      "median_elapsed_ns": 203361.0,
+      "median_kernel_ns": 12976.0,
+      "median_map_ns": 138562.5,
+      "median_sweeps": 2.0,
+      "runs": 288,
+      "total_dispatches": 576
+    },
+    "16/legacy": {
+      "context_open_ns": 0,
+      "median_elapsed_ns": 60136.0,
+      "median_kernel_ns": 0.0,
+      "median_map_ns": 0.0,
+      "median_sweeps": 4.0,
+      "runs": 288,
+      "total_dispatches": 0
+    }
+  },
+  "solves": 1728
+}

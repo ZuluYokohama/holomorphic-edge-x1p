@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "arm": "D",
+  "budget_ms": 2000,
+  "modes": [
+    "baseline",
+    "compute-only",
+    "diagonal",
+    "rational"
+  ],
+  "cohorts": {
+    "instrumentation": {
+      "case_suffix": [
+        2
+      ],
+      "cases": 12,
+      "trials": 96
+    },
+    "confirmation": {
+      "case_suffix": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cases": 72,
+      "trials": 576
+    }
+  },
+  "seeds": [
+    "manifest seed",
+    "manifest seed XOR 0x9e3779b97f4a7c15"
+  ],
+  "order": "Rotate the four modes by case within cohort, reverse for the second seed. Each pair uses the same formula, binary, budget and seed.",
+  "primary": "Lowest final exact verified WCNF cost at 2000 ms, inclusive of startup preparation from native origin.",
+  "startup": "After hard-unit propagation and before first branch. Select at most floor(free_variables/10) free nonzero scores in decreasing order of absolute score, then ascending global variable ID. Set preferred signs only. Retain original Arm D swarm, Schur, propagation, incumbent and proof logic.",
+  "modes_detail": {
+    "baseline": "Original seeded phases.",
+    "compute-only": "Compute and rank the AVX2 rational solution, discard the proposals.",
+    "diagonal": "Rank and apply b_i / H_ii from the WCNF.",
+    "rational": "Rank and apply the full CPU rational-map solution."
+  },
+  "statistics": {
+    "feasibility_guard": "A candidate cannot lose any feasible seed-level pair against baseline.",
+    "unwitnessed": "A feasible result beats an unwitnessed result; two unwitnessed results tie.",
+    "unit": "Collapse the two seed win/tie/loss votes by the sign of their sum for each case; drop case ties from the sign test.",
+    "test": "Exact upper-tail binomial sign test with p=0.5; nominal one-sided alpha=0.05. All ties yields p=1.",
+    "selection": "Test rational against baseline first. If it passes, test rational against diagonal before selecting rational. Diagonal is a separately prespecified nominal .05 comparison against baseline, eligible when rational does not qualify. Compute-only estimates overhead. No familywise claim across the separate diagonal comparison.",
+    "secondary": [
+      "time to first verified witness",
+      "preparation time",
+      "changed signs and first affected branch",
+      "proof closures",
+      "verified witnesses",
+      "feasibility"
+    ]
+  },
+  "stages": [
+    "setup",
+    "controls",
+    "instrumentation",
+    "confirmation",
+    "verdict"
+  ],
+  "decision_scope": "The outcome selects a candidate for further validation. The qualified production solver is a separately authenticated build."
+}

@@ -1,0 +1,371 @@
+{
+  "cases": 12,
+  "cohort": "instrumentation",
+  "comparisons": {
+    "compute-only_vs_baseline": {
+      "candidate": "compute-only",
+      "case_votes_by_seed": {
+        "f1-frontier-02": [
+          0,
+          0
+        ],
+        "f1-hard-02": [
+          0,
+          0
+        ],
+        "f1-medium-02": [
+          0,
+          0
+        ],
+        "f2-frontier-02": [
+          0,
+          0
+        ],
+        "f2-hard-02": [
+          0,
+          0
+        ],
+        "f2-medium-02": [
+          0,
+          0
+        ],
+        "f3-frontier-02": [
+          0,
+          -1
+        ],
+        "f3-hard-02": [
+          0,
+          1
+        ],
+        "f3-medium-02": [
+          0,
+          0
+        ],
+        "f4-frontier-02": [
+          0,
+          0
+        ],
+        "f4-hard-02": [
+          0,
+          0
+        ],
+        "f4-medium-02": [
+          0,
+          0
+        ]
+      },
+      "feasibility_lost_slots": [],
+      "non_tied_cases": 2,
+      "one_sided_p_exact": "3/4",
+      "one_sided_p_nominal": 0.75,
+      "paired_cases": {
+        "losses": 1,
+        "ties": 10,
+        "wins": 1
+      },
+      "paired_seeds": {
+        "losses": 1,
+        "ties": 22,
+        "wins": 1
+      },
+      "passes_nominal_criterion": false,
+      "preserved_feasibility": true,
+      "reference": "baseline"
+    },
+    "diagonal_vs_baseline": {
+      "candidate": "diagonal",
+      "case_votes_by_seed": {
+        "f1-frontier-02": [
+          1,
+          -1
+        ],
+        "f1-hard-02": [
+          0,
+          0
+        ],
+        "f1-medium-02": [
+          0,
+          0
+        ],
+        "f2-frontier-02": [
+          1,
+          0
+        ],
+        "f2-hard-02": [
+          0,
+          0
+        ],
+        "f2-medium-02": [
+          0,
+          0
+        ],
+        "f3-frontier-02": [
+          -1,
+          1
+        ],
+        "f3-hard-02": [
+          0,
+          0
+        ],
+        "f3-medium-02": [
+          1,
+          0
+        ],
+        "f4-frontier-02": [
+          0,
+          0
+        ],
+        "f4-hard-02": [
+          1,
+          1
+        ],
+        "f4-medium-02": [
+          0,
+          0
+        ]
+      },
+      "feasibility_lost_slots": [],
+      "non_tied_cases": 3,
+      "one_sided_p_exact": "1/8",
+      "one_sided_p_nominal": 0.125,
+      "paired_cases": {
+        "losses": 0,
+        "ties": 9,
+        "wins": 3
+      },
+      "paired_seeds": {
+        "losses": 2,
+        "ties": 16,
+        "wins": 6
+      },
+      "passes_nominal_criterion": false,
+      "preserved_feasibility": true,
+      "reference": "baseline"
+    },
+    "rational_vs_baseline": {
+      "candidate": "rational",
+      "case_votes_by_seed": {
+        "f1-frontier-02": [
+          1,
+          -1
+        ],
+        "f1-hard-02": [
+          0,
+          0
+        ],
+        "f1-medium-02": [
+          0,
+          0
+        ],
+        "f2-frontier-02": [
+          0,
+          0
+        ],
+        "f2-hard-02": [
+          0,
+          0
+        ],
+        "f2-medium-02": [
+          0,
+          0
+        ],
+        "f3-frontier-02": [
+          -1,
+          1
+        ],
+        "f3-hard-02": [
+          0,
+          0
+        ],
+        "f3-medium-02": [
+          1,
+          0
+        ],
+        "f4-frontier-02": [
+          0,
+          0
+        ],
+        "f4-hard-02": [
+          1,
+          1
+        ],
+        "f4-medium-02": [
+          0,
+          0
+        ]
+      },
+      "feasibility_lost_slots": [],
+      "non_tied_cases": 2,
+      "one_sided_p_exact": "1/4",
+      "one_sided_p_nominal": 0.25,
+      "paired_cases": {
+        "losses": 0,
+        "ties": 10,
+        "wins": 2
+      },
+      "paired_seeds": {
+        "losses": 2,
+        "ties": 17,
+        "wins": 5
+      },
+      "passes_nominal_criterion": false,
+      "preserved_feasibility": true,
+      "reference": "baseline"
+    },
+    "rational_vs_diagonal": {
+      "candidate": "rational",
+      "case_votes_by_seed": {
+        "f1-frontier-02": [
+          0,
+          0
+        ],
+        "f1-hard-02": [
+          0,
+          0
+        ],
+        "f1-medium-02": [
+          0,
+          0
+        ],
+        "f2-frontier-02": [
+          -1,
+          0
+        ],
+        "f2-hard-02": [
+          0,
+          0
+        ],
+        "f2-medium-02": [
+          0,
+          0
+        ],
+        "f3-frontier-02": [
+          0,
+          0
+        ],
+        "f3-hard-02": [
+          0,
+          0
+        ],
+        "f3-medium-02": [
+          0,
+          0
+        ],
+        "f4-frontier-02": [
+          0,
+          0
+        ],
+        "f4-hard-02": [
+          0,
+          0
+        ],
+        "f4-medium-02": [
+          0,
+          0
+        ]
+      },
+      "feasibility_lost_slots": [],
+      "non_tied_cases": 1,
+      "one_sided_p_exact": "1",
+      "one_sided_p_nominal": 1.0,
+      "paired_cases": {
+        "losses": 1,
+        "ties": 11,
+        "wins": 0
+      },
+      "paired_seeds": {
+        "losses": 1,
+        "ties": 23,
+        "wins": 0
+      },
+      "passes_nominal_criterion": false,
+      "preserved_feasibility": true,
+      "reference": "diagonal"
+    }
+  },
+  "decision": null,
+  "trials": 96,
+  "variants": {
+    "baseline": {
+      "feasible": 24,
+      "median_changed_signs": 0.0,
+      "median_decisions": 65578.0,
+      "median_first_changed_branch_ms": null,
+      "median_first_changed_decision_number": null,
+      "median_preparation_end_ms_from_origin": 0.3092535,
+      "median_preparation_ms": 0.0001845,
+      "median_process_ms": 2115.206031,
+      "median_selected_variables": 0.0,
+      "median_ttff_ms_among_feasible": 0.4152685,
+      "proof_closures": 4,
+      "restricted_mean_ttff_ms": 0.5140722916666667,
+      "trials": 24,
+      "trials_with_changed_branch": 0,
+      "trials_with_changed_branch_after_deadline": 0,
+      "trials_with_changed_branch_before_first_witness": 0,
+      "trials_with_later_guidance_consumed": 14,
+      "verified_curve_points": 387
+    },
+    "compute-only": {
+      "feasible": 24,
+      "median_changed_signs": 0.0,
+      "median_decisions": 65555.0,
+      "median_first_changed_branch_ms": null,
+      "median_first_changed_decision_number": null,
+      "median_preparation_end_ms_from_origin": 0.647981,
+      "median_preparation_ms": 0.311604,
+      "median_process_ms": 2112.786954,
+      "median_selected_variables": 11.0,
+      "median_ttff_ms_among_feasible": 0.773529,
+      "proof_closures": 4,
+      "restricted_mean_ttff_ms": 0.800221375,
+      "trials": 24,
+      "trials_with_changed_branch": 0,
+      "trials_with_changed_branch_after_deadline": 0,
+      "trials_with_changed_branch_before_first_witness": 0,
+      "trials_with_later_guidance_consumed": 14,
+      "verified_curve_points": 386
+    },
+    "diagonal": {
+      "feasible": 24,
+      "median_changed_signs": 4.0,
+      "median_decisions": 65572.5,
+      "median_first_changed_branch_ms": 0.358535,
+      "median_first_changed_decision_number": 12,
+      "median_preparation_end_ms_from_origin": 0.33206,
+      "median_preparation_ms": 0.0129435,
+      "median_process_ms": 2118.6219,
+      "median_selected_variables": 11.0,
+      "median_ttff_ms_among_feasible": 0.412024,
+      "proof_closures": 4,
+      "restricted_mean_ttff_ms": 0.4418325,
+      "trials": 24,
+      "trials_with_changed_branch": 17,
+      "trials_with_changed_branch_after_deadline": 0,
+      "trials_with_changed_branch_before_first_witness": 17,
+      "trials_with_later_guidance_consumed": 12,
+      "verified_curve_points": 363
+    },
+    "rational": {
+      "feasible": 24,
+      "median_changed_signs": 4.5,
+      "median_decisions": 65574.0,
+      "median_first_changed_branch_ms": 0.809372,
+      "median_first_changed_decision_number": 12,
+      "median_preparation_end_ms_from_origin": 0.691436,
+      "median_preparation_ms": 0.32681,
+      "median_process_ms": 2121.93087,
+      "median_selected_variables": 11.0,
+      "median_ttff_ms_among_feasible": 0.787402,
+      "proof_closures": 4,
+      "restricted_mean_ttff_ms": 0.9334760416666666,
+      "trials": 24,
+      "trials_with_changed_branch": 17,
+      "trials_with_changed_branch_after_deadline": 0,
+      "trials_with_changed_branch_before_first_witness": 17,
+      "trials_with_later_guidance_consumed": 12,
+      "verified_curve_points": 361
+    }
+  },
+  "verified_curve_points": 1497
+}

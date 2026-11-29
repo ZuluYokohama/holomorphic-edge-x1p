@@ -1,0 +1,149 @@
+{
+  "numeric": {
+    "all_local_enclosing_band": [
+      0.9736708502885799,
+      1.0263291497114202
+    ],
+    "cases": 96,
+    "first16_eigenvalue_range": [
+      0.9908197008213115,
+      1.0065118617634456
+    ],
+    "full_blocks_range": [
+      5,
+      26
+    ],
+    "max_cpu_gpu_absolute_difference": 5.218048215738236e-15,
+    "max_original_relative_residual": 9.68225499775599e-13,
+    "max_partition_error": 2.220446049250313e-16,
+    "max_relative_forward_error": 9.906224228406816e-13,
+    "pade_max_relative_error_bound": 5.935867119841913e-07,
+    "profiles": {
+      "0/cpu": {
+        "context_open_ns": 0,
+        "median_elapsed_ns": 257830.0,
+        "median_kernel_ns": 0.0,
+        "median_map_ns": 42263.0,
+        "median_sweeps": 6.0,
+        "runs": 288,
+        "total_dispatches": 0
+      },
+      "0/diagonal": {
+        "context_open_ns": 0,
+        "median_elapsed_ns": 218501.0,
+        "median_kernel_ns": 0.0,
+        "median_map_ns": 4211.0,
+        "median_sweeps": 7.0,
+        "runs": 288,
+        "total_dispatches": 0
+      },
+      "0/gpu": {
+        "context_open_ns": 87162512,
+        "median_elapsed_ns": 649965.5,
+        "median_kernel_ns": 41760.0,
+        "median_map_ns": 308218.5,
+        "median_sweeps": 6.0,
+        "runs": 288,
+        "total_dispatches": 1731
+      },
+      "16/cpu": {
+        "context_open_ns": 0,
+        "median_elapsed_ns": 7981.5,
+        "median_kernel_ns": 0.0,
+        "median_map_ns": 904.0,
+        "median_sweeps": 2.0,
+        "runs": 288,
+        "total_dispatches": 0
+      },
+      "16/gpu": {
+        "context_open_ns": 82043479,
+        "median_elapsed_ns": 203361.0,
+        "median_kernel_ns": 12976.0,
+        "median_map_ns": 138562.5,
+        "median_sweeps": 2.0,
+        "runs": 288,
+        "total_dispatches": 576
+      },
+      "16/legacy": {
+        "context_open_ns": 0,
+        "median_elapsed_ns": 60136.0,
+        "median_kernel_ns": 0.0,
+        "median_map_ns": 0.0,
+        "median_sweeps": 4.0,
+        "runs": 288,
+        "total_dispatches": 0
+      }
+    },
+    "solves": 1728
+  },
+  "paired": {
+    "trials": 96,
+    "variants": {
+      "bm-cpu": {
+        "cost_vs_original": {
+          "losses": 1,
+          "ties": 23,
+          "wins": 0
+        },
+        "feasible": 24,
+        "first_ms_vs_original": {
+          "losses": 13,
+          "ties": 0,
+          "wins": 11
+        },
+        "median_phase_ready_ms": 0.779474,
+        "median_process_wall_ms": 2130.437396,
+        "median_ttff_ms": 0.490051,
+        "phase_ready_before_first_witness": 0,
+        "runs": 24,
+        "trials_with_cpu_guidance_updates": 14
+      },
+      "bm-diagonal": {
+        "cost_vs_original": {
+          "losses": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "feasible": 24,
+        "first_ms_vs_original": {
+          "losses": 15,
+          "ties": 0,
+          "wins": 9
+        },
+        "median_phase_ready_ms": 0.6307525,
+        "median_process_wall_ms": 2131.544436,
+        "median_ttff_ms": 0.4264925,
+        "phase_ready_before_first_witness": 0,
+        "runs": 24,
+        "trials_with_cpu_guidance_updates": 14
+      },
+      "bm-gpu": {
+        "cost_vs_original": {
+          "losses": 0,
+          "ties": 24,
+          "wins": 0
+        },
+        "feasible": 24,
+        "first_ms_vs_original": {
+          "losses": 13,
+          "ties": 0,
+          "wins": 11
+        },
+        "median_phase_ready_ms": 133.3564495,
+        "median_process_wall_ms": 2136.0561884999997,
+        "median_ttff_ms": 0.45398649999999996,
+        "phase_ready_before_first_witness": 0,
+        "runs": 24,
+        "trials_with_cpu_guidance_updates": 14
+      },
+      "f16c_fp32": {
+        "feasible": 24,
+        "median_process_wall_ms": 2141.928527,
+        "median_ttff_ms": 0.4741455,
+        "runs": 24,
+        "trials_with_cpu_guidance_updates": 14
+      }
+    },
+    "verified_curve_points": 1648
+  }
+}

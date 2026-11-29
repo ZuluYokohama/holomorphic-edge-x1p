@@ -1,0 +1,5 @@
+c Unsatisfiable two-variable core without any hard-unit propagation.
+h 1 2 0
+h -1 2 0
+h 1 -2 0
+h -1 -2 0

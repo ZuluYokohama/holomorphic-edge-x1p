@@ -1,0 +1,10 @@
+# Local evidence keys, build products and run captures
+/.state/
+/.deps/ubuntu/
+/.deps/mission-lab/inputs/
+/.deps/mission-lab/research/mission_lab_v0_1/evidence/
+build/
+__pycache__/
+*.pyc
+/mission_lab/
+experiments/*/results*/

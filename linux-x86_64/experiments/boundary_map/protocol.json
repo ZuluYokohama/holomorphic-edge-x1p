@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "order": [
+    "inventory",
+    "numeric",
+    "paired",
+    "verdict"
+  ],
+  "numeric": {
+    "variants": {
+      "0": [
+        "diagonal",
+        "cpu",
+        "gpu"
+      ],
+      "16": [
+        "legacy",
+        "cpu",
+        "gpu"
+      ]
+    },
+    "repetitions": 3,
+    "cases": "all 96 frozen Gate 3 cases",
+    "max_relative_residual": 1e-12
+  },
+  "paired": {
+    "variants": [
+      "f16c_fp32",
+      "bm-diagonal",
+      "bm-cpu",
+      "bm-gpu"
+    ],
+    "selection": "case 01 of each family and tier, sorted by id",
+    "budget_ms": 2000,
+    "rounds": 2,
+    "seed": "manifest seed for both rounds",
+    "order": "rotate by stratum index then reverse for round two",
+    "metrics": [
+      "verified feasibility",
+      "final cost",
+      "time to first verified feasible witness",
+      "phase publication time",
+      "CPU guidance updates",
+      "process wall time"
+    ]
+  },
+  "trust": "Auxiliary phase ranking only. Credit each strict improvement after exact whole-formula replay."
+}

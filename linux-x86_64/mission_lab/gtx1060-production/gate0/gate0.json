@@ -1,0 +1,107 @@
+{
+  "schema": "hhx-edge-linux.gate0.v1",
+  "timestamp_utc": "2026-11-29T18:21:32Z",
+  "passed": true,
+  "checks": {
+    "wcnf": true,
+    "cpu": true,
+    "numeric": true,
+    "hardware": true,
+    "witness_roundtrip": true
+  },
+  "avx2_disasm_verified": true,
+  "f16c_disasm_verified": true,
+  "binaries": {
+    "hhx_wcnf_verify": {
+      "sha256": "c5bfc5b632bd6b3f694cb86a973ecc32f74e2b652803b3109616875bc299e90a",
+      "bytes": 26096
+    },
+    "hx1p_cpu": {
+      "sha256": "b93e2a0edaf158f7e30e60e7889294d055b3b60ecb37e74096a38978b7128e69",
+      "bytes": 30240
+    },
+    "hx1p_cpu_selftest": {
+      "sha256": "0e7c5700ac1fd48d0bfe9240f317e2ed865bd05cb2e300496cbbe6f4e55a4f6d",
+      "bytes": 30216
+    },
+    "hx1p_numeric_selftest": {
+      "sha256": "840ad12541da8cc70a8bd65becce4fd1ecb90327bec113fb8bdfbade4af3e3bc",
+      "bytes": 24824
+    },
+    "hx1p_probe_linux": {
+      "sha256": "a0a3de05e129776708e93c7047ea64b8286d136733c3ed4665b97cdf82350d02",
+      "bytes": 31024
+    }
+  },
+  "raw": {
+    "wcnf": {
+      "passed": true,
+      "wide_cost": "18446744073709551622",
+      "rejections": 29,
+      "dual_format": true,
+      "arena_guards": true,
+      "arena_limit_bytes": 67108864,
+      "arena_high_water_bytes": 112,
+      "process_peak_working_set_bytes": 24596480
+    },
+    "cpu": {
+      "passed": true,
+      "hard_unsat": true,
+      "optima": 5,
+      "differential": 128,
+      "learned": 702,
+      "arena_high_water_bytes": 42212
+    },
+    "numeric": {
+      "schema": "hx1p.numeric_selftest.v1",
+      "ok": true,
+      "scope": "native_x86_64_avx2_and_host_only",
+      "simd_ir": {
+        "ok": true,
+        "sweeps": 13,
+        "relative_residual": 4.551701677071736e-13,
+        "oracle_relative_residual": 4.55160085677185e-13
+      },
+      "fp16_equilibration": {
+        "ok": true,
+        "ratio": 1000000,
+        "overflow_rejected": true,
+        "largest_packed_abs": 1,
+        "oracle_relative_residual": 2.1523955116960523e-13,
+        "max_solution_error": 2.542299277434557e-13,
+        "moderate_ratio": 1000,
+        "moderate_passed": true,
+        "moderate_largest_packed_abs": 1,
+        "moderate_oracle_relative_residual": 2.3029481131796605e-13
+      },
+      "jacobi_fallback": {
+        "ok": true,
+        "sweeps": 29,
+        "nonconvergence_rejected": true,
+        "oracle_relative_residual": 9.6584454499724e-13
+      },
+      "host_chain_determinism": {
+        "ok": true,
+        "chains": 229,
+        "batch_stride": 64,
+        "tail": 37,
+        "winning_chain_id": 65,
+        "cost_lo": "17592186044420",
+        "cost_hi": "0",
+        "wide_cost_tiebreak": true
+      }
+    },
+    "hardware": {
+      "schema": "hhx.linux-hardware.v2",
+      "passed": true,
+      "cpu": "Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz",
+      "avx2_f16c": true,
+      "host_slice_check": true,
+      "device": "NVIDIA GeForce GTX 1060",
+      "driver": "580.178.04",
+      "device_global_memory_bytes": 3150512128,
+      "opencl_status": 0,
+      "device_readback": true
+    }
+  }
+}

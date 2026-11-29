@@ -1,0 +1,643 @@
+{
+  "analysis_sha256": "327cba8f554a9210bfcbb0a4a1e2403c4b96f632e7b5b977b0d294197140f79a",
+  "authenticated_trial_head": "a75e9b5a3306ce225d4e076a992833a6ecb344d634075d2094be23d4ea1aa20b",
+  "cohorts": [
+    {
+      "arm": "A",
+      "budget_ms": 10000,
+      "device_dispatches": 0,
+      "early_without_proof": 81,
+      "joules": 2383.8012287485703,
+      "joules_per_verified_witness": 2.255251872042167,
+      "km_median_ttff_s": 0.000409917,
+      "mean_normalized_auc": 0.7913496948436858,
+      "mean_score": 0.797167245048169,
+      "median_search_seconds": 0.9148198949999999,
+      "proved_closed": 15,
+      "reached_budget": 0,
+      "trials": 96,
+      "verified_feasible": 96,
+      "wilson_95": [
+        0.9615244121423243,
+        1.0
+      ],
+      "with_device_dispatch": 0,
+      "with_energy_measurement": 46
+    },
+    {
+      "arm": "A",
+      "budget_ms": 30000,
+      "device_dispatches": 0,
+      "early_without_proof": 81,
+      "joules": 2546.8615175099753,
+      "joules_per_verified_witness": 2.2924046062195997,
+      "km_median_ttff_s": 0.000397981,
+      "mean_normalized_auc": 0.7952361011694733,
+      "mean_score": 0.797167245048169,
+      "median_search_seconds": 0.924915139,
+      "proved_closed": 15,
+      "reached_budget": 0,
+      "trials": 96,
+      "verified_feasible": 96,
+      "wilson_95": [
+        0.9615244121423243,
+        1.0
+      ],
+      "with_device_dispatch": 0,
+      "with_energy_measurement": 49
+    },
+    {
+      "arm": "B",
+      "budget_ms": 10000,
+      "device_dispatches": 29488,
+      "early_without_proof": 0,
+      "joules": 35731.388267692746,
+      "joules_per_verified_witness": 81.2077006083926,
+      "km_median_ttff_s": 0.260377782,
+      "mean_normalized_auc": 0.5387768049543734,
+      "mean_score": 0.6085362128330932,
+      "median_search_seconds": 10.0468802575,
+      "proved_closed": 0,
+      "reached_budget": 96,
+      "trials": 96,
+      "verified_feasible": 71,
+      "wilson_95": [
+        0.6437894471878515,
+        0.8169410002970124
+      ],
+      "with_device_dispatch": 96,
+      "with_energy_measurement": 96
+    },
+    {
+      "arm": "B",
+      "budget_ms": 30000,
+      "device_dispatches": 88916,
+      "early_without_proof": 0,
+      "joules": 106369.67139659615,
+      "joules_per_verified_witness": 213.59371766384768,
+      "km_median_ttff_s": 0.259819454,
+      "mean_normalized_auc": 0.5988010973833162,
+      "mean_score": 0.6485420637172051,
+      "median_search_seconds": 30.047008436,
+      "proved_closed": 0,
+      "reached_budget": 96,
+      "trials": 96,
+      "verified_feasible": 72,
+      "wilson_95": [
+        0.654901889760503,
+        0.8258603163106593
+      ],
+      "with_device_dispatch": 96,
+      "with_energy_measurement": 96
+    },
+    {
+      "arm": "C",
+      "budget_ms": 10000,
+      "device_dispatches": 18416,
+      "early_without_proof": 0,
+      "joules": 30508.409852189245,
+      "joules_per_verified_witness": 15.27712060700513,
+      "km_median_ttff_s": 0.000420227,
+      "mean_normalized_auc": 0.9336239323058381,
+      "mean_score": 0.9622009813509345,
+      "median_search_seconds": 10.045250571,
+      "proved_closed": 15,
+      "reached_budget": 81,
+      "trials": 96,
+      "verified_feasible": 96,
+      "wilson_95": [
+        0.9615244121423243,
+        1.0
+      ],
+      "with_device_dispatch": 93,
+      "with_energy_measurement": 83
+    },
+    {
+      "arm": "C",
+      "budget_ms": 30000,
+      "device_dispatches": 55269,
+      "early_without_proof": 0,
+      "joules": 89968.27128053733,
+      "joules_per_verified_witness": 45.18747929710564,
+      "km_median_ttff_s": 0.000437746,
+      "mean_normalized_auc": 0.9698227123870483,
+      "mean_score": 0.9911588560572024,
+      "median_search_seconds": 30.047529193499997,
+      "proved_closed": 15,
+      "reached_budget": 81,
+      "trials": 96,
+      "verified_feasible": 96,
+      "wilson_95": [
+        0.9615244121423243,
+        1.0
+      ],
+      "with_device_dispatch": 93,
+      "with_energy_measurement": 82
+    },
+    {
+      "arm": "D",
+      "budget_ms": 10000,
+      "device_dispatches": 18057,
+      "early_without_proof": 0,
+      "joules": 30100.602183311075,
+      "joules_per_verified_witness": 15.34961865543655,
+      "km_median_ttff_s": 0.00045644,
+      "mean_normalized_auc": 0.9333504801990008,
+      "mean_score": 0.9625979406004607,
+      "median_search_seconds": 10.046221348,
+      "proved_closed": 16,
+      "reached_budget": 80,
+      "trials": 96,
+      "verified_feasible": 96,
+      "wilson_95": [
+        0.9615244121423243,
+        1.0
+      ],
+      "with_device_dispatch": 91,
+      "with_energy_measurement": 82
+    },
+    {
+      "arm": "D",
+      "budget_ms": 30000,
+      "device_dispatches": 55441,
+      "early_without_proof": 0,
+      "joules": 89947.06006362515,
+      "joules_per_verified_witness": 45.29056397967027,
+      "km_median_ttff_s": 0.000451502,
+      "mean_normalized_auc": 0.9648920395535002,
+      "mean_score": 0.9882856798646178,
+      "median_search_seconds": 30.045258193000002,
+      "proved_closed": 15,
+      "reached_budget": 81,
+      "trials": 96,
+      "verified_feasible": 96,
+      "wilson_95": [
+        0.9615244121423243,
+        1.0
+      ],
+      "with_device_dispatch": 91,
+      "with_energy_measurement": 82
+    }
+  ],
+  "cpu_only_cost_wins": 96,
+  "cpu_only_ttff_wins": 463,
+  "energy_scope": "NVIDIA board only",
+  "energy_strata": [
+    {
+      "arm": "A",
+      "budget_ms": 10000,
+      "covered": 12,
+      "credited_witnesses_covered": 275,
+      "joules": 575.194971456017,
+      "joules_per_verified_witness": 2.09161807802188,
+      "tier": "frontier",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 20
+      }
+    },
+    {
+      "arm": "B",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 127,
+      "joules": 11907.470720740237,
+      "joules_per_verified_witness": 93.75961197433257,
+      "tier": "frontier",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "C",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 808,
+      "joules": 12018.503001816256,
+      "joules_per_verified_witness": 14.87438490323794,
+      "tier": "frontier",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "D",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 811,
+      "joules": 12017.172229524384,
+      "joules_per_verified_witness": 14.81772161470331,
+      "tier": "frontier",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "all",
+      "budget_ms": 10000,
+      "covered": 108,
+      "credited_witnesses_covered": 2021,
+      "joules": 36518.340923536896,
+      "joules_per_verified_witness": 18.069441327826272,
+      "tier": "frontier",
+      "trials": 128,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 20
+      }
+    },
+    {
+      "arm": "A",
+      "budget_ms": 30000,
+      "covered": 13,
+      "credited_witnesses_covered": 287,
+      "joules": 600.9884682412325,
+      "joules_per_verified_witness": 2.094036474708127,
+      "tier": "frontier",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 19
+      }
+    },
+    {
+      "arm": "B",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 153,
+      "joules": 35400.92118155934,
+      "joules_per_verified_witness": 231.37856981411332,
+      "tier": "frontier",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "C",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 833,
+      "joules": 35439.16014680028,
+      "joules_per_verified_witness": 42.544009780072365,
+      "tier": "frontier",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "D",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 827,
+      "joules": 35452.58513520836,
+      "joules_per_verified_witness": 42.86890584668484,
+      "tier": "frontier",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "all",
+      "budget_ms": 30000,
+      "covered": 109,
+      "credited_witnesses_covered": 2100,
+      "joules": 106893.65493180921,
+      "joules_per_verified_witness": 50.90174044371867,
+      "tier": "frontier",
+      "trials": 128,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 19
+      }
+    },
+    {
+      "arm": "B",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 127,
+      "joules": 11907.470720740237,
+      "joules_per_verified_witness": 93.75961197433257,
+      "tier": "frontier_full_duration",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "C",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 808,
+      "joules": 12018.503001816256,
+      "joules_per_verified_witness": 14.87438490323794,
+      "tier": "frontier_full_duration",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "D",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 811,
+      "joules": 12017.172229524384,
+      "joules_per_verified_witness": 14.81772161470331,
+      "tier": "frontier_full_duration",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "all",
+      "budget_ms": 10000,
+      "covered": 96,
+      "credited_witnesses_covered": 1746,
+      "joules": 35943.14595208088,
+      "joules_per_verified_witness": 20.585994245178053,
+      "tier": "frontier_full_duration",
+      "trials": 96,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "B",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 153,
+      "joules": 35400.92118155934,
+      "joules_per_verified_witness": 231.37856981411332,
+      "tier": "frontier_full_duration",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "C",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 833,
+      "joules": 35439.16014680028,
+      "joules_per_verified_witness": 42.544009780072365,
+      "tier": "frontier_full_duration",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "D",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 827,
+      "joules": 35452.58513520836,
+      "joules_per_verified_witness": 42.86890584668484,
+      "tier": "frontier_full_duration",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "all",
+      "budget_ms": 30000,
+      "covered": 96,
+      "credited_witnesses_covered": 1813,
+      "joules": 106292.66646356798,
+      "joules_per_verified_witness": 58.628056516033084,
+      "tier": "frontier_full_duration",
+      "trials": 96,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "A",
+      "budget_ms": 10000,
+      "covered": 24,
+      "credited_witnesses_covered": 558,
+      "joules": 1303.457699603887,
+      "joules_per_verified_witness": 2.3359456982148514,
+      "tier": "hard",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 8
+      }
+    },
+    {
+      "arm": "B",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 155,
+      "joules": 11902.853469855863,
+      "joules_per_verified_witness": 76.79260303132816,
+      "tier": "hard",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "C",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 788,
+      "joules": 11999.59000642668,
+      "joules_per_verified_witness": 15.227906099526244,
+      "tier": "hard",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "D",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 777,
+      "joules": 11974.891351058293,
+      "joules_per_verified_witness": 15.411700580512605,
+      "tier": "hard",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "all",
+      "budget_ms": 10000,
+      "covered": 120,
+      "credited_witnesses_covered": 2278,
+      "joules": 37180.79252694472,
+      "joules_per_verified_witness": 16.32168240866757,
+      "tier": "hard",
+      "trials": 128,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 8
+      }
+    },
+    {
+      "arm": "A",
+      "budget_ms": 30000,
+      "covered": 24,
+      "credited_witnesses_covered": 557,
+      "joules": 1279.909784359796,
+      "joules_per_verified_witness": 2.297863167611842,
+      "tier": "hard",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 8
+      }
+    },
+    {
+      "arm": "B",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 172,
+      "joules": 35411.0884469865,
+      "joules_per_verified_witness": 205.87842120340986,
+      "tier": "hard",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "C",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 781,
+      "joules": 35488.47671019311,
+      "joules_per_verified_witness": 45.439790922142265,
+      "tier": "hard",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "D",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 783,
+      "joules": 35502.28879982474,
+      "joules_per_verified_witness": 45.341365006161865,
+      "tier": "hard",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "all",
+      "budget_ms": 30000,
+      "covered": 120,
+      "credited_witnesses_covered": 2293,
+      "joules": 107681.76374136415,
+      "joules_per_verified_witness": 46.961083184197186,
+      "tier": "hard",
+      "trials": 128,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 8
+      }
+    },
+    {
+      "arm": "A",
+      "budget_ms": 10000,
+      "covered": 10,
+      "credited_witnesses_covered": 224,
+      "joules": 505.1485576886665,
+      "joules_per_verified_witness": 2.2551274896815467,
+      "tier": "medium",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 22
+      }
+    },
+    {
+      "arm": "B",
+      "budget_ms": 10000,
+      "covered": 32,
+      "credited_witnesses_covered": 158,
+      "joules": 11921.064077096646,
+      "joules_per_verified_witness": 75.44977263985218,
+      "tier": "medium",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "C",
+      "budget_ms": 10000,
+      "covered": 19,
+      "credited_witnesses_covered": 401,
+      "joules": 6490.316843946309,
+      "joules_per_verified_witness": 16.185328787896033,
+      "tier": "medium",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 13
+      }
+    },
+    {
+      "arm": "D",
+      "budget_ms": 10000,
+      "covered": 18,
+      "credited_witnesses_covered": 373,
+      "joules": 6108.538602728397,
+      "joules_per_verified_witness": 16.376779095786585,
+      "tier": "medium",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 14
+      }
+    },
+    {
+      "arm": "all",
+      "budget_ms": 10000,
+      "covered": 79,
+      "credited_witnesses_covered": 1156,
+      "joules": 25025.06808146002,
+      "joules_per_verified_witness": 21.647982769429085,
+      "tier": "medium",
+      "trials": 128,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 49
+      }
+    },
+    {
+      "arm": "A",
+      "budget_ms": 30000,
+      "covered": 12,
+      "credited_witnesses_covered": 267,
+      "joules": 665.963264908947,
+      "joules_per_verified_witness": 2.4942444378612247,
+      "tier": "medium",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 20
+      }
+    },
+    {
+      "arm": "B",
+      "budget_ms": 30000,
+      "covered": 32,
+      "credited_witnesses_covered": 173,
+      "joules": 35557.66176805032,
+      "joules_per_verified_witness": 205.53561715636022,
+      "tier": "medium",
+      "trials": 32,
+      "unmeasured_reasons": {}
+    },
+    {
+      "arm": "C",
+      "budget_ms": 30000,
+      "covered": 18,
+      "credited_witnesses_covered": 377,
+      "joules": 19040.634423543943,
+      "joules_per_verified_witness": 50.50566160091231,
+      "tier": "medium",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 14
+      }
+    },
+    {
+      "arm": "D",
+      "budget_ms": 30000,
+      "covered": 18,
+      "credited_witnesses_covered": 376,
+      "joules": 18992.18612859204,
+      "joules_per_verified_witness": 50.51113332072351,
+      "tier": "medium",
+      "trials": 32,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 14
+      }
+    },
+    {
+      "arm": "all",
+      "budget_ms": 30000,
+      "covered": 80,
+      "credited_witnesses_covered": 1193,
+      "joules": 74256.44558509525,
+      "joules_per_verified_witness": 62.24345816018043,
+      "tier": "medium",
+      "trials": 128,
+      "unmeasured_reasons": {
+        "trial shorter than one second of power observations": 48
+      }
+    }
+  ],
+  "jobs": 768,
+  "live_interruption_slots": [
+    385
+  ],
+  "run_id": "hhx-7bac00a9231a4d25b46fb0ff7f1307f6",
+  "search_interval": "CLOCK_MONOTONIC_RAW from native origin through worker join, before witness replay"
+}
