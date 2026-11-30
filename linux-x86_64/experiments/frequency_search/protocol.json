@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "question": "Can bounded repair deliver a checked historical station replan sooner than qualified controls at the same retune cap?",
+  "workload": "frequency_repack FCC historical domains, published final channels and modeled channel changes",
+  "development": "Use development regions for instrumentation and selecting a candidate. The 24 previously inspected F1 formulas are engineering controls.",
+  "confirmation": "Freeze candidate, controls, data builder, verifier, schedule and protocol before submitting a confirmation request. Replicate unchanged in two fresh worker pools. Any algorithm adapted to an opened confirmation suite needs fresh regions or a separate external workload for qualification.",
+  "deadline_ms": 2000,
+  "seeds": [20261130, 20261201],
+  "controls": ["greedy", "cp_sat", "sat_pb"],
+  "candidate": "repair",
+  "ordering": "One trial per arm and case in each run. Shuffle the case order with the published run seed. Rotate the solver order and reverse it in the second run. Use one warm worker per method and report cold startup separately.",
+  "clock": "From caller serialization of the complete request through an independently verified answer at the caller. All methods receive identical data, deadline and cap. Record request delivery, solve/service outcome, first verified response and cleanup. Count positive requests with no valid on-time answer at the full deadline.",
+  "quality": "Require an in-domain complete plan that obeys all recorded directed interference constraints, frozen boundary rules and the case-specific retune cap. Report exact retunes per plan and matched cost comparisons. Qualification requires no higher retune count on any matched successful request against the fastest baseline.",
+  "correctness_controls": "Exclude only the predesignated impossible-cap negative scenario from the time-to-plan population. Report its count and any purported positive result separately. Keep every other request in the primary population including unresolved requests.",
+  "selection": "Nearest-rank p95 separately in each run. Require candidate p95 at most 0.75 times the lowest baseline p95, all controls available and independently validated, zero erroneous returned plans, a valid on-time answer on every request solved by any baseline, and a strict observed speed gain in both runs. Cover each region and report misses and results by scenario. Never count a baseline crash, unsupported dependency, timeout on an impossible negative, or fixture replay as a commercial win.",
+  "publication": "Publish revisions and SHA-256 identities for protocol, data, source, verification, results and prior corrections. Report cold setup, environment and sample size. Model cost using observed total time and explicitly assumed buyer volume and compute prices."
+}
