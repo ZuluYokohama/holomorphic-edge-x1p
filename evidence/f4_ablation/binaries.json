@@ -1,0 +1,26 @@
+{
+ "base": {
+  "flags": [],
+  "sha256": "aba13c68bdee111f5df9b49a16ccbec53e39f22be3344101f0494cc3f1b15d70"
+ },
+ "norestart": {
+  "flags": [
+   "/DHX1P_ABLATE_NO_RESTART=1"
+  ],
+  "sha256": "d0796c962131f47e4b920575acdc17dfbcdd817bb323de9f31185c479f790c45"
+ },
+ "noreduce": {
+  "flags": [
+   "/DHX1P_ABLATE_NO_REDUCE=1"
+  ],
+  "sha256": "26971896d9e78d9b49a64d04f20b1ff4207559661da3a938fb21907451477868"
+ },
+ "neither": {
+  "flags": [
+   "/DHX1P_ABLATE_NO_RESTART=1",
+   "/DHX1P_ABLATE_NO_REDUCE=1"
+  ],
+  "sha256": "9e16b56e3a9160b295cf8caf538e846ee3a8e5575566fe98c2f73bf5a075021b"
+ },
+ "r2bin_hx1p_gate3_sha256": "aba13c68bdee111f5df9b49a16ccbec53e39f22be3344101f0494cc3f1b15d70"
+}

@@ -14,6 +14,13 @@ typedef struct {
 } clause_t;
 
 #define LUBY_UNIT 128u
+/* Ablation switches for research builds only. Both default to 0, which is the r2.1 behavior. */
+#ifndef HX1P_ABLATE_NO_RESTART
+#define HX1P_ABLATE_NO_RESTART 0
+#endif
+#ifndef HX1P_ABLATE_NO_REDUCE
+#define HX1P_ABLATE_NO_REDUCE 0
+#endif
 #define KEEP_GLUE 2u
 #define CLAUSE_DECAY (1.0 / 0.999)
 
@@ -577,7 +584,7 @@ static bool init(solver_t *s, const hx1p_search_hooks_t *hooks)
     }
     /* Capacities forced below 64 (solver-control builds) keep r1 stop-at-capacity semantics,
        so the partitioned-proof path stays exercisable. */
-    s->reduce_enabled = learned >= 64u;
+    s->reduce_enabled = HX1P_ABLATE_NO_REDUCE ? false : learned >= 64u;
     s->pool_capacity = (learned_room - learned * LEARNED_ENTRY_BYTES - 1024u) / sizeof(int32_t);
     if (s->pool_capacity > UINT32_MAX) {
         s->pool_capacity = UINT32_MAX;   /* clause bases are 32-bit offsets */
@@ -753,7 +760,7 @@ hx1p_search_result_t hx1p_cpu_solve_hooked(const hx1p_wcnf_t *formula, hx1p_aren
         return s.result;
     }
     uint64_t restart_index = 0, conflicts_since_restart = 0;
-    uint64_t restart_limit = LUBY_UNIT * luby(++restart_index);
+    uint64_t restart_limit = HX1P_ABLATE_NO_RESTART ? UINT64_MAX : LUBY_UNIT * luby(++restart_index);
     for (;;) {
         if (hooks != NULL) {
             if (hooks->stop != NULL && hooks->stop(hooks->context)) {
