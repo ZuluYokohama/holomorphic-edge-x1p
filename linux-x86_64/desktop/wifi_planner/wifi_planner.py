@@ -54,8 +54,24 @@ def dropdown(items):
     return Gtk.DropDown.new_from_strings(items)
 
 
-def name_control(widget, title):
+def name_control(widget, title, description=None):
     widget.update_property([Gtk.AccessibleProperty.LABEL], [title])
+    if description:
+        widget.update_property([Gtk.AccessibleProperty.DESCRIPTION], [description])
+
+
+def radio_factory():
+    factory = Gtk.SignalListItemFactory()
+    def setup(_, item):
+        text = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.MIDDLE, max_width_chars=27)
+        item.set_child(text)
+    def bind(_, item):
+        name = item.get_item().get_string()
+        item.get_child().set_label(name)
+        item.get_child().set_tooltip_text(name)
+    factory.connect("setup", setup)
+    factory.connect("bind", bind)
+    return factory
 
 
 STATUSES = {
@@ -77,19 +93,19 @@ class Planner(Gtk.ApplicationWindow):
         self.survey = example()
         self.report = None
         self.export_button = button("Export report…", self.save)
+        name_control(self.export_button, "Export aggregate report")
         self.export_button.set_tooltip_text("Save aggregate scores to a local JSON file")
         bar = Gtk.HeaderBar()
         bar.set_title_widget(Gtk.Label(label="Home Wi-Fi Planner"))
-        bar.pack_end(self.export_button)
         self.set_titlebar(bar)
 
-        scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+        scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.EXTERNAL)
         self.set_child(scroll)
         page = box(12)
         inset(page, 20)
         scroll.set_child(page)
         page.append(label("2.4 GHz channel planner", "planner-title"))
-        page.append(label("Compare your router’s 20 MHz channels using the Wi-Fi radios visible from one location."))
+        page.append(label("Compare channel overlap using nearby Wi-Fi observations."))
         actions = flow(3)
         actions.set_halign(Gtk.Align.START)
         page.append(actions)
@@ -109,26 +125,29 @@ class Planner(Gtk.ApplicationWindow):
         panels.set_homogeneous(True)
         page.append(panels)
 
-        def arrange(adjustment):
-            side_by_side = adjustment.get_page_size() >= 760
-            panels.set_orientation(Gtk.Orientation.HORIZONTAL if side_by_side else Gtk.Orientation.VERTICAL)
-            panels.set_homogeneous(side_by_side)
-        scroll.get_hadjustment().connect("changed", arrange)
         settings = box(8)
         settings.set_size_request(280, -1)
         settings.add_css_class("panel")
         panels.append(settings)
         settings.append(label("Router settings", "section-title"))
-        settings.append(label("Home access point"))
+        home_label = label("_Home access point")
+        home_label.set_use_underline(True)
+        settings.append(home_label)
         self.home = dropdown(["Choose a radio…"])
-        name_control(self.home, "Home access point")
+        self.home.set_factory(radio_factory())
+        self.home.set_list_factory(radio_factory())
+        name_control(self.home, "Home access point", "Select your own radio to exclude its signal. Choose Home radio is absent if it is missing.")
         self.home.set_hexpand(True)
+        home_label.set_mnemonic_widget(self.home)
         self.home.connect("notify::selected", self.refresh)
         settings.append(self.home)
         self.manual_current = box(4)
-        self.manual_current.append(label("Current router channel"))
+        current_label = label("_Current router channel")
+        current_label.set_use_underline(True)
+        self.manual_current.append(current_label)
         self.current = dropdown(["Unknown"] + [str(ch) for ch in range(1, 15)])
         name_control(self.current, "Current router channel")
+        current_label.set_mnemonic_widget(self.current)
         self.current.connect("notify::selected", self.refresh)
         self.manual_current.append(self.current)
         settings.append(self.manual_current)
@@ -160,6 +179,24 @@ class Planner(Gtk.ApplicationWindow):
         results.append(self.rows)
         self.details = label("", "footnote")
         results.append(self.details)
+        self.action_hint = label("", "footnote")
+        results.append(self.action_hint)
+        self.export_button.set_halign(Gtk.Align.START)
+        results.append(self.export_button)
+
+        def arrange():
+            side_by_side = scroll.get_hadjustment().get_page_size() >= 760
+            if side_by_side:
+                page.remove_css_class("compact")
+            else:
+                page.add_css_class("compact")
+            panels.set_orientation(Gtk.Orientation.HORIZONTAL if side_by_side else Gtk.Orientation.VERTICAL)
+            panels.set_homogeneous(side_by_side)
+            panels.reorder_child_after(settings if side_by_side else results, None)
+            return False
+
+        # GTK finishes its allocation before we reflow its children.
+        scroll.get_hadjustment().connect("changed", lambda *_: GLib.idle_add(arrange))
         method = Gtk.Expander(label="How the score is calculated")
         explanation = label("Each neighboring radio contributes its signal quality (0–100) multiplied by the fraction of its modeled 20 MHz band overlapping the candidate. The planner tests every selected channel. Lower scores indicate less modeled overlap. Unknown widths are assumed to be 20 MHz. Airtime, interference from other devices and throughput are not measured. Home radio identifiers stay in memory. Exports contain only aggregate results.")
         inset(explanation, 8)
@@ -278,6 +315,16 @@ class Planner(Gtk.ApplicationWindow):
             if c[key]:
                 notes.append(f"{c[key]} {caption}")
         self.details.set_text(" · ".join(notes))
+        hint = ""
+        if ranked:
+            if self.survey.source == "example":
+                hint = "Example only. Read local Wi-Fi or enter observations to plan your own router."
+            elif c["unknown_width"]:
+                hint = "Check neighbor widths if possible. An unreported width is modeled as 20 MHz and can change the ranking."
+            elif report["reduction_twentieths"]:
+                hint = f"To try this result, set the 2.4 GHz radio to 20 MHz and channel {report['preferred_channel']} in your router."
+        self.action_hint.set_text(hint)
+        self.action_hint.set_visible(bool(hint))
 
     def read_wifi(self, *_):
         self.request += 1
@@ -309,7 +356,7 @@ class Planner(Gtk.ApplicationWindow):
         content.append(label("Enter one 20 MHz radio per line, including your home radio if observed."))
         content.append(label("Use channel, signal percentage, and optional age in seconds. For example, 6, 75, 20.", "footnote"))
         text = Gtk.TextView(monospace=True, wrap_mode=Gtk.WrapMode.WORD_CHAR)
-        name_control(text, "Radio observations")
+        name_control(text, "Radio observations", "Enter one 20 MHz radio per line: channel, signal percentage, and optionally age in seconds.")
         scroll = Gtk.ScrolledWindow(vexpand=True, min_content_height=90)
         scroll.set_child(text)
         content.append(scroll)

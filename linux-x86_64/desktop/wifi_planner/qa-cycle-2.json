@@ -1,0 +1,27 @@
+{
+  "application": "Home Wi-Fi Planner",
+  "version": "0.1.1",
+  "host": "Ubuntu 26.04.1 LTS, x86_64, GTK 4.22.4 on a private Xvfb display",
+  "artifacts": {
+    "build/home-wifi-planner_0.1.1_all.deb": "4cf5fbfd4590b1be895d12feeaae4870d3ae448a18dc3263cd5bf581646c246d",
+    "build/native-preview-0.1.1.png": "ea1645253323c6cc18533d1f36098e1223595a67ced1251f46393cc40c2e8ed5",
+    "build/compact-preview-0.1.1.png": "9b8f3d3cf75f7c2329eef45b3e9954e296ca05c5630cdb87d9fad0bdda0d2c6d"
+  },
+  "observed_changes": [
+    "Requested 390 × 640 pixels on the same display. Version 0.1.0 stayed at 634 × 640; version 0.1.1 reached 390 × 640, with equal horizontal adjustment extent and visible width. All three example scores are visible before scrolling.",
+    "AT-SPI exposed the 0.1.0 home selector as a combo box named Home router · ch 6 with no description. The 0.1.1 combo box is named Home access point and describes the exclusion of the user's own radio.",
+    "Example recommendations now identify the next action to use real observations. When unknown neighbor widths affect the modeled comparison, the result explicitly describes the assumption."
+  ],
+  "checks": [
+    {"command": "/usr/bin/python3 -B -m unittest -v test_planner", "tests_passed": 6},
+    {"command": "./test-on-private-display.sh", "tests_passed": 2, "coverage": "Manual entry, settings, sample ranking, narrow width, long network name and unknown width guidance."},
+    {"command": "./test-on-private-display.sh dbus-run-session -- /usr/bin/python3 -B test_accessibility.py", "tests_passed": 1, "coverage": "Queried an independent AT-SPI client for the combo box, its instructions, the export button and all 13 checkbox roles. Sent X11 Tab and Space events; AT-SPI reported the focused channel and its updated unchecked state."},
+    {"check": "Package", "result": "Independent rebuild was byte-identical; extracted package desktop entry passed desktop-file-validate and its installed-layout launcher mapped the observed native window."},
+    {"check": "Native previews", "result": "Visually inspected the compact 390 × 640 and regular 970 × 765 layouts. Both previews use synthetic example observations."}
+  ],
+  "limitations": [
+    "Tested on one Ubuntu host. The AT-SPI check covers control semantics and keyboard state, without a spoken screen-reader session or user study.",
+    "Sizing checks cover these two dimensions at the test display's default scaling. Additional themes, scaling settings and Linux distributions remain untested.",
+    "Scores model overlap at a single survey location. They do not establish a measured throughput improvement."
+  ]
+}

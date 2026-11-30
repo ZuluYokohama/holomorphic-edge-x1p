@@ -1,7 +1,8 @@
 """Run with a private display (e.g. xvfb-run -a /usr/bin/python3 -B test_gui.py)."""
-import sys
+import os
 from unittest import TestCase, main
 
+from model import Radio, Survey, clock
 from wifi_planner import Application, Gio, GLib, Gtk
 
 
@@ -14,6 +15,48 @@ def children(widget):
 
 
 class NativePlannerCheck(TestCase):
+    def test_compact_width_and_unknown_neighbor_width(self):
+        self.assertTrue(Gtk.init_check(), "A private graphics display is required")
+        app = Application()
+        app.set_application_id("org.missionlab.HomeWifiPlanner.CompactTest")
+        app.set_flags(Gio.ApplicationFlags.NON_UNIQUE)
+        app.register(None)
+        app.activate()
+        win = app.get_active_window()
+        try:
+            win.set_default_size(390, 640)
+            def settle():
+                loop = GLib.MainLoop()
+                def finish():
+                    loop.quit()
+                    return GLib.SOURCE_REMOVE
+                GLib.timeout_add(450, finish)
+                loop.run()
+            settle()
+            adj = win.get_child().get_hadjustment()
+            self.assertLessEqual(win.get_width(), 390)
+            self.assertLessEqual(adj.get_upper(), adj.get_page_size() + 1)
+            _, bounds = win.headline.compute_bounds(win)
+            self.assertLess(bounds.get_y() + bounds.get_height(), win.get_height())
+            self.assertIn("Example only", win.action_hint.get_text())
+            preview = os.environ.get("WIFI_PLANNER_COMPACT_PREVIEW")
+            if preview:
+                from PIL import ImageGrab
+                image = ImageGrab.grab(xdisplay=os.environ["DISPLAY"])
+                image.crop((0, 0, 390, 640)).save(preview)
+            data = Survey("NetworkManager", (
+                Radio("aa", "A very long home radio network name", 6, 80, clock()),
+                Radio("bb", "Neighbor", 1, 40, clock(), width=None)))
+            win.set_survey(data)
+            win.home.set_selected(2)
+            win.allowed[6].set_active(True)
+            settle()
+            self.assertIn("unreported width", win.action_hint.get_text())
+            self.assertLessEqual(adj.get_upper(), adj.get_page_size() + 1)
+        finally:
+            win.close()
+            app.quit()
+
     def test_home_manual_and_controls(self):
         self.assertTrue(Gtk.init_check(), "A private graphics display is required")
         app = Application()

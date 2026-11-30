@@ -1,4 +1,4 @@
-# Home Wi-Fi Planner 0.1.0
+# Home Wi-Fi Planner 0.1.1
 
 A local GTK4 desktop application for choosing a 20 MHz channel on a 2.4 GHz home router. Launch it with Ubuntu’s system Python and PyGObject.
 
@@ -21,10 +21,11 @@ The local JSON export contains the source type, channel settings, counts, scores
 ```sh
 /usr/bin/python3 -B -m unittest -v test_planner
 ./test-on-private-display.sh
+./test-on-private-display.sh dbus-run-session -- /usr/bin/python3 -B test_accessibility.py
 ./build-deb.sh
-dpkg-deb -I build/home-wifi-planner_0.1.0_all.deb
+dpkg-deb -I build/home-wifi-planner_0.1.1_all.deb
 staging=$(mktemp -d)
-dpkg-deb -x build/home-wifi-planner_0.1.0_all.deb "$staging"
+dpkg-deb -x build/home-wifi-planner_0.1.1_all.deb "$staging"
 "$staging/usr/bin/home-wifi-planner"
 ```
 
@@ -33,3 +34,7 @@ The architecture-independent package targets Ubuntu with Python 3.10+, GTK4 and 
 The private-display helper uses Ubuntu’s cookie-protected `xvfb-run` and an installed `Xvfb`. When those commands are absent, it downloads the distribution’s `xvfb` package with APT, extracts it into a temporary directory and removes it after the test. This mode requires APT repository access, `dpkg-deb`, `xauth` and the Xvfb runtime libraries. For an offline run, point `WIFI_XVFB_DIR` at a previously extracted package tree containing `usr/bin/Xvfb` and `usr/bin/xvfb-run`. The helper also accepts a test command as arguments.
 
 [Cycle 1 verification record](qa-cycle-1.json)
+
+On a compact window, the comparison appears before the settings. The home and current-channel fields support Alt+H and Alt+C mnemonics when visible. Use Tab to reach each supported-channel checkbox and Space to toggle it. Export is in the comparison panel. The accessibility test uses the AT-SPI interface to inspect the running application in an isolated D-Bus session, and sends actual X11 key events on the private display. It requires the Ubuntu AT-SPI introspection bindings, X11's test extension library and `xwininfo`.
+
+[Cycle 2 verification record](qa-cycle-2.json)

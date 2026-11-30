@@ -9,3 +9,4 @@ headerbar { box-shadow: none; }
 progressbar trough { min-height: 9px; border-radius: 6px; background-color: alpha(currentColor, .13); }
 progressbar progress { min-height: 9px; border-radius: 6px; }
 .footnote { font-size: .92em; }
+.compact .planner-title { font-size: 19pt; }
