@@ -1,0 +1,111 @@
+{
+  "binary_sha256": "8f83048d80e474b6fabbf9588acb7fd9dced81be52427bf94aa23bff90f8d2be",
+  "rows": [
+    {
+      "budget_ns": 10000000000,
+      "filtered_scale": 100000000,
+      "id": "SIEMENS1",
+      "metrics": {
+        "arc_revisions": 73744976,
+        "arena_limit_bytes": 65962956,
+        "arena_used_bytes": 1612562,
+        "budget_prunes": 30005437,
+        "decisions": 733684,
+        "ffi_buffer_bytes": 1145908,
+        "fixed_pair_checks": 35714496,
+        "workspace_limit_bytes": 67108864
+      },
+      "on_time_verified": false,
+      "quality_budget": 220011826,
+      "raw_scale": 10000000000000,
+      "raw_units": null,
+      "score": null,
+      "solve_return_ns": 10002338207,
+      "status": "UNKNOWN",
+      "verified_return_ns": 10002341121
+    },
+    {
+      "budget_ns": 10000000000,
+      "filtered_scale": 100000000,
+      "id": "SIEMENS2",
+      "metrics": {
+        "arc_revisions": 81170486,
+        "arena_limit_bytes": 61021340,
+        "arena_used_bytes": 5828849,
+        "budget_prunes": 4380171,
+        "decisions": 107293,
+        "ffi_buffer_bytes": 6087524,
+        "fixed_pair_checks": 37019326,
+        "workspace_limit_bytes": 67108864
+      },
+      "on_time_verified": false,
+      "quality_budget": 1427367441,
+      "raw_scale": 1000000000000,
+      "raw_units": null,
+      "score": null,
+      "solve_return_ns": 10011087160,
+      "status": "UNKNOWN",
+      "verified_return_ns": 10011088864
+    },
+    {
+      "budget_ns": 10000000000,
+      "filtered_scale": 100000000,
+      "id": "SIEMENS3",
+      "metrics": {
+        "arc_revisions": 153682060,
+        "arena_limit_bytes": 63613796,
+        "arena_used_bytes": 4455975,
+        "budget_prunes": 3744294,
+        "decisions": 349771,
+        "ffi_buffer_bytes": 3495068,
+        "fixed_pair_checks": 50609457,
+        "workspace_limit_bytes": 67108864
+      },
+      "on_time_verified": false,
+      "quality_budget": 518581317,
+      "raw_scale": 1000000000000,
+      "raw_units": null,
+      "score": null,
+      "solve_return_ns": 10006601367,
+      "status": "UNKNOWN",
+      "verified_return_ns": 10006603578
+    },
+    {
+      "budget_ns": 10000000000,
+      "filtered_scale": 100000000,
+      "id": "SIEMENS4",
+      "metrics": {
+        "arc_revisions": 43231086,
+        "arena_limit_bytes": 56784744,
+        "arena_used_bytes": 9619441,
+        "budget_prunes": 2350987,
+        "decisions": 183228,
+        "ffi_buffer_bytes": 10324120,
+        "fixed_pair_checks": 68089492,
+        "workspace_limit_bytes": 67108864
+      },
+      "on_time_verified": false,
+      "quality_budget": 7724646787,
+      "raw_scale": 100000000000000000,
+      "raw_units": null,
+      "score": null,
+      "solve_return_ns": 10019241820,
+      "status": "UNKNOWN",
+      "verified_return_ns": 10019243279
+    }
+  ],
+  "scope": "in-process native diagnostic on previously designated Siemens development only; no control or latency qualification",
+  "sources": {
+    "experiments/frequency_cost259/benchmark.py": "81291dd65374d0b52ec653c4bd4a30ea660c31b28a01179543dd8c68c1d78f60",
+    "experiments/frequency_cost259/sources.json": "25e177c4f3af37e781fca6d7c20a3e48b8bf41616612220d6724d16adc1e2c04",
+    "experiments/frequency_cost259/sources.py": "4a6ac8f974a9655b80308a504edbd04fb6da7215d0c5b20d0cbbf1d31a33eded",
+    "experiments/frequency_cost259/weighted-census.json": "e20830fac41c3c4bb7b1a50b305da83bf8ad8988b343a55c31285f50c8cd7569",
+    "experiments/frequency_cost259/weighted.py": "f5360dfdc56a5adc4aeb8362bd0c7a190dea914317d1ba817864e2b27b2d1e91",
+    "experiments/frequency_native/engine.py": "f8a645bac463137ff7ec00053d266f15a6c848286ee5be690ec7d1e99a1c1e9e",
+    "experiments/frequency_shift/engine.py": "87471047fee4e02bccca13d733bfa8ca2a82ba671451c7b1225db299bf2c1575",
+    "experiments/frequency_shift/solver.c": "ad6302a55ad7611562ebc4d1b953f61de3b4c692229a5682e78b6c3ebb9c4666",
+    "experiments/frequency_weighted/development_probe.py": "f37faf262664fb3be63c5a5e25294e9f74b8eee52c8259a7ae6a8b5768d29856",
+    "experiments/frequency_weighted/engine.py": "5ed5065594517afc5b054d177018b5afc889cf0a6409706272c0516018c1d136",
+    "experiments/frequency_weighted/solver.c": "0f260cbb7fc6e0e0401ec8ddd5360265d3bff19c01e19e182329eb346d547a1b"
+  }
+}

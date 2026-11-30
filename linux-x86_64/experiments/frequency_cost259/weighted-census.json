@@ -1,0 +1,396 @@
+{
+  "networks": {
+    "K": {
+      "best_verified_units": 447226184,
+      "carriers": 267,
+      "cells": 264,
+      "cost_pairs": 20160,
+      "domain_entries": 13350,
+      "fixed_channels": 0,
+      "group": "K",
+      "hard_rules": 1053,
+      "lower_median_verified_units": 447226184,
+      "max_tolerable": "1",
+      "raw_scale": 1000000000,
+      "scale": 1000000000,
+      "scenario_sha256": "c13bf7b98b281f80006b52db61cea48ca7f4cfd1da63a5ba9f3189026b1554c0",
+      "significance": "0.0001",
+      "site_ids": 92,
+      "source_references": {
+        "data/K/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "assignment_sha256": "396f0a0b104bb931d64e7bff62666ee51a03bacb765403aedbe48bae20894569",
+          "filtered_score": "0.447226184",
+          "filtered_units": 447226184,
+          "raw_score": "0.447226184",
+          "raw_units": 447226184,
+          "sha256": "f3da38dd707ca965857e9739135669f8846e8ca062c2dcaf6a874742aa9f72d6",
+          "status": "complete"
+        },
+        "data/K/ASSIGNMENTS/TA-Siemens.ass.gz": {
+          "assignment_sha256": "1ebd9bae2860a21a08675052cc35bc97da4a1a6ba08fb635c28041a3ea941df6",
+          "filtered_score": "0.458466515",
+          "filtered_units": 458466515,
+          "raw_score": "0.458466515",
+          "raw_units": 458466515,
+          "sha256": "9e33c488b961e2881c22f9978a41f68a651d02e55e7f914d16c95c598f6ef0c3",
+          "status": "complete"
+        }
+      },
+      "split": "confirmation",
+      "sum_coefficients": 4131566005814,
+      "sum_max_pair_coefficients": 4010830508520
+    },
+    "SIEMENS1": {
+      "best_verified_units": 220011826,
+      "carriers": 930,
+      "cells": 506,
+      "cost_pairs": 36745,
+      "domain_entries": 39990,
+      "fixed_channels": 0,
+      "group": "Siemens",
+      "hard_rules": 6039,
+      "lower_median_verified_units": 253464957,
+      "max_tolerable": "1",
+      "raw_scale": 10000000000000,
+      "scale": 100000000,
+      "scenario_sha256": "7a642c708059618c2c41c4f0341820e35bbc50a0b21c701fc559568824f170c7",
+      "significance": "0.001",
+      "site_ids": 179,
+      "source_references": {
+        "data/SIEMENS1/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "f075339ee66b8546469ca826e61d48fc2f4e40d7b5a8e8c71abd8d0624c66f3d",
+          "filtered_score": "2.20011826",
+          "filtered_units": 220011826,
+          "raw_score": "2.6791441463582",
+          "raw_units": 26791441463582,
+          "sha256": "8f8778bfbb64739ac5fbf9d141380c0105ff16b5826c13d69fec1ea0e4283cc5",
+          "status": "complete"
+        },
+        "data/SIEMENS1/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "b9922388b84d8167eb2c1b09ab4fe57b469c6984250ee8edfa2b33bdf14e568a",
+          "filtered_score": "2.78425788",
+          "filtered_units": 278425788,
+          "raw_score": "3.1580237560762",
+          "raw_units": 31580237560762,
+          "sha256": "4473f27e913091b6a70cfc601105ae033211e7ad9a4693a185d144bbbc87797b",
+          "status": "complete"
+        },
+        "data/SIEMENS1/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "c05e0b513fc6e340fd217ffa725320d885303339bf863914b84abb75d0e6e928",
+          "filtered_score": "2.53464957",
+          "filtered_units": 253464957,
+          "raw_score": "2.98707379401",
+          "raw_units": 29870737940100,
+          "sha256": "480d1d9c2fc08b64f78ff60a880785d4ca52fbf4b8c3065bc8cbef50e9dedccf",
+          "status": "complete"
+        },
+        "data/SIEMENS1/ASSIGNMENTS/min_sum_10min.ass.gz": {
+          "assignment_sha256": "5a2ddfbd603b963cf4fa586bd4cd5891ff6a8c8757041893077c9e948eadb4c0",
+          "filtered_score": "3.35630016",
+          "filtered_units": 335630016,
+          "raw_score": "3.79102612782",
+          "raw_units": 37910261278200,
+          "sha256": "5dd9a15791abd70f97bc51cffe7dd6c82b415de720ad30a43840c5b215a3ea64",
+          "status": "complete"
+        },
+        "data/SIEMENS1/ASSIGNMENTS/siemens_2.ass.gz": {
+          "assignment_sha256": "ad44aa8708ba5d271686e643d514db227bed8d4e85043d0a5abe67ba20105b65",
+          "filtered_score": "2.30104662",
+          "filtered_units": 230104662,
+          "raw_score": "2.7952544100492",
+          "raw_units": 27952544100492,
+          "sha256": "fa0026e73f0f4542444a7f9a6e097f38c72d68b95c4b4839b6df017f56e3ea07",
+          "status": "complete"
+        }
+      },
+      "split": "development",
+      "sum_coefficients": 487095322545,
+      "sum_max_pair_coefficients": 437520384101
+    },
+    "SIEMENS2": {
+      "best_verified_units": 1427367441,
+      "carriers": 977,
+      "cells": 254,
+      "cost_pairs": 229105,
+      "domain_entries": 74252,
+      "fixed_channels": 0,
+      "group": "Siemens",
+      "hard_rules": 17761,
+      "lower_median_verified_units": 1475105742,
+      "max_tolerable": "1",
+      "raw_scale": 1000000000000,
+      "scale": 100000000,
+      "scenario_sha256": "5f6a3b17ec9a3b69ad9b2bd7a7e4162b9ff8d06bb3e8a9cb8ab8d248172ed0a2",
+      "significance": "0.001",
+      "site_ids": 86,
+      "source_references": {
+        "data/SIEMENS2/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "assignment_sha256": "6ad972a100bbdfd9baabfd0bd9c1b1bfddeecd10eab6969852edf32e89385b23",
+          "filtered_score": "14.27534515",
+          "filtered_units": 1427534515,
+          "raw_score": "16.357719410328",
+          "raw_units": 16357719410328,
+          "sha256": "ace7660989554a961d41f91a0b3a83f82df2c46c2a5c6733e66e87f5c1830acf",
+          "status": "complete"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "0dbdd43eb3150c7b0c837c82614a58e7387a654deb9ad682eaf4da88c14cb051",
+          "filtered_score": "14.27367441",
+          "filtered_units": 1427367441,
+          "raw_score": "16.36425858696",
+          "raw_units": 16364258586960,
+          "sha256": "0356d51aa166fac00f9a48f77e19907e80e1513f0b78e821550e8e2f97f23a53",
+          "status": "complete"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "20c05e602f152d58019823fb94792451c8663d00733f5d3ca694829615a28680",
+          "filtered_score": "15.4619762",
+          "filtered_units": 1546197620,
+          "raw_score": "17.368431319421",
+          "raw_units": 17368431319421,
+          "sha256": "f9ab3da0867656049041188f71cec4523b9948520297ba563615a4cef8f5642b",
+          "status": "complete"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "8b761b204468c2ed3601138fedc3917b29f2afa89ed41665517f8e676b92d468",
+          "filtered_score": "15.05463333",
+          "filtered_units": 1505463333,
+          "raw_score": "17.135825142479",
+          "raw_units": 17135825142479,
+          "sha256": "de1c76dda14762ba7bfedcc9c1c222516dd2820a76e5cc205205e6054f898942",
+          "status": "complete"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/min_sum_10min.ass.gz": {
+          "assignment_sha256": "3d481637c6d7cb578893bafc6a77e8ea6704d710766727180a3b3e7ef5f0bcb5",
+          "filtered_score": "17.33070698",
+          "filtered_units": 1733070698,
+          "raw_score": "19.310882073551",
+          "raw_units": 19310882073551,
+          "sha256": "4d55735210f722dddb5df062937abd868922718205e4bf6ed1f52ed4fc7dea7b",
+          "status": "complete"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/siemens_2.ass.gz": {
+          "assignment_sha256": "d9d32ea20565384b1d9989184c0dd5b4aa586ba2b34e265ba8896ff3b56bc68f",
+          "filtered_score": "14.75105742",
+          "filtered_units": 1475105742,
+          "raw_score": "16.810741846499",
+          "raw_units": 16810741846499,
+          "sha256": "8752a284b58c72da688c5700e010bf910a4db77e61a57122ea63477d43b1a1ea",
+          "status": "complete"
+        }
+      },
+      "split": "development",
+      "sum_coefficients": 626707685521,
+      "sum_max_pair_coefficients": 610820271792
+    },
+    "SIEMENS3": {
+      "best_verified_units": 518581317,
+      "carriers": 1623,
+      "cells": 894,
+      "cost_pairs": 115845,
+      "domain_entries": 83078,
+      "fixed_channels": 0,
+      "group": "Siemens",
+      "hard_rules": 23093,
+      "lower_median_verified_units": 563248304,
+      "max_tolerable": "1",
+      "raw_scale": 1000000000000,
+      "scale": 100000000,
+      "scenario_sha256": "3adaecd3f7b5156c50b296a7aa1031be0754056a7586f5d273eec69212dd3f83",
+      "significance": "0.001",
+      "site_ids": 366,
+      "source_references": {
+        "data/SIEMENS3/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "assignment_sha256": "ba0516554b52752e481bd8d968ad2270439d89f2d5f89a8c1701d06b4306dfb8",
+          "filtered_score": "5.18581317",
+          "filtered_units": 518581317,
+          "raw_score": "6.393681590316",
+          "raw_units": 6393681590316,
+          "sha256": "b4fb76fbd1018fc71279b6ceaf29206c95c2c7f7944ddb21904a995cd66ee602",
+          "status": "complete"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "reason": "Unassigned or blocked channel",
+          "sha256": "c4a19c0ee67a3deeb3f192d44ae2f50a0275a79177023910fcab50e3f1c57d01",
+          "status": "invalid_or_incomplete"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "43716c7376313c8261db053526ceb0e94bcd14cf6233205d4a7ed7449550fd70",
+          "filtered_score": "6.74927919",
+          "filtered_units": 674927919,
+          "raw_score": "7.718866969823",
+          "raw_units": 7718866969823,
+          "sha256": "55055581593c808e3fb6d0515103d1453805018a28891a44cb0dca11766fb852",
+          "status": "complete"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "c15526db50cc3fa9a998c5ef58c854abc7da7a96044872e9e7eefd426d6a32e1",
+          "filtered_score": "5.63248304",
+          "filtered_units": 563248304,
+          "raw_score": "6.830129860694",
+          "raw_units": 6830129860694,
+          "sha256": "a3e11900bbefed65620a77d30904dea5f1e1a9dc55b3ae3f5fe61b0875ade752",
+          "status": "complete"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/min_sum_12min.ass.gz": {
+          "assignment_sha256": "6e1616bd6fe47d74a9e4cb80412f71a5f651f1c049bbecee7fa97407ffb35e4b",
+          "filtered_score": "8.4201484",
+          "filtered_units": 842014840,
+          "raw_score": "9.525546693937",
+          "raw_units": 9525546693937,
+          "sha256": "e5d7f19b313899f6f1c7605bab093a65c1911d7339609f8999fafef8aa08d6fd",
+          "status": "complete"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/siemens_2.ass.gz": {
+          "assignment_sha256": "f69bddf498840da5c37a5090d97703b69abd7f6127d3b60be819f11a63797ec3",
+          "filtered_score": "5.25888191",
+          "filtered_units": 525888191,
+          "raw_score": "6.465203954617",
+          "raw_units": 6465203954617,
+          "sha256": "52bf311e334d5ff05e94f60fc332e098a911a9b3d33fc5856e5968466097d52c",
+          "status": "complete"
+        }
+      },
+      "split": "development",
+      "sum_coefficients": 781743632263,
+      "sum_max_pair_coefficients": 711490720370
+    },
+    "SIEMENS4": {
+      "best_verified_units": 7724646787,
+      "carriers": 2785,
+      "cells": 760,
+      "cost_pairs": 392498,
+      "domain_entries": 108615,
+      "fixed_channels": 0,
+      "group": "Siemens",
+      "hard_rules": 27964,
+      "lower_median_verified_units": 8187611758,
+      "max_tolerable": "1",
+      "raw_scale": 100000000000000000,
+      "scale": 100000000,
+      "scenario_sha256": "fb06327cac72ff38e87cc8f97bd1cbca879ed4982473abf810e0e414f1cbd100",
+      "significance": "0.001",
+      "site_ids": 276,
+      "source_references": {
+        "data/SIEMENS4/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "assignment_sha256": "f9d115830f93417c6cb7362f58d11616ef363d7eaa1ea502e65960cf23ca6768",
+          "filtered_score": "81.87611758",
+          "filtered_units": 8187611758,
+          "raw_score": "87.13020026153613668",
+          "raw_units": 8713020026153613668,
+          "sha256": "f7c7b3037a598ea2971db8f276c4186b84a0c289c086c41f7c13e33e1861e383",
+          "status": "complete"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "b4cea91bb02f5a5a93e579dd0d000dcd45b3b5f52348d0fdbc0a2bcb1346a6a8",
+          "filtered_score": "77.24646787",
+          "filtered_units": 7724646787,
+          "raw_score": "82.47966978770583489",
+          "raw_units": 8247966978770583489,
+          "sha256": "3670e1d7f87f5c7ff57ecbb15e4866d908009a87f039fe7c590acfeb7c2f5851",
+          "status": "complete"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "0336bb0156f5db972f5c8e3b0e1a3b6890e27671438bb72a6d53f88a2e3eeecd",
+          "filtered_score": "89.14690128",
+          "filtered_units": 8914690128,
+          "raw_score": "94.18517265790263254",
+          "raw_units": 9418517265790263254,
+          "sha256": "7251a0844e485b8b98bc33e0e6aa6fc02f726093b7b57ad19f93b8db131bfd0e",
+          "status": "complete"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "4146ee82a67901639865d9a85fa0d304fe4da16831cac5da472b814bdb7b0607",
+          "filtered_score": "83.57288614",
+          "filtered_units": 8357288614,
+          "raw_score": "88.81631787754150536",
+          "raw_units": 8881631787754150536,
+          "sha256": "df03759d1f782558a3368027217e384c49d3b5b3b6e2269e062bf7f29889c914",
+          "status": "complete"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/min_sum_13min.ass.gz": {
+          "assignment_sha256": "bb97ee03b32f7e6754c31836b7b20e7d465febe5a3c63d48484250953eb7fe40",
+          "filtered_score": "105.81675261",
+          "filtered_units": 10581675261,
+          "raw_score": "110.85267683963730893",
+          "raw_units": 11085267683963730893,
+          "sha256": "fcd86b12dd0d09a3b32c9d2e63d6898aac081d0190a02cbe6950bbd3aa94084d",
+          "status": "complete"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/siemens_2.ass.gz": {
+          "assignment_sha256": "49eb3b67bba9f24ff525666b6ae8c5844b8abd1e3cefd05bea7af3306319b09e",
+          "filtered_score": "80.96717471",
+          "filtered_units": 8096717471,
+          "raw_score": "86.17822705315294357",
+          "raw_units": 8617822705315294357,
+          "sha256": "7ad618f4b8752c6ee9e5938191b671f54564be9de8b96e72ceddf3df265ab453",
+          "status": "complete"
+        }
+      },
+      "split": "development",
+      "sum_coefficients": 2113935259402,
+      "sum_max_pair_coefficients": 2049965316568
+    },
+    "SWISSCOM": {
+      "best_verified_units": 27211,
+      "carriers": 310,
+      "cells": 148,
+      "cost_pairs": 2142,
+      "domain_entries": 7644,
+      "fixed_channels": 39,
+      "group": "SWISSCOM",
+      "hard_rules": 3984,
+      "lower_median_verified_units": 27357,
+      "max_tolerable": "1",
+      "raw_scale": 1000,
+      "scale": 1000,
+      "scenario_sha256": "8761f3360ad1b1c62a66fc442e88b23040b9604211bc090447c2a6b7ffa71aaa",
+      "significance": "0.0001",
+      "site_ids": 87,
+      "source_references": {
+        "data/SWISSCOM/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "assignment_sha256": "3451db48e7ad068758a81c81a8348435149f7b9496964d1f891ba15767a0641d",
+          "filtered_score": "27.211",
+          "filtered_units": 27211,
+          "raw_score": "27.211",
+          "raw_units": 27211,
+          "sha256": "ca3a16aecf50e0bf3cf0d3b350f8b5b8ddf1da0cac05bd4f7840410fba917e7c",
+          "status": "complete"
+        },
+        "data/SWISSCOM/ASSIGNMENTS/Swisscom.ass.gz": {
+          "reason": "Incomplete or mismatched carrier count",
+          "sha256": "3289692a3dcbb89f29e3a3f3fe794f9bb9d76b682e2c797bbb9e3d5c6520c041",
+          "status": "invalid_or_incomplete"
+        },
+        "data/SWISSCOM/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "eec8fde1605df6a2790abecb592d081f284541e17e695956562ce31d2217c096",
+          "filtered_score": "27.357",
+          "filtered_units": 27357,
+          "raw_score": "27.357",
+          "raw_units": 27357,
+          "sha256": "66e20e8db7f4de002c45332c5183ef34ff221da4527eca15e2d8098e397feb68",
+          "status": "complete"
+        },
+        "data/SWISSCOM/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "dbfbb225cee67515b6e5d1655ac5fc68827f11c74418a7bd6f04577a45c681a4",
+          "filtered_score": "29.515",
+          "filtered_units": 29515,
+          "raw_score": "29.515",
+          "raw_units": 29515,
+          "sha256": "be51540990741b447ee87b183c6805ccc8044d5ecf5cadf4fe7c5770f92aa103",
+          "status": "complete"
+        },
+        "data/SWISSCOM/ASSIGNMENTS/siemens_2.ass.gz": {
+          "reason": "Fixed initial assignment violated",
+          "sha256": "a52716f79d6e2debef0274aade49c1afe430778df1d4b70f6a3185a2797d0998",
+          "status": "invalid_or_incomplete"
+        }
+      },
+      "split": "confirmation",
+      "sum_coefficients": 635993,
+      "sum_max_pair_coefficients": 635993
+    }
+  },
+  "objective": "directed DA at or above source significance; no quantization",
+  "version": "cost259-positive-v1"
+}
