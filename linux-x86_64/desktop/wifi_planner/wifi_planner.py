@@ -92,8 +92,9 @@ class Planner(Gtk.ApplicationWindow):
         self.active_dialog = None
         self.survey = example()
         self.report = None
-        self.export_button = button("Export report…", self.save)
-        name_control(self.export_button, "Export aggregate report")
+        self.plan_button = button("Save plan (.txt)…", lambda *_: self.save("txt"))
+        self.plan_button.set_tooltip_text("Save a readable channel plan")
+        self.export_button = button("Export data (.json)…", lambda *_: self.save("json"))
         self.export_button.set_tooltip_text("Save aggregate scores to a local JSON file")
         bar = Gtk.HeaderBar()
         bar.set_title_widget(Gtk.Label(label="Home Wi-Fi Planner"))
@@ -181,8 +182,11 @@ class Planner(Gtk.ApplicationWindow):
         results.append(self.details)
         self.action_hint = label("", "footnote")
         results.append(self.action_hint)
-        self.export_button.set_halign(Gtk.Align.START)
-        results.append(self.export_button)
+        exports = flow(2)
+        exports.set_halign(Gtk.Align.START)
+        add_to_flow(exports, self.plan_button)
+        add_to_flow(exports, self.export_button)
+        results.append(exports)
 
         def arrange():
             side_by_side = scroll.get_hadjustment().get_page_size() >= 760
@@ -263,6 +267,7 @@ class Planner(Gtk.ApplicationWindow):
         while child := self.rows.get_first_child():
             self.rows.remove(child)
         ranked = report["status"] == "ranked"
+        self.plan_button.set_sensitive(ranked)
         self.export_button.set_sensitive(ranked)
         self.score_title.set_visible(ranked)
         if ranked:
@@ -377,14 +382,21 @@ class Planner(Gtk.ApplicationWindow):
         dialog.connect("response", response)
         dialog.present()
 
-    def save(self, *_):
+    def save(self, file_format):
         self.refresh()
         if self.report["status"] != "ranked":
             return
         report = self.report
-        chooser = Gtk.FileChooserNative.new("Save aggregate channel report", self, Gtk.FileChooserAction.SAVE, "Save", "Cancel")
+        readable = file_format == "txt"
+        title = "Save readable channel plan" if readable else "Export aggregate channel data"
+        chooser = Gtk.FileChooserNative.new(title, self, Gtk.FileChooserAction.SAVE, "Save", "Cancel")
         self.active_dialog = chooser
-        chooser.set_current_name("wifi-channel-report.json")
+        suffix = "wifi-channel-plan.txt" if readable else "wifi-channel-report.json"
+        chooser.set_current_name(("example-" if report["source"] == "example" else "") + suffix)
+        file_filter = Gtk.FileFilter()
+        file_filter.set_name("Plain text (.txt)" if readable else "JSON data (.json)")
+        file_filter.add_pattern("*." + file_format)
+        chooser.add_filter(file_filter)
 
         def response(_, answer):
             if answer == Gtk.ResponseType.ACCEPT:
@@ -393,8 +405,12 @@ class Planner(Gtk.ApplicationWindow):
                 try:
                     if not path:
                         raise ValueError("Choose a local file.")
-                    export_to(path, report)
-                    self.notice("Saved the aggregate report.")
+                    self.refresh()
+                    if self.report != report:
+                        self.notice("The survey changed while saving. Review the current comparison and save it again.")
+                    else:
+                        export_to(path, report, file_format)
+                        self.notice("Saved the readable channel plan." if readable else "Saved the aggregate JSON report.")
                 except (OSError, ValueError):
                     self.notice("Could not save the report. Choose a writable local file.")
             chooser.destroy()

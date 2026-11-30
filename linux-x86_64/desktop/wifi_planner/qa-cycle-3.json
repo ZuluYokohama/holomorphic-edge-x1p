@@ -1,0 +1,24 @@
+{
+  "application": "Home Wi-Fi Planner",
+  "version": "0.1.2",
+  "host": "Ubuntu 26.04.1 LTS, x86_64, GTK 4.22.4",
+  "artifacts": {
+    "build/home-wifi-planner_0.1.2_all.deb": "bea44ade68057b549b7136d54ca3a64f842877945d336bef631e186ac8217fa8",
+    "build/example-wifi-channel-plan-0.1.2.txt": "3ba4851a47140696132b2a66f766782fa5f0a5c0acb7f4a684d6555f08349304",
+    "build/native-preview-0.1.2.png": "e659cdf6e24c20d0c0977638ee4657ef60808add919b18636681bcafc6e51561",
+    "build/compact-preview-0.1.2.png": "943ffda0a3107d1920afe368efa623d16c31ef3dd2cdfcca4fc411c3932c1917"
+  },
+  "checks": [
+    {"command": "/usr/bin/python3 -B -m unittest -v test_planner", "tests_passed": 7, "coverage": "Existing scoring and freshness, ties, treatment of unknowns, local aggregate privacy, permissions and text report output."},
+    {"command": "./test-on-private-display.sh", "tests_passed": 3, "coverage": "Saved .txt and .json to user-selected filenames through GTK native chooser controls, read both files back, canceled a text save, injected an I/O failure after selecting a destination, and expired a survey while the chooser was open. No file was written on cancel, error, or expiry."},
+    {"command": "./test-on-private-display.sh dbus-run-session -- /usr/bin/python3 -B test_accessibility.py", "tests_passed": 1, "coverage": "Independent AT-SPI client and X11 keyboard events verified both format actions have distinct readable names and can receive focus using Tab."},
+    {"check": "JSON compatibility", "result": "Example JSON exports from the retained 0.1.1 package and current source were byte-identical.", "example_sha256": "3254abed92924d0738e0a573fd19fc29cc10ec68027dd84f44f69e0f1f18a895"},
+    {"check": "Package", "result": "Independent rebuild matched byte for byte, extracted desktop entry validated, and the staged launcher opened the native window."},
+    {"check": "Visual review", "result": "Inspected 390 × 640 and 970 × 765 previews. The large view places both format actions together; the compact view stacks them and supports scrolling."}
+  ],
+  "limitations": [
+    "Native save testing used GTK's in-process Linux chooser backend; desktop portal implementations on other systems were not exercised.",
+    "The disk-full path was simulated at the write call. An actual filesystem replacement failure was separately exercised with a directory destination.",
+    "Both reports describe the same single-location modeled overlap score. Neither is a measured throughput result."
+  ]
+}

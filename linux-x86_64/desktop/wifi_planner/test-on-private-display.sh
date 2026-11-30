@@ -16,5 +16,6 @@ if [ "$#" -eq 0 ]; then
     set -- /usr/bin/python3 -B "$base/test_gui.py"
 fi
 exec_status=0
-WIFI_PLANNER_PRIVATE_DISPLAY=1 GDK_BACKEND=x11 GSK_RENDERER=cairo xvfb-run -a -s '-screen 0 1250x940x24 -nolisten tcp' "$@" || exec_status=$?
+XDG_DATA_HOME="$tmp/data" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" \
+GSETTINGS_BACKEND=memory GDK_DEBUG=no-portals WIFI_PLANNER_PRIVATE_DISPLAY=1 GDK_BACKEND=x11 GSK_RENDERER=cairo xvfb-run -a -s '-screen 0 1250x940x24 -nolisten tcp' "$@" || exec_status=$?
 exit "$exec_status"

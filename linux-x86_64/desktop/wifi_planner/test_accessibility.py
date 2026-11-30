@@ -73,7 +73,8 @@ class AccessibleWindow(unittest.TestCase):
             return next((n for n in descendants(root) if n.get_role_name() == role and n.get_name() == name), None)
         home = until(lambda: control("Home access point", "combo box"))
         self.assertIn("exclude its signal", home.get_description())
-        self.assertTrue(control("Export report…", "button"))
+        self.assertTrue(control("Save plan (.txt)…", "button"))
+        self.assertTrue(control("Export data (.json)…", "button"))
         self.assertEqual(len([n for n in descendants(root) if n.get_role_name() == "check box"]), 13)
         tree = subprocess.check_output(["xwininfo", "-root", "-tree"], text=True)
         window = int(re.search(r'(0x[0-9a-f]+) "Home Wi-Fi Planner"', tree).group(1), 16)
@@ -92,6 +93,18 @@ class AccessibleWindow(unittest.TestCase):
         self.assertEqual(focus_name(), tick.get_name())
         keyboard.press(0x20)  # Space
         until(lambda: not tick.get_state_set().contains(Atspi.StateType.CHECKED))
+        reached = []
+        for _ in range(24):
+            before = focus_name()
+            keyboard.press(0xff09)
+            until(lambda: focus_name() != before)
+            focused = focus_name()
+            if focused in ("Save plan (.txt)…", "Export data (.json)…"):
+                reached.append(focused)
+            if len(reached) == 2:
+                break
+        self.assertEqual(reached, ["Save plan (.txt)…", "Export data (.json)…"])
+
 
 
 if __name__ == "__main__":

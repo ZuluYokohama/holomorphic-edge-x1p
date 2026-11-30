@@ -152,14 +152,72 @@ def compare(survey, allowed, own_key, current, now):
     return report
 
 
-def export_to(path, report):
+def text_plan(report):
+    """Format the same aggregate snapshot used by the JSON export."""
+    if report["status"] != "ranked":
+        raise ValueError("A ranked survey is required for a channel plan")
+    sample = report["source"] == "example"
+    current = report["current_channel"]
+    preferred = report["preferred_channel"]
+    counts = report["counts"]
+    source = {"example": "Fictional example survey",
+              "manual": "Manually entered survey", "NetworkManager": "Local NetworkManager survey"}[report["source"]]
+    lines = ["EXAMPLE WI-FI CHANNEL PLAN" if sample else "WI-FI CHANNEL PLAN",
+             f"{source}  |  2.4 GHz  |  20 MHz", "",
+             f"Current channel       {current if current is not None else 'Unknown'}",
+             f"Recommended channel   {preferred}",
+             "Supported channels    " + ", ".join(map(str, report["allowed_channels"]))]
+    winners = report["best_channels"]
+    if len(winners) > 1:
+        lines.append("Tied lowest scores    " + ", ".join(map(str, winners)))
+    difference = report["reduction_twentieths"]
+    if difference is not None:
+        lines.append(f"Modeled reduction     {points(difference)} points from the current channel")
+    elif current is not None:
+        lines.append("The current channel is outside the selected set.")
+    lines += ["", "CHANNEL SCORES", "Lower points indicate less modeled overlap."]
+    for entry in report["scores"]:
+        lines.append(f"Channel {entry['channel']:>2}   {points(entry['score_twentieths'])} points")
+    lines += ["", "SURVEY NOTES", f"Neighboring radios included   {counts['neighbors']}"]
+    if sample:
+        lines.append("Fictional example values have no observation time.")
+    else:
+        lines += ["Observations must be at most five minutes old when the plan is saved.",
+                  f"Excluded for age   {counts['expired']} older than five minutes, {counts['unknown_age']} with unknown age"]
+    lines.append(f"Neighbor widths modeled as 20 MHz   {counts['unknown_width']} unreported")
+    if counts["unknown_width"]:
+        lines.append("The ranking could change if an unreported width differs from 20 MHz.")
+    if counts["other_band"] or counts["unreadable"]:
+        lines.append(f"Other observations excluded   {counts['other_band']} outside 2.4 GHz, {counts['unreadable']} unreadable")
+    lines += ["The score weights signal quality by the fraction of each 20 MHz band that overlaps.",
+              "Throughput and airtime require separate measurements.", "", "NEXT STEPS"]
+    if sample:
+        lines += ["1. Read local Wi-Fi or enter observations for your own location.",
+                  "2. Identify your home radio and select channels offered by your router.",
+                  "3. Use the resulting local plan before changing router settings."]
+    else:
+        if current == preferred:
+            lines.append(f"1. In your own router's wireless settings, confirm the 2.4 GHz radio uses 20 MHz and channel {preferred}.")
+        else:
+            lines.append(f"1. Open your own router's wireless settings. Set its 2.4 GHz radio to 20 MHz and channel {preferred}.")
+        lines += ["2. If you change a setting, save it and reconnect your device if needed.",
+                  "3. From the same location, read local Wi-Fi again after NetworkManager refreshes, or enter a fresh manual survey."]
+    return "\n".join(lines) + "\n"
+
+
+def export_to(path, report, file_format="json"):
     """Atomically replace only the destination selected in the local save dialog."""
+    if file_format == "txt":
+        content = text_plan(report)
+    elif file_format == "json":
+        content = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    else:
+        raise ValueError("Unknown report format")
     path = Path(path)
     fd, temporary = tempfile.mkstemp(prefix=".wifi-plan-", dir=path.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
-            stream.write("\n")
+            stream.write(content)
         os.replace(temporary, path)
     finally:
         Path(temporary).unlink(missing_ok=True)

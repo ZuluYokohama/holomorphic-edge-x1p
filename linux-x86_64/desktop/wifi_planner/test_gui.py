@@ -1,8 +1,12 @@
 """Run with a private display (e.g. xvfb-run -a /usr/bin/python3 -B test_gui.py)."""
+import json
 import os
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
 from unittest import TestCase, main
 
-from model import Radio, Survey, clock
+from model import Radio, Survey, clock, manual
 from wifi_planner import Application, Gio, GLib, Gtk
 
 
@@ -12,6 +16,15 @@ def children(widget):
     while child:
         yield from children(child)
         child = child.get_next_sibling()
+
+
+def settle(milliseconds=450):
+    loop = GLib.MainLoop()
+    def finish():
+        loop.quit()
+        return GLib.SOURCE_REMOVE
+    GLib.timeout_add(milliseconds, finish)
+    loop.run()
 
 
 class NativePlannerCheck(TestCase):
@@ -25,13 +38,6 @@ class NativePlannerCheck(TestCase):
         win = app.get_active_window()
         try:
             win.set_default_size(390, 640)
-            def settle():
-                loop = GLib.MainLoop()
-                def finish():
-                    loop.quit()
-                    return GLib.SOURCE_REMOVE
-                GLib.timeout_add(450, finish)
-                loop.run()
             settle()
             adj = win.get_child().get_hadjustment()
             self.assertLessEqual(win.get_width(), 390)
@@ -56,6 +62,64 @@ class NativePlannerCheck(TestCase):
         finally:
             win.close()
             app.quit()
+
+    def test_native_save_formats_cancel_and_error(self):
+        self.assertTrue(Gtk.init_check())
+        app = Application()
+        app.set_application_id("org.missionlab.HomeWifiPlanner.ExportTest")
+        app.set_flags(Gio.ApplicationFlags.NON_UNIQUE)
+        app.register(None)
+        app.activate()
+        win = app.get_active_window()
+        self.addCleanup(app.quit)
+        self.addCleanup(win.close)
+        def choose(button, dest, response, before_response=None):
+            button.emit("clicked")
+            self.assertIsInstance(win.active_dialog, Gtk.FileChooserNative)
+            settle(180)
+            # The private-display helper selects GTK's in-process native dialog backend.
+            dialog = next(w for w in Gtk.Window.get_toplevels() if isinstance(w, Gtk.FileChooserDialog) and w.get_visible())
+            self.assertEqual(dialog.get_current_name().startswith("example-"), win.survey.source == "example")
+            dialog.set_current_folder(Gio.File.new_for_path(str(dest.parent)))
+            settle(180)
+            dialog.set_current_name(dest.name)
+            settle(120)
+            self.assertEqual(dialog.get_file().get_path(), str(dest))
+            if before_response:
+                before_response()
+            dialog.get_widget_for_response(response).emit("clicked")
+            for _ in range(20):
+                settle(50)
+                if win.active_dialog is None:
+                    break
+            self.assertIsNone(win.active_dialog)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            chosen = root / "my chosen plan.txt"
+            choose(win.plan_button, chosen, Gtk.ResponseType.ACCEPT)
+            self.assertIn("Recommended channel   11", chosen.read_text())
+            self.assertIn("EXAMPLE WI-FI CHANNEL PLAN", chosen.read_text())
+            chosen_data = root / "my chosen scores.json"
+            choose(win.export_button, chosen_data, Gtk.ResponseType.ACCEPT)
+            self.assertEqual(json.loads(chosen_data.read_text()), win.report)
+            canceled = root / "canceled.txt"
+            choose(win.plan_button, canceled, Gtk.ResponseType.CANCEL)
+            self.assertFalse(canceled.exists())
+            failed = root / "unwritten.txt"
+            with patch("wifi_planner.export_to", side_effect=OSError("disk full")):
+                choose(win.plan_button, failed, Gtk.ResponseType.ACCEPT)
+            self.assertFalse(failed.exists())
+            self.assertIn("Could not save", win.message.get_text())
+            with patch("wifi_planner.clock", return_value=1000) as fake_clock:
+                win.set_survey(manual("1, 50", 1000))
+                win.home.set_selected(1)
+                win.allowed[1].set_active(True)
+                stale = root / "expired-while-saving.txt"
+                choose(win.plan_button, stale, Gtk.ResponseType.ACCEPT,
+                       before_response=lambda: setattr(fake_clock, "return_value", 1301))
+                self.assertFalse(stale.exists())
+                self.assertIn("survey changed", win.message.get_text())
 
     def test_home_manual_and_controls(self):
         self.assertTrue(Gtk.init_check(), "A private graphics display is required")

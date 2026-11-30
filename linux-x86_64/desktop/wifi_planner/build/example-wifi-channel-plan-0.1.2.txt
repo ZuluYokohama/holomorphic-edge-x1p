@@ -1,0 +1,25 @@
+EXAMPLE WI-FI CHANNEL PLAN
+Fictional example survey  |  2.4 GHz  |  20 MHz
+
+Current channel       6
+Recommended channel   11
+Supported channels    1, 6, 11
+Modeled reduction     73 points from the current channel
+
+CHANNEL SCORES
+Lower points indicate less modeled overlap.
+Channel  1   92 points
+Channel  6   97 points
+Channel 11   24 points
+
+SURVEY NOTES
+Neighboring radios included   5
+Fictional example values have no observation time.
+Neighbor widths modeled as 20 MHz   0 unreported
+The score weights signal quality by the fraction of each 20 MHz band that overlaps.
+Throughput and airtime require separate measurements.
+
+NEXT STEPS
+1. Read local Wi-Fi or enter observations for your own location.
+2. Identify your home radio and select channels offered by your router.
+3. Use the resulting local plan before changing router settings.

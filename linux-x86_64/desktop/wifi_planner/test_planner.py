@@ -4,7 +4,7 @@ import stat
 import tempfile
 import unittest
 
-from model import Radio, Survey, channel_for_frequency, compare, example, export_to, manual
+from model import Radio, Survey, channel_for_frequency, compare, example, export_to, manual, text_plan
 from network import decode_radio
 
 
@@ -58,6 +58,34 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual((radio.key, radio.label, radio.width, radio.seen), ("AA:BB:CC:DD:EE:FF", "x�y", None, None))
         self.assertTrue(radio.connected)
         self.assertIsNone(decode_radio(dict(Frequency=5180), False))
+
+    def test_readable_plan_discloses_unknowns_and_keeps_identifiers_local(self):
+        radios = (Radio("AA:00:00:00:00:01", "Private home", 11, 100, 900),
+                  Radio("AA:00:00:00:00:02", "Private neighbor", 1, 55, 900, None),
+                  Radio("old", "Old", 1, 99, 12), Radio("timeless", "No time", 6, 70, None))
+        result = compare(Survey("NetworkManager", radios), (1, 6, 11), radios[0].key, None, 910)
+        plan = text_plan(result)
+        self.assertIn("Current channel       11", plan)
+        self.assertIn("Recommended channel   11", plan)
+        self.assertIn("Tied lowest scores    6, 11", plan)
+        self.assertIn("1 older than five minutes, 1 with unknown age", plan)
+        self.assertIn("1 unreported", plan)
+        self.assertIn("read local Wi-Fi again", plan)
+        for value in ("Private home", "Private neighbor", "AA:00:", "timeless"):
+            self.assertNotIn(value, plan)
+        unknown = compare(manual("6, 80", 1), [1, 6], "", None, 1)
+        self.assertIn("Current channel       Unknown", text_plan(unknown))
+        self.assertIn("set its 2.4 ghz radio to 20 mhz and channel 1", text_plan(unknown).lower())
+        with self.assertRaises(ValueError):
+            text_plan(compare(Survey("manual", ()), (1,), "", None, 1))
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            with self.assertRaises(OSError):
+                export_to(directory, result, "txt")
+            dest = directory / "plan.txt"
+            export_to(dest, result, "txt")
+            self.assertEqual(dest.read_text(), plan)
+            self.assertEqual(stat.S_IMODE(dest.stat().st_mode), 0o600)
 
     def test_export_has_only_aggregates(self):
         data = Survey("NetworkManager", (Radio("AA:BB:CC:00:00:01", "Secret home", 1, 99, 10),

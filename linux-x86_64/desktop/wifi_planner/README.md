@@ -1,4 +1,4 @@
-# Home Wi-Fi Planner 0.1.1
+# Home Wi-Fi Planner 0.1.2
 
 A local GTK4 desktop application for choosing a 20 MHz channel on a 2.4 GHz home router. Launch it with Ubuntu’s system Python and PyGObject.
 
@@ -14,7 +14,9 @@ The planner enumerates every selected channel in 1–13. Each neighbor contribut
 
 Live observations older than five minutes and those of unknown age are excluded. The window updates freshness while it is open. The home radio is excluded by its BSSID, so neighbors with the same network name still count. A fresh neighbor with a known non-20 MHz width blocks the recommendation. Unknown neighbor widths are assumed to be 20 MHz and counted in the result. Empty or entirely stale surveys yield no recommendation. Overlap does not measure airtime, interference from other devices or throughput.
 
-The local JSON export contains the source type, channel settings, counts, scores and ties. Scores and reductions in the file are in twentieths of a point. Names, addresses, raw observations, paths and times are omitted. Network names and hardware addresses are held in memory for selection only. NetworkManager reports signal quality in percent and uses boot-relative seconds for its discovery timestamps. [NetworkManager access point interface](https://networkmanager.dev/docs/api/latest/gdbus-org.freedesktop.NetworkManager.AccessPoint.html)
+Choose **Save plan (.txt)…** for a readable plan with the current and recommended channels, supported choices, overlap scores, survey limitations and instructions for using the result. Fictional examples are labeled in the report and in its suggested filename. Both save actions recheck the comparison before writing. If the ranking or its coverage changes while the chooser is open, review it and save again.
+
+Choose **Export data (.json)…** for the same version 1 JSON schema as prior releases. The local JSON export contains the source type, channel settings, counts, scores and ties. Scores and reductions in the file are in twentieths of a point. Names, addresses, raw observations, paths and times are omitted. Network names and hardware addresses are held in memory for selection only. NetworkManager reports signal quality in percent and uses boot-relative seconds for its discovery timestamps. [NetworkManager access point interface](https://networkmanager.dev/docs/api/latest/gdbus-org.freedesktop.NetworkManager.AccessPoint.html)
 
 ## Build and verify
 
@@ -23,9 +25,9 @@ The local JSON export contains the source type, channel settings, counts, scores
 ./test-on-private-display.sh
 ./test-on-private-display.sh dbus-run-session -- /usr/bin/python3 -B test_accessibility.py
 ./build-deb.sh
-dpkg-deb -I build/home-wifi-planner_0.1.1_all.deb
+dpkg-deb -I build/home-wifi-planner_0.1.2_all.deb
 staging=$(mktemp -d)
-dpkg-deb -x build/home-wifi-planner_0.1.1_all.deb "$staging"
+dpkg-deb -x build/home-wifi-planner_0.1.2_all.deb "$staging"
 "$staging/usr/bin/home-wifi-planner"
 ```
 
@@ -35,6 +37,8 @@ The private-display helper uses Ubuntu’s cookie-protected `xvfb-run` and an in
 
 [Cycle 1 verification record](qa-cycle-1.json)
 
-On a compact window, the comparison appears before the settings. The home and current-channel fields support Alt+H and Alt+C mnemonics when visible. Use Tab to reach each supported-channel checkbox and Space to toggle it. Export is in the comparison panel. The accessibility test uses the AT-SPI interface to inspect the running application in an isolated D-Bus session, and sends actual X11 key events on the private display. It requires the Ubuntu AT-SPI introspection bindings, X11's test extension library and `xwininfo`.
+On a compact window, the comparison appears before the settings. The home and current-channel fields support Alt+H and Alt+C mnemonics when visible. Use Tab to reach each supported-channel checkbox and Space to toggle it. Both save buttons are in the comparison panel. The accessibility test uses the AT-SPI interface to inspect the running application in an isolated D-Bus session, and sends actual X11 key events on the private display. It requires the Ubuntu AT-SPI introspection bindings, X11's test extension library and `xwininfo`.
 
 [Cycle 2 verification record](qa-cycle-2.json)
+
+[Cycle 3 verification record](qa-cycle-3.json)
