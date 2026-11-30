@@ -1,0 +1,52 @@
+{
+  "application": "Home Wi-Fi Planner",
+  "version": "0.1.4",
+  "scope": "User-account installation and passive cache adapter on the existing Ubuntu host; no throughput, router-change or buyer-value measurement.",
+  "package_sha256": "47a344b641430d037dbc7556525f0db3a6f970534a0076c7438ab076b037c000",
+  "source_sha256": {
+    "install_local.py": "afa99b970f9a92f7af34d0a00010e34467c31a39d254edaf87b6b9076a9ca236"
+  },
+  "checks": [
+    {
+      "check": "Verified package snapshot",
+      "result": "SHA-256-pinned package bytes are copied into private staging; package identity and extraction use that same copy."
+    },
+    {
+      "check": "Temporary and repeated installation",
+      "result": "Two installs in a path containing spaces, a dollar sign and quotes gave identical receipts. GLib parsed the desktop command into exactly the system interpreter, -EsB and the installed Python entry point."
+    },
+    {
+      "check": "User files and release integrity",
+      "result": "Unmarked launcher/desktop files, changed file bytes, permission changes, extra empty directories, FIFO entries and JSON-array receipts were refused in isolated temporary prefixes."
+    },
+    {
+      "check": "Lock path",
+      "result": "A symbolic .install.lock was refused without changing its target contents or 0644 permissions; existing locks are checked by descriptor and receive no pathname chmod."
+    },
+    {
+      "check": "Actual user installation",
+      "result": "Installed the verified release under the current user account; independent extraction matched all seven files and five directories by type, mode and content. Launcher 0755, desktop entry 0644, receipt 0600."
+    },
+    {
+      "check": "Installed native launch",
+      "result": "The installed launcher mapped Home Wi-Fi Planner on a private X11 display. The process command line referenced the installed package entry point; the test closed its own process group."
+    },
+    {
+      "check": "Desktop argument handling",
+      "result": "Independent real Gio launch preserved literal percent codes, shell metacharacters, spaces, backslash and quotes in one path argument."
+    },
+    {
+      "check": "Real passive cache adapter",
+      "result": "The existing NetworkManager cache decoded successfully on this host. Actual radio observations were withheld from the repository; no home-channel recommendation or radio-performance result was inferred."
+    },
+    {
+      "check": "Special output files",
+      "result": "Existing named pipes at launcher or receipt destinations were refused by a nonblocking open plus descriptor regular-file check, without attempting a blocking read."
+    }
+  ],
+  "limits": [
+    "Source, model and native UI regression evidence remains in qa-cycle-5.json. This installer adds a user-menu launch path for those identical package bytes.",
+    "Managed destination files are replaced individually after a complete versioned extraction. Separate destination files do not form a multi-file transaction.",
+    "Authoritative package integrity and user-file checks are local. Actual human task completion, router refresh timing, throughput and commercial acceptance remain unmeasured."
+  ]
+}

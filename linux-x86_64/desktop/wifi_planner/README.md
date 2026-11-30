@@ -6,7 +6,17 @@ A local GTK4 desktop application for choosing a 20 MHz channel on a 2.4 GHz home
 /usr/bin/python3 -B wifi_planner.py
 ```
 
+For a user-account installation with an application-menu entry, run this from the repository root:
+
+```sh
+/usr/bin/python3 -EsB desktop/wifi_planner/install_local.py
+```
+
+Then open **Home Wi-Fi Planner** from the application menu or run `~/.local/bin/home-wifi-planner`. The installer verifies the pinned 0.1.4 package and uses the existing system Python/GTK4. Its versioned release lives under `~/.local/share/mission-lab/home-wifi-planner/`. Repeated installation checks file types, permissions and contents; existing unmarked launchers or altered releases are refused. The helper accepts explicit prefix, bin and applications directories for staging. [Installation checks](qa-local-install-1.json)
+
 The initial screen uses fictional radios. Choose **Read local Wi-Fi** for NetworkManager’s cached observations, including hidden access points, or **Enter manually** for one observed radio per line as `channel, signal percentage, age in seconds`. Age defaults to zero for a current manual observation. Select your own access point, then check the channels actually offered by your router at 20 MHz. If your home radio is absent, identify that explicitly and optionally enter its current channel. The desktop reads local data and leaves router settings under your control.
+
+If the computer uses your router’s 5 GHz or 6 GHz radio, that active connection is outside this app’s 2.4 GHz survey. Identify the router’s separate 2.4 GHz radio before making a comparison. A matching network name alone does not establish radio identity.
 
 ## Interpreting results
 
