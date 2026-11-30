@@ -1,0 +1,21 @@
+"""Run a command as one bounded, journaled campaign step."""
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from mission_lab_bridge.runtime import Budget, bounded_process
+
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('--seconds',type=float,default=120)
+p.add_argument('command',nargs=argparse.REMAINDER)
+a=p.parse_args();cmd=a.command[1:] if a.command[:1]==['--'] else a.command
+if not cmd or not 0<a.seconds<=7190:p.error('bounded command required')
+budget=Budget();budget.reserve(a.seconds+2)
+try:
+    stdout,stderr=bounded_process(cmd,a.seconds,cwd=ROOT)
+    sys.stdout.buffer.write(stdout);sys.stderr.buffer.write(stderr)
+finally:
+    budget.settle();budget.close()

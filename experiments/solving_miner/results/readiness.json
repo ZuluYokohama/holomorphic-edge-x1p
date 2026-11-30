@@ -1,0 +1,15 @@
+{
+  "kernel": "7.0.0-44-generic",
+  "cpu": "i7-7700HQ",
+  "physical_cores": 4,
+  "logical_cpus": 8,
+  "tick_lake_mounted": false,
+  "cuda_compiler": null,
+  "qemu": null,
+  "live_trading_enabled": false,
+  "apex_official_validated": false,
+  "gpu_incumbent_admitted": false,
+  "nightly_automation": "nightly-hx1p-evidence-review",
+  "alpaca_credentials_present": false,
+  "live_feed_capture_performed": false
+}

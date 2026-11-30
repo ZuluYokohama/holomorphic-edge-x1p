@@ -1,0 +1,6 @@
+build/
+.private/
+__pycache__/
+*.pyc
+*.partial
+results/qualification/trials/

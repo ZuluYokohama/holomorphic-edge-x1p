@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "backend": "archive-r4",
+      "raw_status": 0,
+      "normalized_status": "unknown",
+      "passed": true
+    },
+    {
+      "backend": "archive-r4",
+      "raw_status": 10,
+      "normalized_status": "optimum_reported",
+      "passed": true
+    },
+    {
+      "backend": "archive-r4",
+      "raw_status": 20,
+      "normalized_status": "unsat_reported",
+      "passed": true
+    },
+    {
+      "backend": "archive-r4",
+      "raw_status": 30,
+      "normalized_status": "feasible",
+      "passed": true
+    },
+    {
+      "backend": "archive-r4",
+      "raw_status": -9,
+      "normalized_status": "rejected",
+      "passed": true
+    },
+    {
+      "backend": "archive-r4",
+      "raw_status": 2,
+      "normalized_status": "rejected",
+      "passed": true
+    },
+    {
+      "backend": "archive-r4",
+      "raw_status": 42,
+      "normalized_status": "rejected",
+      "passed": true
+    },
+    {
+      "backend": "archive-r4",
+      "raw_status": 999,
+      "normalized_status": "rejected",
+      "passed": true
+    },
+    {
+      "backend": "workspace",
+      "raw_status": 0,
+      "normalized_status": "unknown",
+      "passed": true
+    },
+    {
+      "backend": "workspace",
+      "raw_status": 10,
+      "normalized_status": "feasible",
+      "passed": true
+    },
+    {
+      "backend": "workspace",
+      "raw_status": 20,
+      "normalized_status": "unsat_reported",
+      "passed": true
+    },
+    {
+      "backend": "workspace",
+      "raw_status": 30,
+      "normalized_status": "optimum_reported",
+      "passed": true
+    },
+    {
+      "backend": "workspace",
+      "raw_status": -9,
+      "normalized_status": "rejected",
+      "passed": true
+    },
+    {
+      "backend": "workspace",
+      "raw_status": 2,
+      "normalized_status": "rejected",
+      "passed": true
+    },
+    {
+      "backend": "workspace",
+      "raw_status": 42,
+      "normalized_status": "rejected",
+      "passed": true
+    },
+    {
+      "backend": "workspace",
+      "raw_status": 999,
+      "normalized_status": "rejected",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

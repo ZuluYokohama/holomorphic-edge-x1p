@@ -1,0 +1,14 @@
+{
+  "portable": {
+    "make_check_passed": true,
+    "python_tests": 14,
+    "isa_passed": true,
+    "log_sha256": "e765bae553a6126e51da510a6854294b864d6fa4db0fce9882453a06bf6dcd86"
+  },
+  "native": {
+    "make_check_passed": true,
+    "python_tests": 14,
+    "isa_passed": true,
+    "log_sha256": "4aab6a13a887ed5f32a951ce5f5b699e41faaf97e0bdc99c69749f06777a82a9"
+  }
+}

@@ -1,0 +1,154 @@
+"""Crash-conservative budget journal and explicit solver status transport."""
+from __future__ import annotations
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import tempfile
+import time
+from datetime import datetime, timedelta, time as clock_time
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+STATUS = {"archive-r4": {0: "unknown", 10: "optimum_reported", 20: "unsat_reported", 30: "feasible"},
+          "workspace": {0: "unknown", 10: "feasible", 20: "unsat_reported", 30: "optimum_reported"}}
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def atomic_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(dir=path.parent, prefix=".pending-")
+    try:
+        with os.fdopen(fd, "wb") as out:
+            out.write(canonical(value) + b"\n")
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(name, path)
+        d = os.open(path.parent, os.O_DIRECTORY)
+        try:
+            os.fsync(d)
+        finally:
+            os.close(d)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def raw_ns():
+    return time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
+
+
+def control_state():
+    path=ROOT/'.private/control.json'
+    return json.loads(path.read_text()).get('state','pause') if path.exists() else 'resume'
+
+
+class Budget:
+    """One owner. Reservations survive crashes and are charged in full on recovery."""
+    def __init__(self, state=None):
+        self.path = Path(state or ROOT / ".private/budget.json")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.lock = self.path.with_suffix(".lock").open("a+")
+        fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        self.day = datetime.now(ZoneInfo("America/Chicago")).date().isoformat()
+        self.data = json.loads(self.path.read_text()) if self.path.exists() else {"day": self.day, "spent_ns": 0}
+        if self.data["day"] > self.day:
+            raise RuntimeError("calendar moved backwards; budget cannot reset")
+        if self.data["day"] < self.day:
+            self.data = {"day": self.day, "spent_ns": 0}
+        if "reservation_ns" in self.data:
+            self.data["spent_ns"] += self.data.pop("reservation_ns")
+            self.data.pop("start_raw_ns", None)
+        atomic_json(self.path, self.data)
+
+    @property
+    def remaining_ns(self):
+        return max(0, 7_200_000_000_000 - self.data["spent_ns"])
+
+    def reserve(self, seconds):
+        n = int(seconds * 1e9)
+        now=datetime.now(ZoneInfo('America/Chicago'))
+        midnight=datetime.combine(now.date()+timedelta(days=1),clock_time(),tzinfo=now.tzinfo)
+        if seconds>=midnight.timestamp()-now.timestamp():
+            raise RuntimeError('reservation crosses the calendar-day budget boundary')
+        if control_state()!='resume':
+            raise InterruptedError('campaign is paused or cancelled')
+        if n <= 0 or n > self.remaining_ns or "reservation_ns" in self.data:
+            raise RuntimeError("daily execution budget unavailable")
+        self.data.update(reservation_ns=n, start_raw_ns=raw_ns())
+        atomic_json(self.path, self.data)
+
+    def settle(self):
+        elapsed = raw_ns() - self.data.pop("start_raw_ns")
+        reserved = self.data.pop("reservation_ns")
+        self.data["spent_ns"] += elapsed
+        self.data["last_overrun_ns"] = max(0, elapsed - reserved)
+        atomic_json(self.path, self.data)
+
+    def close(self):
+        self.lock.close()
+
+
+def decode(backend, code):
+    try:
+        return STATUS[backend][code]
+    except KeyError as exc:
+        raise ValueError("undocumented backend/status") from exc
+
+
+def bounded_process(argv, timeout, input_data=None, **kwargs):
+    p = subprocess.Popen(argv, start_new_session=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)
+    try:
+        deadline=time.monotonic()+timeout
+        while True:
+            if control_state()!='resume':raise InterruptedError('operator stopped campaign')
+            remaining=deadline-time.monotonic()
+            if remaining<=0:raise subprocess.TimeoutExpired(argv,timeout)
+            try:
+                stdout, stderr=p.communicate(input=input_data,timeout=min(.1,remaining))
+                break
+            except subprocess.TimeoutExpired:
+                input_data=None
+    except BaseException:
+        try:os.killpg(p.pid, signal.SIGTERM)
+        except ProcessLookupError:pass
+        try:
+            p.communicate(timeout=1)
+        except subprocess.TimeoutExpired:
+            try:os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:pass
+            p.communicate()
+        raise
+    if p.returncode:
+        raise RuntimeError(f"subprocess failed: {Path(argv[0]).name}, exit {p.returncode}")
+    return stdout, stderr
+
+
+def solve_verified(instance, flags=511, seed=1, propagation_fuel=200000, conflict_fuel=10000,
+                   wall_ns=8_000_000, guide=False):
+    binary = ROOT / "build/portable/solver_runner"
+    output, _ = bounded_process([str(binary), str(instance), str(flags), str(seed), str(propagation_fuel),
+                                str(conflict_fuel), str(wall_ns), str(int(guide))], timeout=5)
+    r = json.loads(output)
+    r["status"] = decode("archive-r4", r["raw_status"])
+    r["binary_sha256"] = hashlib.sha256(binary.read_bytes()).hexdigest()
+    if r["status"] in ("feasible", "optimum_reported"):
+        if not r["verified"] or not r["model"] or any(x not in "01" for x in r["model"]):
+            raise ValueError("invalid witness envelope")
+        scratch = Path("/dev/shm/hx1p_arena")
+        scratch.mkdir(mode=0o700, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as temp:
+            witness = Path(temp)/"witness.log"
+            witness.write_text(f"o {r['cost']}\ns SATISFIABLE\nv {r['model']}\n")
+            bounded_process([str(ROOT/"build/portable/hhx_wcnf_verify"), str(instance), str(witness)], 5)
+        r["independent_witness"] = True
+    else:
+        r["independent_witness"] = False
+    return r
