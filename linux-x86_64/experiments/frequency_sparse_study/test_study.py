@@ -7,6 +7,19 @@ from . import study
 
 
 class CallerTests(unittest.TestCase):
+    def test_quarter_threshold_uses_fastest_control_and_every_matched_cost(self):
+        from copy import deepcopy
+        proto=dict(primary=1,verified=1,negative_statuses={'INFEASIBLE':1},errors=0,invalid=0,
+                   false_infeasible=0,false_feasible=0,verified_retunes={'item':2},p95_ns=100)
+        data={arm:deepcopy(proto) for arm in study.ARMS}
+        data['intersection']['p95_ns']=75
+        self.assertTrue(study.engineering_threshold(data,1)['engineering_target_met'])
+        data['support']['p95_ns']=99
+        self.assertFalse(study.engineering_threshold(data,1)['engineering_target_met'])
+        data['support']['p95_ns']=100
+        data['sat_pb']['verified_retunes']['item']=1
+        self.assertFalse(study.engineering_threshold(data,1)['engineering_target_met'])
+
     def test_full_synthetic_service_all_four_arms(self):
         c,o=study.synthetic()
         pos=SimpleNamespace(positive=True,verify=o.verify)

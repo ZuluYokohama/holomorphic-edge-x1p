@@ -1,3 +1,4 @@
+import ctypes as ct
 from itertools import product
 from pathlib import Path
 from random import Random
@@ -5,6 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import monotonic_ns
 import unittest
+from unittest.mock import patch
 
 from . import engine
 
@@ -105,6 +107,47 @@ class SparseTests(unittest.TestCase):
             m=engine.last_metrics()
             self.assertLessEqual(m['arena_used_bytes']+m['ffi_buffer_bytes'],limit)
         self.assertEqual(engine.solve(c,0,self.fail),'UNKNOWN')
+
+    def test_cpu_dispatch_and_identical_packed_buffers_on_every_available_variant(self):
+        with patch.object(engine,"popcnt_available",return_value=False):
+            self.assertEqual(engine.build_flags("auto"),engine.FLAGS)
+            with self.assertRaises(ValueError):
+                engine.prepare("popcnt")
+        cpus=("generic","auto")
+        paths={cpu:engine.prepare(cpu) for cpu in cpus}
+        if engine.popcnt_available():
+            self.assertNotEqual(paths["auto"],paths["generic"])
+            self.assertIn("-mpopcnt",engine.build_flags("auto"))
+        captured=[]
+        class Capture:
+            def __init__(self,real): self.real=real
+            def sparse_frequency_solve(self,*args):
+                captured.append(ct.string_at(args[5],args[6]*ct.sizeof(engine.Forbidden)))
+                return self.real.sparse_frequency_solve(*args)
+        rng=Random(918037)
+        labels=[-(2**31),-3,0,5,2**31-1]
+        for _ in range(60):
+            n=4; domains=[rng.sample(labels,3) for i in range(n)]
+            c=dict(stations=list(range(n)),domains=domains,prior=[rng.choice(labels) for i in domains],
+                   forbidden=[[rng.randrange(n),rng.choice(labels),rng.randrange(n),rng.choice(labels)] for _ in range(20)],
+                   max_retunes=rng.randrange(-1,5))
+            expected=None
+            captured.clear()
+            for cpu in cpus:
+                flags=engine.build_flags(cpu)
+                with patch.dict(engine._libraries,{flags:Capture(engine._libraries[flags])}):
+                    for binding in ("legacy","bulk"):
+                        obs=call(c,"intersection",cpu=cpu,binding=binding)
+                        if expected is None: expected=obs
+                        self.assertEqual(obs,expected)
+            self.assertEqual(len(captured),4)
+            self.assertTrue(all(x==captured[0] for x in captured))
+        invalid=[True,-(2**31)-1,2**31,1.5]
+        for value in invalid:
+            for cpu in cpus:
+                for binding in ("legacy","bulk"):
+                    result=call({**c,"forbidden":[[0,value,1,0]]},"support",cpu=cpu,binding=binding)
+                    self.assertEqual(result[0],"INVALID")
 
     def test_asan_ubsan_all_3_by_3_tables_and_full_c_abi(self):
         with TemporaryDirectory() as temp:

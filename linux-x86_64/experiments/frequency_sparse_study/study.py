@@ -26,7 +26,7 @@ canonical,digest,read,write=base.canonical,base.digest,base.read,base.write
 def pins():
     p=base.sources()
     p.update(shared.sources(shared.HERE/'protocol-historical-v1.json',historical,'experiments.frequency_search.propagation'))
-    for directory,names in ((HERE,('__init__.py','study.py','protocol.json','test_study.py')),
+    for directory,names in ((HERE,('__init__.py','study.py','protocol.json','test_study.py','factors.py')),
                             (HERE.parent/'frequency_sparse',('__init__.py','solver.c','engine.py','test_native.c','test_engine.py'))):
         for name in names:
             path=directory/name
@@ -58,13 +58,14 @@ def worker(arm,pipe):
         began=clock()
         binary=None
         if arm in engine.MODES:
-            binary=digest(Path(engine.prepare()).read_bytes())
+            binary=digest(Path(engine.prepare('auto')).read_bytes())
             def solve(c,d,p):
                 return engine.solve(c,d,p,mode=arm)
         else:
             controls.preload(arm)
             solve=getattr(controls,arm)
-        pipe.send_bytes(canonical({'kind':'ready','binary_sha256':binary,'init_ns':clock()-began}))
+        pipe.send_bytes(canonical({'kind':'ready','binary_sha256':binary,'flags':list(engine.build_flags()) if arm in engine.MODES else None,
+                                   'binding':('bulk' if engine._BULK_LAYOUT else 'legacy') if arm in engine.MODES else None,'init_ns':clock()-began}))
     except Exception as e:
         pipe.send_bytes(canonical({'kind':'error','error_type':type(e).__name__}))
         return
@@ -88,7 +89,7 @@ def worker(arm,pipe):
             pipe.send_bytes(canonical({'kind':'error','error_type':type(e).__name__}))
             status='ERROR'
         pipe.send_bytes(canonical({'kind':'done','status':status,'healthy':True,
-                                   'metrics':engine.last_metrics() if arm in engine.MODES else None}))
+                                   'metrics':{**engine.last_metrics(),**engine.last_phases()} if arm in engine.MODES else None}))
 
 
 class Service(base.Service):
@@ -191,7 +192,7 @@ class Service(base.Service):
 
 
 def public(row):
-    fields={k for k,_ in engine.Metrics._fields_}|{'ffi_buffer_bytes','workspace_limit_bytes'}
+    fields={k for k,_ in engine.Metrics._fields_}|{'ffi_buffer_bytes','workspace_limit_bytes','packing_ns','native_ns'}
     m=row['native_metrics']
     if m is not None:
         if row['arm'] not in engine.MODES or set(m)!=fields or any(type(x) is not int or x<0 for x in m.values()):
@@ -235,6 +236,21 @@ def summarize(rows,cases):
     return out
 
 
+def engineering_threshold(summary, negative_count):
+    candidate = summary['intersection']
+    best = min(summary[arm]['p95_ns'] for arm in ARMS[1:])
+    clean = all(not any(result[k] for k in ('invalid','errors','false_infeasible','false_feasible'))
+                and result['negative_statuses']=={'INFEASIBLE':negative_count} for result in summary.values())
+    full = candidate['verified']==candidate['primary']
+    costs = candidate['verified_retunes']
+    matched = all(k in costs and costs[k]<=v for arm in ARMS[1:]
+                  for k,v in summary[arm]['verified_retunes'].items())
+    speed = 4*candidate['p95_ns']<=3*best
+    return {'clean':clean,'full_coverage':full,'matched_costs_no_higher':matched,
+            'minimum_control_p95_ns':best,'fastest_controls':[a for a in ARMS[1:] if summary[a]['p95_ns']==best],
+            'p95_25_percent_lower':speed,'engineering_target_met':clean and full and matched and speed}
+
+
 def run(out,cache,private,cases=None):
     if out.exists(): raise FileExistsError(out)
     if cases is None: cases=population(cache)
@@ -261,7 +277,9 @@ def run(out,cache,private,cases=None):
                 rows.append(reply.row)
                 service.settle(reply,private)
                 if len(rows)%20==0: print(f'Pass {no}: {len(rows)}/{len(tasks)} caller requests',flush=True)
-            write(out/f'run-{no}.json',{'rows':rows,'starts':{a:s.starts for a,s in workers.items()},'summary':summarize(rows,cases)})
+            result=summarize(rows,cases)
+            threshold=engineering_threshold(result,sum(not o.positive for c,o in cases.values()))
+            write(out/f'run-{no}.json',{'rows':rows,'starts':{a:s.starts for a,s in workers.items()},'summary':result,'threshold':threshold})
         finally:
             for s in workers.values(): s.close()
     if sources!=pins(): raise ValueError('Measured sources changed')
@@ -296,8 +314,13 @@ def replay(out,cache,private,expected=None,cases=None):
             for e in entries:
                 if (e['score']!=1 or e['warmup_witness_sha256']!=warm_witness or e['warmup_payload_sha256']!=warm_req
                         or not 0<e['warmup_ns']<=2_000_000_000): raise ValueError('Warm readiness differs')
-                if arm in engine.MODES: digests.add(e['binary_sha256'])
-        if len(digests)!=1 or None in digests: raise ValueError('Native modes used different binaries')
+                if arm in engine.MODES:
+                    if tuple(e['flags']) not in (engine.FLAGS,engine.FLAGS+('-mpopcnt',)) or e['binding'] not in ('bulk','legacy'):
+                        raise ValueError('Unrecognized native build configuration')
+                    digests.add((e['binary_sha256'],tuple(e['flags']),e['binding']))
+                elif e['flags'] is not None or e['binding'] is not None:
+                    raise ValueError('Unexpected control build flags')
+        if len(digests)!=1 or not all(isinstance(d[0],str) and len(d[0])==64 for d in digests): raise ValueError('Native modes used different binaries')
         for (k,arm),r in zip(tasks,record['rows'],strict=True):
             public(r)
             c,o=cases[k];raw=canonical(engine.solver_input(c))
@@ -313,7 +336,8 @@ def replay(out,cache,private,expected=None,cases=None):
                 plan=private.load(x['witness_sha256'])
                 if historical.check(c,plan)!=o.verify(plan): raise ValueError('Late witness differs')
         rebuilt=summarize(record['rows'],cases)
-        if rebuilt!=record['summary']: raise ValueError('Replayed metrics differ')
+        if (rebuilt!=record['summary'] or record['threshold']!=engineering_threshold(rebuilt,sum(not o.positive for c,o in cases.values()))):
+            raise ValueError('Replayed metrics or threshold differs')
         observed[no]={a:rebuilt[a]['verified'] for a in ARMS}
     print(json.dumps({'receipt':receipt,'verified':observed,'scope':'exposed historical engineering'}),flush=True)
 

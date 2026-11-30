@@ -1,6 +1,10 @@
 # Sparse forbidden-tuple propagation on the 15 exposed FCC historical regions
 
-**Intersection propagation reduced p95 against the same binary’s support-row scan by 9.9% and 12.1%. It did not reproduce a 25% advantage over the strongest control.** Glucose4 was 5.22 ms slower than intersection propagation on the first pass and 0.88 ms faster on the second. Every arm verified all 15 positive plans within two seconds in each pass. Every arm correctly reported all 15 separately certified impossible caps in each pass. All 240 calls completed without worker errors, invalid proposals or false infeasibility. [Run manifest](runs/historical-v1/manifest.json) · [Frozen comparison protocol](protocol.json)
+The latest hardware and packing comparison measured 15.18% and 15.21% lower p95 against the fastest control across the two passes. [Hardware and tuple-packing results](historical-v2.md)
+
+## Original generic build
+
+**Intersection propagation reduced p95 against the same binary’s support-row scan by 9.9% and 12.1%. It did not reproduce a 25% advantage over the strongest control.** Glucose4 was 5.22 ms slower than intersection propagation on the first pass and 0.88 ms faster on the second. Every arm verified all 15 positive plans within two seconds in each pass. Every arm correctly reported all 15 separately certified impossible caps in each pass. All 240 calls completed without worker errors, invalid proposals or false infeasibility. [Run manifest](runs/historical-v1/manifest.json) · [Original frozen protocol and sources](snapshots/historical-v1.tar.gz)
 
 | Arm | Pass 1 p95 | Pass 2 p95 | Verified positives per pass | Total retunes per pass |
 | --- | ---: | ---: | ---: | ---: |
