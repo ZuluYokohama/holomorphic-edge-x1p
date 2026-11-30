@@ -1,0 +1,11 @@
+{
+  "version": "fcc-sparse-opened-v1",
+  "population": "All 15 exposed April FCC historical states across the original development and exposed confirmation splits. One positive and one independently proven impossible retune cap per state. No prospective network.",
+  "arms": ["intersection", "support", "cp_sat", "sat_pb"],
+  "seeds": [20261130, 20261201],
+  "deadline_ns": 2000000000,
+  "clock": "Two fresh warmed pools, shuffle all cases with the registered seed, rotate arm order, reverse arm order in the second pass. Charge five-field projection, canonical serialization, hashing, nonblocking IPC, decoding, solver setup and search, normalized check, original FCC checker, and actual delivery to caller. Record cold/warm startup, settlement and restart separately.",
+  "admission": "The worker receives dense station indices, domains, forbidden station/channel tuples, prior channels, and the retune cap only. All four arms receive identical content.",
+  "quality": "Report exact realized retunes on every published plan. The independently checked historical assignment proves each positive cap feasible. Each negative cap is below the forced-retune floor and negative cases have no role in primary timing.",
+  "comparison": "Engineering only. Report every positive and negative separately, verified coverage, warmups, errors, false infeasibility, exact retunes and censored nearest-rank p95 per arm. Report paired decision and arc-revision equality and the service latency of intersection mode relative to the identical binary in support-row mode and to the fastest control. No qualification on these previously examined states."
+}
