@@ -46,6 +46,23 @@ The profile alternates the mode order for 20 passes over the same 16 development
 
 Repeated scans made on-demand indexing slower in the tail, so the full index remains the candidate's default. The source and individual timings are retained in [the profile](profiles/indexing-development-2.json). Reproduce with `python3 -B -m experiments.frequency_search.compare_indexing` from the Linux source root. No confirmation region was opened by this experiment.
 
+## Historical clearance cycle
+
+The next study used actual FCC pre-auction channels and verified published post-auction assignments. The data builder admitted 15 state regions from source information alone, assigned five to development and reserved ten for confirmation. All methods received the same domain, interference and retune-cap inputs. The protocol selected channel-domain propagation as the candidate before the held-out runs. Its singleton deductions and mandatory-retune floor reduce the pair index before backtracking. [Historical source and boundary assumptions](../frequency_repack_historical/README.md)
+
+| Cohort and run | Propagation p95 | Fastest control p95 | Gate |
+| --- | --- | --- | --- |
+| Five development states, 1 | 8.243 ms | Greedy, 11.448 ms | Passed development |
+| Five development states, 2 | 9.581 ms | Greedy, 12.995 ms | Passed development |
+| Ten held-out states, 1 | 350.917 ms | SAT, 84.826 ms | Failed confirmation |
+| Ten held-out states, 2 | 383.801 ms | SAT, 96.489 ms | Failed confirmation |
+
+Propagation and SAT returned source-verified plans on all ten held-out clearances and identical retune counts. Both rejected all ten deliberately impossible-cap controls. There were no invalid results, false infeasibility reports, worker errors or worker restarts. Propagation was faster in nine paired states per run. The 101-station Texas request determined p95 in each held-out run. It had 30 forced exits, a cap of 41 retunes and 20,254 retained forbidden pairs. SAT and propagation both returned 41 retunes there. Greedy served nine of the ten clearances and its p95 included a two-second miss. CP-SAT served all ten with p95 around 516 ms.
+
+The development and confirmation source archives were byte-identical, SHA-256 `77ab8a42938339b8cf1bfca6bc61be07c8171f21786f49417b373c22991c1906`. Each contains the exact 14 measured files. Separate extraction and standard-library-only replay reproduced both held-out failures. The development manifest is `c70dfa10c015a8d8d7f8e6ca088833e9a7e23d4fb204d17d14c5608e636e9a15`; confirmation is `7ca85888a1a47bdc64043794d2932051da52f07b144c9baeaed5b59fa29c3d0c`.
+
+This cycle rejected the propagation candidate for the stated speed target. Its ten confirmation states are now exposed for engineering diagnostics. A later candidate requires a fresh qualification population. [Commercial interpretation and prior art](commercial_assessment.md)
+
 ### Replaying the first development cycle from its frozen source
 
 [Development source archive](snapshots/development-v1.tar.gz) contains the ten files named and hashed in the original setup record, including the dependency locks in force at measurement. The archive uses sorted member paths, zero timestamps and fixed file modes. Its SHA-256 is `19d58d8298209eb67489537784532bdacb7597b79e7fb5f540a078db387e2e4f`.
