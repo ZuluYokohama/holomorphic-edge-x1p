@@ -1,0 +1,22 @@
+{
+  "version": "cost259-bradford-shift-v1",
+  "split": "confirmation",
+  "arms": [
+    "shift",
+    "cp_sat",
+    "sat_order",
+    "choco"
+  ],
+  "deadline_ns": 2000000000,
+  "seeds": [
+    20261130,
+    20261201
+  ],
+  "admission": "Use all and only the eight predeclared independently witnessed zero-total-downlink Bradford requests. All eight come from one physical network. There are no COST development planner measurements.",
+  "selection_basis": "Source-only counts show 75 frequencies, 1886–2775 carriers, 80k–216k compact strict-separation rules and roughly 2–4.8 MB of canonical JSON per request. Full shared time is allocated to frequency_shift.engine. An encoding that expands the domain endpoints for each rule can create millions of clauses. No scheduling or solver choice uses COST planner outcomes.",
+  "clock": "Original source loading and compilation produce the admitted in-memory normalized case. Charge the caller from projection of just domains, rules, neutral prior and cap, through canonical serialization, delivery, solving, decoding, normalized checking, and the original directed Decimal interference oracle. Record elapsed time for both checks and complete return. Charge 2 seconds for every missing or late zero-cost witness in nearest-rank p95. Watchdog cleanup is timed separately.",
+  "workers": "Start a fresh warm worker per arm for each pass and rotate the shuffled request order. Every worker must first supply an on-time independently normalized- and original-verified plan at zero cost on the same synthetic two-cell request. Record native/JVM identity, cold initialization, warmup, replacement and cleanup. A control that passes its warmup is available; primary deadline misses remain legitimate observations.",
+  "verdict": "Require all four arms to pass an independently checked warmup, no invalid proposals, solver errors or false infeasibility, and Shift to return timely zero-cost plans on all eight. In each of two passes require Shift p95 no greater than 75% of the minimum censored baseline p95 and strictly faster. Require no baseline primary success count. If the fastest comparator p95 is observed, label a pass observed_comparative. If all baseline p95 values are censored at two seconds, require Shift p95 ≤1.5s and label a pass censored_lower_bound. Publish every baseline timely count; report a lower-bound speed ratio when the comparator tail is censored. Report the single-city group and each request.",
+  "privacy": "Never put source data, normalized models, allocations or solver witness vectors in public evidence. Store answer bodies only in a private cache outside the repository with owner-only permissions. Publish source/payload/witness digests, IDs, dimensions, statuses, clocks, counters and validation results. Full independent replay needs separately authorized private source files and captured private witnesses; public hashes authenticate them and cannot reconstruct an allocation.",
+  "freeze": "Before running any COST planner, freeze and publish the protocol and measured source hashes. Both confirmation passes use those identical sources and the complete predeclared population."
+}
