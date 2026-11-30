@@ -1,0 +1,29 @@
+{
+  "independent_legal_walk": {
+    "above_uint64": 541,
+    "downhill": 596,
+    "moves": 1500,
+    "proposals": 1500,
+    "tabu_exclusions": 5447,
+    "unary_slots_checked": 73500,
+    "uphill": 588
+  },
+  "public_interface_cases": 76,
+  "public_interface_status": {
+    "FEASIBLE": 26,
+    "INFEASIBLE": 47,
+    "UNKNOWN": 3
+  },
+  "purpose": "Synthetic correctness audit; no source scenario plans. Independent review harness files retained in this directory.",
+  "review_files": {
+    "review_cases.py": "92599851bef3e5b23f906dfada1726e2a4541cb76992e2b3816237c31e0b87e7",
+    "review_state.c": "49374202275193587661a8dacf3e5b889fdb410a3121bc99ec1a2f8dbfbf4934"
+  },
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "solver_sha256": "13ca803355ef06ac7d09d21b065e29ae3af0a46a50dce3f48094147eff9aea47",
+  "source_archive_sha256": "497d192bc5269f2f278c227eee49e45e9757edd8af1e82552b4f32f6e593b483",
+  "unit_tests": 5
+}
