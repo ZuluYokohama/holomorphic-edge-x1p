@@ -14,6 +14,7 @@ struct metrics {
     uint64_t decisions, arc_revisions, arena_used_bytes, arena_limit_bytes;
     uint64_t pair_tables, max_row_forbidden, support_rows_tested, intersection_columns;
     uint64_t cardinality_skips, forced_keeps, floor_failures, peak_retune_floor;
+    uint64_t lcv_neighbor_counts, lcv_cache_reads;
 };
 struct forbidden { uint32_t u; int32_t x; uint32_t v; int32_t y; };
 struct arc {
@@ -22,7 +23,7 @@ struct arc {
     uint64_t *forbidden;      /* Forbidden target bits, indexed by source-local value. */
 };
 struct change { uint32_t variable; uint64_t previous; };
-struct frame { uint32_t variable; uint64_t choices; size_t mark; };
+struct frame { uint32_t variable; bool scores_ready; uint64_t choices; size_t mark; };
 struct search {
     uint8_t *arena;
     size_t used, limit, trail_size;
@@ -33,7 +34,9 @@ struct search {
     uint8_t *queued;
     uint64_t *domains, *prior;
     uint64_t floor, cap;
-    bool intersection;
+    bool intersection, cache_lcv;
+    const uint32_t *offsets;
+    uint64_t *scores;
     struct arc *arc;
     struct change *trail;
     struct frame *frames;
@@ -158,15 +161,25 @@ static uint32_t branch_variable(const struct search *s) {
     return best;
 }
 
-static uint64_t choose_value(struct search *s, uint32_t variable, uint64_t choices) {
+static uint64_t choose_value(struct search *s, struct frame *f) {
+    uint32_t variable=f->variable;
+    uint64_t choices=f->choices;
     if (choices & s->prior[variable]) return s->prior[variable];
     uint64_t best = 0, most_support = 0;
     while (choices) {
         uint64_t bit = choices & -choices;
         unsigned position = (unsigned)__builtin_ctzll(bit);
         uint64_t count = 0;
-        for (uint32_t a = s->heads[variable]; a != NONE; a = s->arc[a].next)
-            count += (unsigned)__builtin_popcountll(~s->arc[a].forbidden[position] & s->domains[s->arc[a].to]);
+        if (f->scores_ready) {
+            count = s->scores[s->offsets[variable]+position];
+            ++s->metrics->lcv_cache_reads;
+        } else {
+            for (uint32_t a = s->heads[variable]; a != NONE; a = s->arc[a].next) {
+                count += (unsigned)__builtin_popcountll(~s->arc[a].forbidden[position] & s->domains[s->arc[a].to]);
+                ++s->metrics->lcv_neighbor_counts;
+            }
+            if (s->cache_lcv) s->scores[s->offsets[variable]+position]=count;
+        }
         if (!best || count > most_support) {
             most_support = count;
             best = bit;
@@ -174,6 +187,10 @@ static uint64_t choose_value(struct search *s, uint32_t variable, uint64_t choic
         choices ^= bit;
         if (expired(s)) return 0;
     }
+    /* Every descendant sees this variable assigned. Only this frame can write its
+       score segment until the frame is popped. Its trail mark restores the same
+       neighbor domains before each sibling; untried choices are a subset. */
+    f->scores_ready=s->cache_lcv;
     return best;
 }
 
@@ -186,7 +203,7 @@ static enum status search(struct search *s) {
         if (result == FEASIBLE) {
             uint32_t variable = branch_variable(s);
             if (variable == NONE) return FEASIBLE;
-            s->frames[depth++] = (struct frame){variable, s->domains[variable], s->trail_size};
+            s->frames[depth++] = (struct frame){.variable=variable,.choices=s->domains[variable],.mark=s->trail_size};
         }
         /* A failed arc may leave pending work tied to the abandoned child. */
         while (s->pending) (void)dequeue(s);
@@ -198,7 +215,7 @@ static enum status search(struct search *s) {
                 s->domains[c.variable] = c.previous;
             }
             if (f->choices) {
-                uint64_t bit = choose_value(s, f->variable, f->choices);
+                uint64_t bit = choose_value(s,f);
                 if (!bit) return UNKNOWN;
                 f->choices ^= bit;
                 ++s->metrics->decisions;
@@ -237,6 +254,8 @@ static enum status initialize(struct search *s, const uint32_t *offsets, const i
     s->prior=allocate(s,s->n,sizeof(*s->prior));
     s->frames=allocate(s,s->n,sizeof(*s->frames));
     s->trail=allocate(s,count,sizeof(*s->trail));
+    s->offsets=offsets;
+    if (s->cache_lcv && !(s->scores=allocate(s,count,sizeof(*s->scores)))) return RESOURCE_LIMIT;
     s->arc=allocate(s,2*max_pairs,sizeof(*s->arc));
     s->queue=allocate(s,2*max_pairs,sizeof(*s->queue));
     s->queued=allocate(s,2*max_pairs,sizeof(*s->queued));
@@ -310,12 +329,12 @@ static enum status initialize(struct search *s, const uint32_t *offsets, const i
 
 int sparse_frequency_solve(uint32_t n, const uint32_t *offsets, const int32_t *labels, uint32_t count,
                            const int32_t *prior, const struct forbidden *rows,uint32_t m,int64_t cap,
-                           uint64_t deadline,size_t limit,uint32_t intersection,int32_t *plan,struct metrics *metrics) {
+                           uint64_t deadline,size_t limit,uint32_t mode,int32_t *plan,struct metrics *metrics) {
     if (!metrics) return INVALID;
     *metrics=(struct metrics){.arena_limit_bytes=limit};
-    if (limit>MAX_ARENA || intersection>1 || !offsets || offsets[0] || offsets[n]!=count ||
+    if (limit>MAX_ARENA || mode>3 || !offsets || offsets[0] || offsets[n]!=count ||
         (n && (!prior || !plan)) || (count && !labels) || (m && !rows)) return INVALID;
-    struct search s={.n=n,.limit=limit,.deadline=deadline,.metrics=metrics,.intersection=intersection,.cap=(uint64_t)cap};
+    struct search s={.n=n,.limit=limit,.deadline=deadline,.metrics=metrics,.intersection=(mode&1u)!=0,.cache_lcv=(mode&2u)!=0,.cap=(uint64_t)cap};
     if (expired(&s)) return UNKNOWN;
     if (!n) return m ? INVALID : cap<0 ? INFEASIBLE : FEASIBLE;
     if (!limit || !(s.arena=malloc(limit))) return RESOURCE_LIMIT;

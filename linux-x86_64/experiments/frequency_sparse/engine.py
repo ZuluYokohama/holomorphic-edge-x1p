@@ -38,7 +38,8 @@ class Metrics(ct.Structure):
     _fields_ = [(name, _u64) for name in (
         "decisions", "arc_revisions", "arena_used_bytes", "arena_limit_bytes",
         "pair_tables", "max_row_forbidden", "support_rows_tested", "intersection_columns",
-        "cardinality_skips", "forced_keeps", "floor_failures", "peak_retune_floor")]
+        "cardinality_skips", "forced_keeps", "floor_failures", "peak_retune_floor",
+        "lcv_neighbor_counts", "lcv_cache_reads")]
 
 
 def solver_input(case):
@@ -123,7 +124,7 @@ def _int32(value):
     return type(value) is int and -(1 << 31) <= value < (1 << 31)
 
 
-def solve(case, deadline_ns, publish, *, mode="intersection", cpu="auto", binding="bulk", arena_limit_bytes=DEFAULT_ARENA_BYTES):
+def solve(case, deadline_ns, publish, *, mode="intersection", cpu="auto", binding="bulk", cache_lcv=True, arena_limit_bytes=DEFAULT_ARENA_BYTES):
     admission = time.monotonic_ns()
     _thread.phases = {"packing_ns":0, "native_ns":0}
     try:
@@ -137,7 +138,7 @@ def solve(case, deadline_ns, publish, *, mode="intersection", cpu="auto", bindin
     metrics = Metrics(arena_limit_bytes=limit)
     _thread.metrics = {name: getattr(metrics, name) for name, _ in Metrics._fields_}
     _thread.metrics.update(ffi_buffer_bytes=0,workspace_limit_bytes=limit)
-    if (not valid_limit or mode not in MODES or binding not in ("bulk","legacy") or type(deadline_ns) is not int or not 0 <= deadline_ns < 2**64
+    if (not valid_limit or type(cache_lcv) is not bool or mode not in MODES or binding not in ("bulk","legacy") or type(deadline_ns) is not int or not 0 <= deadline_ns < 2**64
             or not callable(publish)):
         return "INVALID"
     if time.monotonic_ns() >= deadline_ns:
@@ -207,7 +208,7 @@ def solve(case, deadline_ns, publish, *, mode="intersection", cpu="auto", bindin
     native_started=time.monotonic_ns()
     _thread.phases["packing_ns"]=native_started-admission
     status=library.sparse_frequency_solve(n,offsets,labels,count,priors,restrictions,m,cap,deadline_ns,
-                limit-ffi_bytes,int(mode=="intersection"),plan,ct.byref(metrics))
+                limit-ffi_bytes,int(mode=="intersection") + 2*int(cache_lcv),plan,ct.byref(metrics))
     _thread.phases["native_ns"]=time.monotonic_ns()-native_started
     _thread.metrics.update({name:getattr(metrics,name) for name,_ in Metrics._fields_})
     answer=list(plan) if status==0 else None
@@ -216,3 +217,58 @@ def solve(case, deadline_ns, publish, *, mode="intersection", cpu="auto", bindin
     if answer is not None:
         publish(answer)
     return STATUSES[status]
+
+
+def solve_frame(payload, deadline_ns, publish, *, mode="intersection", cpu="auto",
+                cache_lcv=True, arena_limit_bytes=DEFAULT_ARENA_BYTES):
+    """Solve directly from one exclusively owned, checked, canonical little-endian frame."""
+    from experiments.frequency_sparse_frame import codec
+    import sys
+    started=time.monotonic_ns()
+    _thread.phases={"packing_ns":0,"native_ns":0}
+    valid_limit=type(arena_limit_bytes) is int and 0<=arena_limit_bytes<=DEFAULT_ARENA_BYTES
+    limit=arena_limit_bytes if valid_limit else 0
+    metrics=Metrics(arena_limit_bytes=limit)
+    _thread.metrics={k:getattr(metrics,k) for k,_ in Metrics._fields_}
+    _thread.metrics.update(ffi_buffer_bytes=0,workspace_limit_bytes=limit)
+    if (not valid_limit or mode not in MODES or type(cache_lcv) is not bool or not callable(publish)
+            or type(deadline_ns) is not int or not 0<=deadline_ns<2**64):
+        return "INVALID"
+    try:
+        library=_libraries.get(build_flags(cpu))
+    except ValueError:
+        return "INVALID"
+    if library is None: raise RuntimeError("Prepare the native target before admission")
+    if sys.byteorder!="little" or not _BULK_LAYOUT: return "RESOURCE_LIMIT"
+    if type(payload) is not bytearray: return "INVALID"
+    if len(payload)>limit: return "RESOURCE_LIMIT"
+    try:
+        view=codec.decode(payload,deadline_ns)
+    except TimeoutError:
+        return "UNKNOWN"
+    except (codec.ResourceError,MemoryError):
+        return "RESOURCE_LIMIT"
+    except (ValueError,TypeError,OverflowError):
+        return "INVALID"
+    n=view.n
+    buffers=len(payload)+4*n
+    if buffers>limit: return "RESOURCE_LIMIT"
+    try:
+        offsets=(_u32*(n+1)).from_buffer(view.buffer,view.offsets_at)
+        labels=(_i32*view.count).from_buffer(view.buffer,view.labels_at)
+        prior=(_i32*n).from_buffer(view.buffer,view.prior_at)
+        forbidden=(Forbidden*view.m).from_buffer(view.buffer,view.forbidden_at)
+        plan=(_i32*n)()
+    except (MemoryError,OverflowError):
+        return "RESOURCE_LIMIT"
+    _thread.metrics.update(ffi_buffer_bytes=buffers,arena_limit_bytes=limit-buffers)
+    began=time.monotonic_ns()
+    _thread.phases["packing_ns"]=began-started
+    result=library.sparse_frequency_solve(n,offsets,labels,view.count,prior,forbidden,view.m,view.cap,deadline_ns,
+                                          limit-buffers,int(mode=="intersection")+2*int(cache_lcv),plan,ct.byref(metrics))
+    _thread.phases["native_ns"]=time.monotonic_ns()-began
+    _thread.metrics.update({name:getattr(metrics,name) for name,_ in Metrics._fields_})
+    answer=list(plan) if result==0 else None
+    if time.monotonic_ns()>=deadline_ns: return "UNKNOWN"
+    if answer is not None: publish(answer)
+    return STATUSES[result]

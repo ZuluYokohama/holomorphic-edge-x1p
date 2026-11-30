@@ -58,7 +58,7 @@ int main(void) {
                 int32_t p[]={labels[x],labels[y],labels[z]};
                 sat|=assignment_ok(rows,12,p,prior,cap);
             }
-            for (unsigned mode=0;mode<2;++mode) {
+            for (unsigned mode=0;mode<4;++mode) {
                 struct metrics m;
                 int status=sparse_frequency_solve(3,offsets,labels,9,prior,rows,12,cap,UINT64_MAX,16384,mode,plan,&m);
                 assert(status==(sat?FEASIBLE:INFEASIBLE));

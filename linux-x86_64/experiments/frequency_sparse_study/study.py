@@ -14,6 +14,8 @@ from experiments.frequency_repack import controls
 from experiments.frequency_repack_historical import benchmark as historical
 from experiments.frequency_search import study as shared
 from experiments.frequency_sparse import engine
+from experiments.frequency_sparse_frame import codec
+from .frame_transport import RequestReader, RequestWire
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -26,7 +28,8 @@ canonical,digest,read,write=base.canonical,base.digest,base.read,base.write
 def pins():
     p=base.sources()
     p.update(shared.sources(shared.HERE/'protocol-historical-v1.json',historical,'experiments.frequency_search.propagation'))
-    for directory,names in ((HERE,('__init__.py','study.py','protocol.json','test_study.py','factors.py')),
+    for directory,names in ((HERE,('__init__.py','study.py','protocol.json','test_study.py','factors.py','frame_factors.py','frame_transport.py','test_frame.py')),
+                            (HERE.parent/'frequency_sparse_frame',('__init__.py','codec.py','test_codec.py')),
                             (HERE.parent/'frequency_sparse',('__init__.py','solver.c','engine.py','test_native.c','test_engine.py'))):
         for name in names:
             path=directory/name
@@ -53,52 +56,80 @@ def synthetic():
     return dict(id='synthetic',stations=[92014,82930],domains=[[1],[2,3]],prior=[1,2],forbidden=[[0,1,1,2]],max_retunes=1),WarmOracle()
 
 
-def worker(arm,pipe):
+def worker(arm,pipe,wire_format,cache_lcv):
     try:
         began=clock()
         binary=None
         if arm in engine.MODES:
             binary=digest(Path(engine.prepare('auto')).read_bytes())
+            native=engine.solve_frame if wire_format=='frame' else engine.solve
             def solve(c,d,p):
-                return engine.solve(c,d,p,mode=arm)
+                return native(c,d,p,mode=arm,cache_lcv=cache_lcv)
         else:
             controls.preload(arm)
             solve=getattr(controls,arm)
         pipe.send_bytes(canonical({'kind':'ready','binary_sha256':binary,'flags':list(engine.build_flags()) if arm in engine.MODES else None,
-                                   'binding':('bulk' if engine._BULK_LAYOUT else 'legacy') if arm in engine.MODES else None,'init_ns':clock()-began}))
+                                   'binding':('frame' if wire_format=='frame' else 'bulk' if engine._BULK_LAYOUT else 'legacy') if arm in engine.MODES else None,'init_ns':clock()-began}))
     except Exception as e:
         pipe.send_bytes(canonical({'kind':'error','error_type':type(e).__name__}))
         return
+    reader=RequestReader(pipe) if wire_format=='frame' else None
     while True:
         try:
-            req=json.loads(pipe.recv_bytes())
-        except EOFError:
+            if reader:
+                record=reader.receive()
+                if record is None: return
+                payload,deadline=record
+            else:
+                req=json.loads(pipe.recv_bytes())
+                if req is None: return
+                payload,deadline=req['case'],req['deadline_ns']
+        except (EOFError,TimeoutError,ValueError,OSError,MemoryError):
+            # A broken or partially delivered frame cannot be reused for another request.
+            if reader: reader.close()
             return
-        if req is None: return
         def publish(plan):
             pipe.send_bytes(canonical({'kind':'candidate','plan':plan}))
             raise base.Published
+        c=None
         try:
-            c=req['case']
-            if set(c)!=FIELDS or any(v!=i for i,v in enumerate(c['stations'])):
+            if reader and arm not in engine.MODES:
+                c=codec.decode(payload,deadline).to_case(deadline)
+            else:
+                c=payload
+            if not reader and (set(c)!=FIELDS or any(v!=i for i,v in enumerate(c['stations']))):
                 raise ValueError('Unexpected worker fields')
-            status=solve(c,req['deadline_ns'],publish)
+            status=solve(c,deadline,publish)
         except base.Published:
             status='PROPOSED'
+        except TimeoutError:
+            status='UNKNOWN'
+        except MemoryError:
+            status='RESOURCE_LIMIT'
         except Exception as e:
             pipe.send_bytes(canonical({'kind':'error','error_type':type(e).__name__}))
             status='ERROR'
         pipe.send_bytes(canonical({'kind':'done','status':status,'healthy':True,
                                    'metrics':{**engine.last_metrics(),**engine.last_phases()} if arm in engine.MODES else None}))
+        # Release the full frame/decode graph before receiving the next body.
+        del c,payload
+        if reader: del record
+        else: del req
 
 
 class Service(base.Service):
+    def __init__(self,arm,wire_format='frame',cache_lcv=True):
+        if wire_format not in ('json','frame'): raise ValueError('Unknown request format')
+        self.wire_format=wire_format
+        self.cache_lcv=cache_lcv
+        super().__init__(arm)
+
     def start(self):
         ctx=mp.get_context('spawn')
         begin=clock()
         self.pipe,child=ctx.Pipe()
-        self.wire=base.Wire(self.pipe)
-        self.process=ctx.Process(target=worker,args=(self.arm,child))
+        self.wire=RequestWire(self.pipe) if self.wire_format=='frame' else base.Wire(self.pipe)
+        self.process=ctx.Process(target=worker,args=(self.arm,child,self.wire_format,self.cache_lcv))
         self.process.start()
         child.close()
         try:
@@ -122,7 +153,8 @@ class Service(base.Service):
         # Bodies live in memory until the paid clock stops. These fields alone can leave the process.
         row = {"case_id":case["id"],"arm":self.arm,"budget_ns":budget,"score":None,"witness_sha256":None,
                "invalid_sha256":None,"late":[],"first_candidate_ns":None,"normalized_end_ns":None,"verified_ns":None,
-               "request_sent_ns":None,"error_type":None,"status":"INTERRUPTED","native_metrics":None}
+               "request_sent_ns":None,"error_type":None,"status":"INTERRUPTED","native_metrics":None,
+               "payload_sha256":None,"payload_bytes":None}
         plans = []
         acknowledgement = None
         deadline = begin+budget
@@ -158,9 +190,14 @@ class Service(base.Service):
             payload = engine.solver_input(case)
             if set(payload)!=FIELDS:
                 raise ValueError("Unexpected outgoing schema")
-            raw = canonical(payload)
-            row.update(payload_sha256=digest(raw),payload_bytes=len(raw))
-            self.wire.send(b'{"case":'+raw+b',"deadline_ns":'+str(deadline).encode()+b'}',deadline)
+            if self.wire_format=='frame':
+                raw=codec.encode(payload,deadline)
+                row.update(payload_sha256=digest(raw),payload_bytes=len(raw))
+                self.wire.send_request(raw,deadline)
+            else:
+                raw=canonical(payload)
+                row.update(payload_sha256=digest(raw),payload_bytes=len(raw))
+                self.wire.send(b'{"case":'+raw+b',"deadline_ns":'+str(deadline).encode()+b'}',deadline)
             row["request_sent_ns"] = clock()-begin
             while clock()<deadline:
                 message = self.wire.receive(deadline)
@@ -171,6 +208,11 @@ class Service(base.Service):
                     break
         except TimeoutError:
             row["status"] = "DELIVERY_TIMEOUT"
+        except MemoryError:
+            row["status"]="RESOURCE_LIMIT"
+        except ValueError as e:
+            row["status"]="INVALID"
+            row["error_type"]=type(e).__name__
         except (EOFError,BrokenPipeError,OSError) as e:
             row["error_type"] = type(e).__name__
         return base.Reply(row,plans,consume,acknowledgement)
@@ -199,7 +241,7 @@ def public(row):
             raise ValueError('Unexpected native metrics')
         if m['workspace_limit_bytes']!=64*1024**2 or m['arena_used_bytes']>m['arena_limit_bytes'] or m['arena_limit_bytes']+m['ffi_buffer_bytes']>m['workspace_limit_bytes']:
             raise ValueError('Native arena or FFI limit exceeded')
-    elif row['arm'] in engine.MODES and row['status'] not in ('INTERRUPTED','ERROR','DELIVERY_TIMEOUT'):
+    elif row['request_sent_ns'] is not None and row['arm'] in engine.MODES and row['status'] not in ('INTERRUPTED','ERROR','DELIVERY_TIMEOUT'):
         raise ValueError('Missing native metrics')
     base.public_row({**row,'native_metrics':None})
 
@@ -260,7 +302,7 @@ def run(out,cache,private,cases=None):
     out.mkdir(parents=True)
     shared.source_archive(out/'sources.tar.gz',sources)
     catalog={k:{'positive':o.positive,'stations':len(c['stations']),'forbidden':len(c['forbidden']),
-                'cap':c['max_retunes'],'payload_sha256':digest(canonical(engine.solver_input(c)))} for k,(c,o) in cases.items()}
+                'cap':c['max_retunes'],'semantic_sha256':digest(canonical(engine.solver_input(c)))} for k,(c,o) in cases.items()}
     write(out/'setup.json',{'sources':sources,'protocol':spec,'schedules':schedule,'catalog':catalog,
                             'dependencies':shared.dependencies(),'platform':platform.platform(),'python':platform.python_version()})
     for no,tasks in enumerate(schedule,1):
@@ -306,7 +348,7 @@ def replay(out,cache,private,expected=None,cases=None):
         record=read(out/f'run-{no}.json')
         fixture,oracle=synthetic()
         warm_witness=digest(canonical([1,3]))
-        warm_req=digest(canonical(engine.solver_input(fixture)))
+        warm_req=digest(codec.encode(engine.solver_input(fixture),clock()+2_000_000_000))
         starts=record['starts']
         if set(starts)!=set(ARMS) or not all(starts.values()): raise ValueError('Missing readiness')
         digests=set()
@@ -315,7 +357,7 @@ def replay(out,cache,private,expected=None,cases=None):
                 if (e['score']!=1 or e['warmup_witness_sha256']!=warm_witness or e['warmup_payload_sha256']!=warm_req
                         or not 0<e['warmup_ns']<=2_000_000_000): raise ValueError('Warm readiness differs')
                 if arm in engine.MODES:
-                    if tuple(e['flags']) not in (engine.FLAGS,engine.FLAGS+('-mpopcnt',)) or e['binding'] not in ('bulk','legacy'):
+                    if tuple(e['flags']) not in (engine.FLAGS,engine.FLAGS+('-mpopcnt',)) or e['binding']!='frame':
                         raise ValueError('Unrecognized native build configuration')
                     digests.add((e['binary_sha256'],tuple(e['flags']),e['binding']))
                 elif e['flags'] is not None or e['binding'] is not None:
@@ -323,10 +365,13 @@ def replay(out,cache,private,expected=None,cases=None):
         if len(digests)!=1 or not all(isinstance(d[0],str) and len(d[0])==64 for d in digests): raise ValueError('Native modes used different binaries')
         for (k,arm),r in zip(tasks,record['rows'],strict=True):
             public(r)
-            c,o=cases[k];raw=canonical(engine.solver_input(c))
-            cat={'positive':o.positive,'stations':len(c['stations']),'forbidden':len(c['forbidden']),'cap':c['max_retunes'],'payload_sha256':digest(raw)}
-            if (setup['catalog'][k]!=cat or (r['case_id'],r['arm'])!=(k,arm) or r['payload_sha256']!=digest(raw)
-                    or r['payload_bytes']!=len(raw) or r['budget_ns']!=spec['deadline_ns']): raise ValueError('Request differs')
+            c,o=cases[k];semantics=engine.solver_input(c);raw=codec.encode(semantics,clock()+10_000_000_000)
+            cat={'positive':o.positive,'stations':len(c['stations']),'forbidden':len(c['forbidden']),'cap':c['max_retunes'],'semantic_sha256':digest(canonical(semantics))}
+            completed_encoding=r['payload_sha256'] is not None or r['payload_bytes'] is not None
+            wire_ok=(r['payload_sha256']==digest(raw) and r['payload_bytes']==len(raw)) if completed_encoding else (
+                r['request_sent_ns'] is None and r['status'] in ('DELIVERY_TIMEOUT','RESOURCE_LIMIT','INVALID'))
+            if (setup['catalog'][k]!=cat or (r['case_id'],r['arm'])!=(k,arm) or not wire_ok
+                    or r['budget_ns']!=spec['deadline_ns']): raise ValueError('Request differs')
             if r['witness_sha256']:
                 plan=private.load(r['witness_sha256'])
                 if o.verify(plan)!=r['score'] or historical.check(c,plan)!=r['score']: raise ValueError('Cost differs')

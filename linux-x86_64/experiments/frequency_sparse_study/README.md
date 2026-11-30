@@ -1,6 +1,8 @@
 # Sparse forbidden-tuple propagation on the 15 exposed FCC historical regions
 
-The latest hardware and packing comparison measured 15.18% and 15.21% lower p95 against the fastest control across the two passes. [Hardware and tuple-packing results](historical-v2.md)
+The typed request and branch-score cache comparison measured 20.09% and 21.73% lower p95 than the fastest control. [Typed request and branch-score results](historical-v3.md)
+
+The earlier hardware and packing comparison measured 15.18% and 15.21% lower p95 against the fastest control across the two passes. [Hardware and tuple-packing results](historical-v2.md)
 
 ## Original generic build
 
