@@ -1,0 +1,33 @@
+{
+  "version": "cost259-positive-repair-v1",
+  "arms": [
+    "repair",
+    "weighted",
+    "cp_sat",
+    "choco"
+  ],
+  "deadline_ns": 10000000000,
+  "seeds": [
+    20261130,
+    20261201
+  ],
+  "development": [
+    "SIEMENS1",
+    "SIEMENS2",
+    "SIEMENS3",
+    "SIEMENS4"
+  ],
+  "confirmation": [
+    "K",
+    "SWISSCOM"
+  ],
+  "quality": "Use each scenario's official MINIMAL_SIGNIFICANT_INTERFERENCE rule: discard each directed rating strictly below the threshold, retain each other rating exactly, preserve every original hard rule and maximum-tolerable restriction. Sum co-channel and adjacent-channel contributions in exact integer units. The inclusive primary budget is the best independently rechecked complete archived assignment's filtered score. No rounding, optimality claim or solver-visible source assignment. Record raw unfiltered original score separately; holdout raw and filtered objectives coincide.",
+  "independence": "All Siemens files remain development together. Swisscom and E-Plus K are two separately supplied network topologies. K's city is unnamed and E-Plus also supplied Bradford, so do not claim geographic disjointness from Bradford or an independent-provider count of two beyond it. No topology is split into training and confirmation variants.",
+  "selection_basis": "The Siemens development runs of complete native search v1, complete native search v2 and bounded native local repair all missed the best independently verified archived quality threshold. Freeze local repair as the candidate and complete native search v2, CP-SAT and weighted Choco with a 2 GiB heap as comparators. Allocate the same ten-second caller deadline and historical best threshold as development. Admit each previously reserved network once per arm in each pass; these are two supplied topologies with one request each.",
+  "clock": "Load original source and compile the admitted normalized case outside the request clock. Charge request projection, canonical serialization and hashing, nonblocking transport, decoding, control model construction, solver search, normalized checking, independent original-source checking and actual return to caller. Cold worker/JVM/compiler readiness and shared independently checked warmups are recorded separately, as are post-return settlement, kill/restart and private witness storage. A result whose actual return exceeds the deadline is a miss even if received sooner.",
+  "availability": "Every arm must return an independently checked unavoidable-positive-cost synthetic witness within two seconds before primary calls. Primary deadline misses are observations, not grounds for disqualifying a comparator. Record all errors and resource limits, and do not count an error as evidence of comparative speed.",
+  "verdict": "In each of two passes require the candidate to return budget-compliant plans within the deadline for all admitted requests, no invalid plan, worker error or false infeasibility, and at least a 25 percent lower nearest-rank p95 than the minimum qualifying control p95, with at least equal coverage. Charge every miss the ten-second cutoff for p95 and retain its status. If comparator p95 is right-censored, label the advantage a lower bound, not an observed ratio. Report the same coverage and timing conditions per supplied confirmation topology; two historical networks do not establish buyer value. A missing baseline warmup or baseline error blocks comparative qualification.",
+  "privacy": "Publish only source metadata, dimensions, code and protocol hashes, scalar scores, status, timing and bounded integer telemetry. Keep original data, normalized models, historic allocation bodies and generated plan vectors outside Git in owner-only source/witness caches. Replay requires separately authorized original inputs and private witness vectors.",
+  "freeze": "Publish complete measured source hashes and protocol before opening either confirmation topology to any planner. Confirm both passes with identical measured sources. Any tuning after a confirmation outcome makes those networks development for later cycles; preserve their failed results and obtain new independent confirmation inputs. Commercial value additionally needs an actual operator or consumer workflow, its agreed quality and operational deadline, measured benefit and deployment cost. Historical benchmark speed alone does not complete that goal.",
+  "require_each_confirmation_network": true
+}
