@@ -9,6 +9,8 @@ from pathlib import Path
 import platform
 import random
 import re
+import select
+import signal
 import subprocess
 import time
 import traceback
@@ -19,9 +21,9 @@ from experiments.frequency_search import study as shared
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PROTOCOL = HERE/"protocol.json"
+PROTOCOL = HERE/"protocol-choco-v2.json"
 CENSUS = Path(benchmark.__file__).with_name("census.json")
-ARMS = ("native","cp_sat","sat_order")
+ARMS = ("native","cp_sat","sat_order","choco")
 FIELDS = {"domains","rules","prior","max_retunes"}
 clock = time.monotonic_ns
 canonical, digest = shared.canonical, shared.digest
@@ -37,11 +39,12 @@ def write(path, data):
 
 def sources():
     files = {
-        "frequency_rlfap_solvers": ("__init__.py","study.py","controls.py","protocol.json"),
+        "frequency_rlfap_solvers": ("__init__.py","study.py","controls.py",PROTOCOL.name),
         "frequency_rlfap": ("__init__.py","benchmark.py","census.json"),
         "frequency_native": ("__init__.py","engine.py","solver.c"),
+        "frequency_choco": ("__init__.py","engine.py","setup.py","FrequencyChoco.java"),
         "frequency_search": ("study.py",),
-        "frequency_repack": ("__init__.py","benchmark.py","sources.py","requirements.lock"),
+        "frequency_repack": ("__init__.py","benchmark.py","sources.py","protocol.json","requirements.lock"),
     }
     names = (f"experiments/{folder}/{file}" for folder,members in files.items() for file in members)
     return {name:digest((ROOT/name).read_bytes()) for name in sorted(names)}
@@ -88,15 +91,22 @@ class Published(Exception):
 
 
 def worker(arm,pipe):
+    choco = None
     try:
         start = clock()
-        build = None
+        build = choco_build = jvm = choco_warmup = None
         if arm=="native":
             from experiments.frequency_native import engine
             library = Path(engine.prepare())
             build = {"binary_sha256":digest(library.read_bytes()),"flags":list(engine.FLAGS)}
             method = engine.solve
             metrics = engine.last_metrics
+        elif arm=="choco":
+            from experiments.frequency_choco import engine as choco
+            choco_build = choco.prepare()
+            jvm = choco.start()
+            method = choco.solve
+            metrics = lambda: None
         else:
             from . import controls
             controls.preload(arm)
@@ -104,12 +114,18 @@ def worker(arm,pipe):
             metrics = lambda: None
         initialized = clock()
         warm = {"domains":[[1,3],[2,4]],"prior":[1,2],"max_retunes":2,"rules":[[0,1,"eq",1]]}
-        proposals = []
-        method(warm,clock()+2_000_000_000,proposals.append)
-        if len(proposals)!=1 or benchmark.check(warm,proposals[0])!=0:
-            raise ValueError("Synthetic warm-up failed")
+        if choco is not None:
+            if choco.WARMUP!=warm:
+                raise ValueError("Choco warm-up differs from other arms")
+            choco_warmup = choco.warmup()
+        else:
+            proposals = []
+            method(warm,clock()+2_000_000_000,proposals.append)
+            if len(proposals)!=1 or benchmark.check(warm,proposals[0])!=0:
+                raise ValueError("Synthetic warm-up failed")
         pipe.send_bytes(canonical({"kind":"ready","init_ns":initialized-start,
-                                   "warmup_ns":clock()-initialized,"native_build":build}))
+                                   "warmup_ns":clock()-initialized,"native_build":build,
+                                   "choco_build":choco_build,"jvm":jvm,"choco_warmup":choco_warmup}))
     except Exception:
         pipe.send_bytes(canonical({"kind":"error","trace":traceback.format_exc()}))
         return
@@ -117,6 +133,10 @@ def worker(arm,pipe):
         try:
             request = json.loads(pipe.recv_bytes())
         except EOFError:
+            return
+        if request is None:
+            if choco is not None:
+                choco.close()
             return
         def publish(plan):
             pipe.send_bytes(canonical({"kind":"candidate","plan":plan}))
@@ -130,16 +150,16 @@ def worker(arm,pipe):
         except Exception:
             status = "ERROR"
             pipe.send_bytes(canonical({"kind":"error","trace":traceback.format_exc()}))
-        pipe.send_bytes(canonical({"kind":"done","status":status,"metrics":metrics()}))
+        pipe.send_bytes(canonical({"kind":"done","status":status,"metrics":metrics(),
+                                   "healthy":choco is None or choco.is_running()}))
 
 
 class Service:
-    close = shared.Service.close
-
     def __init__(self,arm):
         self.arm = arm
         self.pipe = self.process = None
         self.starts = []
+        self.jvm_fd = None
         self.start()
 
     def start(self):
@@ -149,7 +169,7 @@ class Service:
         self.process = ctx.Process(target=worker,args=(self.arm,child))
         self.process.start()
         child.close()
-        if not self.pipe.poll(60):
+        if not self.pipe.poll(180 if self.arm=="choco" else 60):
             self.close()
             raise RuntimeError(f"{self.arm} startup timeout")
         ready = json.loads(self.pipe.recv_bytes())
@@ -157,12 +177,34 @@ class Service:
             self.close()
             raise RuntimeError(ready)
         ready["caller_ready_ns"] = clock()-began
+        if self.arm=="choco":
+            self.jvm_fd = os.pidfd_open(ready["jvm"]["pid"])
         self.starts.append(ready)
+
+    def close(self):
+        if self.process is not None and self.process.is_alive():
+            try:
+                self.pipe.send_bytes(b"null")
+                self.process.join(.1)
+            except (OSError,ValueError):
+                pass
+        shared.Service.close(self)
+        if self.jvm_fd is not None:
+            fd,self.jvm_fd = self.jvm_fd,None
+            try:
+                poll = select.poll()
+                poll.register(fd,select.POLLIN)
+                if not poll.poll(500):
+                    signal.pidfd_send_signal(fd,signal.SIGKILL)
+                    if not poll.poll(1000):
+                        raise RuntimeError("JVM survived external worker cleanup")
+            finally:
+                os.close(fd)
 
     def trial(self,case,oracle,budget):
         row = {"case_id":case["id"],"arm":self.arm,"budget_ns":budget,"plan":None,"score":None,
                "first_candidate_ns":None,"normalized_end_ns":None,"verified_ns":None,"invalid":None,
-               "late_proposals":[],"status":"INTERRUPTED","error":None,"native_metrics":None}
+               "late_proposals":[],"status":"INTERRUPTED","error":None,"native_metrics":None,"worker_healthy":None}
         began = clock()
         deadline = began + budget
         done = False
@@ -170,7 +212,8 @@ class Service:
         def consume(message,cleanup=False):
             kind = message["kind"]
             if kind=="done":
-                row.update(status=message["status"],native_metrics=message["metrics"])
+                row.update(status=message["status"],native_metrics=message["metrics"],
+                           worker_healthy=message.get("healthy",True))
                 return True
             if kind=="error":
                 row["error"] = message["trace"]
@@ -216,8 +259,8 @@ class Service:
                 done = consume(json.loads(self.pipe.recv_bytes()),True)
         except (EOFError,BrokenPipeError,OSError) as e:
             row["error"] = str(e)
-        row["worker_restarted"] = not done
-        if not done:
+        row["worker_restarted"] = not done or not row["worker_healthy"]
+        if row["worker_restarted"]:
             self.close()
             self.start()
         row["cleanup_ns"] = clock()-cleanup
@@ -256,7 +299,7 @@ def summary(rows):
     clean = all(not any(s[k] for k in ("invalid","errors","false_infeasible")) for s in arms.values())
     return {"arms":arms,"qualified_controls":qualified,"fastest_controls":[a for a in qualified if arms[a]["p95_ns"]==best],
             "baseline_cases_missed_by_native":sorted(required-solved),"clean":clean,
-            "candidate_meets_run_gate":bool(clean and len(qualified)==2 and solved and required<=solved
+            "candidate_meets_run_gate":bool(clean and len(qualified)==len(ARMS)-1 and solved and required<=solved
                                             and 4*arms["native"]["p95_ns"]<=3*best)}
 
 
@@ -319,6 +362,8 @@ def replay(out,cache,expected=None):
         raise ValueError("Artifact changed")
     setup = read(out/"setup.json")
     protocol = read(PROTOCOL)
+    if setup["protocol"]["version"]=="rlfap-native-ac3-v1":
+        raise ValueError("Replay this 3-arm archive with its complete measured sources; see celar-three-arm-v1.md")
     if setup["sources"]!=sources() or setup["protocol"]!=protocol or setup["archive_sha256"]!=benchmark.DIGEST:
         raise ValueError("Source, data or protocol pin changed")
     shared.verify_archive(out/"sources.tar.gz",setup["sources"])
@@ -334,6 +379,14 @@ def replay(out,cache,expected=None):
             if not starts or any(s["kind"]!="ready" or s["caller_ready_ns"]<s["warmup_ns"] or
                                  (a=="native")!=(s["native_build"] is not None) for s in starts):
                 raise ValueError("Invalid worker readiness receipt")
+            if a=="choco":
+                for s in starts:
+                    b,w,j = s["choco_build"],s["choco_warmup"],s["jvm"]
+                    if (not b or b["java_source_sha256"]!=setup["sources"]["experiments/frequency_choco/FrequencyChoco.java"]
+                            or any(not re.fullmatch("[0-9a-f]{64}",b[k]) for k in ("jdk_sha256","jar_sha256","class_sha256"))
+                            or j["jvm_flags"]!=b["jvm_flags"] or j["pid"]<=0 or j["startup_ns"]<=0
+                            or w["warmup_status"]!="FEASIBLE" or w["warmup_requests"]!=1):
+                        raise ValueError("Missing or inconsistent Choco worker runtime identity")
         if set(run_data["starts"])!=set(ARMS):
             raise ValueError("Missing worker readiness receipt")
         for row,(key,arm) in zip(run_data["rows"],order,strict=True):

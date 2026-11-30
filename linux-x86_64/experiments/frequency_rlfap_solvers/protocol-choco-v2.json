@@ -1,0 +1,23 @@
+{
+  "version": "rlfap-native-ac3-choco-v2",
+  "release_sha256": "2d8851aa35f4797ec7053b2bf8fd269e7890911238c33f55baa037adc1a464d9",
+  "deadline_ns": 2000000000,
+  "seeds": [
+    20261130,
+    20261201
+  ],
+  "arms": [
+    "native",
+    "cp_sat",
+    "sat_order",
+    "choco"
+  ],
+  "admission": "Admit precisely census entries marked witnessed. Seven CELAR development requests form one source network; twelve GRAPH confirmation requests form ten distinct topologies. Keep the remaining 50 requests in the census. A historical UNSAT claim without a checked proof is not an infeasibility certificate.",
+  "interface": "Transmit only domains, rules, compatibility prior and neutral max_retunes. Do not send source name, census status, witnesses, objective information, topology or reference assignments. Feasibility is the original XML objective, with score zero for every verified plan.",
+  "clock": "Start before projection, serialization and interprocess delivery. End after normalized domain/rule checks and an independent check against the original XML. Record first candidate, both verification stages, caller return and worker cleanup separately. Every witnessed request enters nearest-rank p95. Charge the complete deadline for a missing or late verified plan.",
+  "pool": "Start a fresh spawned worker per arm for each of two passes. Load native library or solver backend, run and check the same synthetic warm-up in each, then admit timed cases. Record process initialization, warm-up, readiness and native binary identity. Cancel or kill overdue work between requests; cleanup is outside the recorded request duration. Run one persistent Choco 6.0.2 JVM alongside its Python worker, record the pinned JDK/JAR/class identities, JVM flags, startup and common warm-up, and replace and rewarm a worker if its JVM exits. Verify JVM exit when the outer watchdog kills its worker.",
+  "ordering": "Sort eligible request IDs; shuffle per seed. Rotate arms by request position and reverse each rotation on pass two. Publish request order, timestamps and complete returned plans.",
+  "comparison": "A control qualifies for comparison if it returns a timely independently verified plan on at least one witnessed request in that pass. Require all three controls to qualify, zero invalid plans, crashes or false INFEASIBLE reports across arms, strict positive candidate coverage covering every timely baseline request, and native p95 no greater than 75 percent of the fastest qualifying control in both passes. A development pass grants no qualification.",
+  "groups": "Report per-request outcomes plus each topology's member count, timely coverage and nearest-rank p95 counting misses at the deadline. Pool all CELAR variants into one source network. For GRAPH, merge bases 01/05, 06/07 and 08/11, keeping every variant with its original base. Groups do not add independent requests to the selection denominator.",
+  "publication": "Pin examined code, protocol, binary, original archive, admissible XMLs, captured payloads, dependency lock, schedule and collected evidence. Store deterministic source archive. Replay verifies both source checks and recomputes summaries. Hold GRAPH timings until the pre-measurement source freeze has been published and explicitly released."
+}
