@@ -1,0 +1,12 @@
+{
+  "purpose": "Same-binary engineering ablation of two-radio neighborhoods on already opened weighted-frequency cases",
+  "roster": ["SIEMENS1", "SIEMENS2", "SIEMENS3", "SIEMENS4", "K", "SWISSCOM"],
+  "orders": [["off","on"],["on","off"],["off","on"],["on","off"],["off","on"],["on","off"]],
+  "deadline_ns": 10000000000,
+  "repetitions_per_mode_per_case": 1,
+  "timing": "A fresh spawned worker loads the binary and anonymous request before admission. The deadline starts before sending the small mode/deadline control message. A qualified result requires independent source verification within that deadline. Incumbents copied after the search remain diagnostic.",
+  "worker_input": ["domains","rules","costs","budget"],
+  "success": "Complete, originally verified assignment meeting the existing quality budget on time",
+  "secondary": "Independently verified cost of each hard-feasible private incumbent, including over-budget incumbents. Report every case with both modes.",
+  "algorithm": "Shared hard seed and single-radio search with a fixed seed. Pair proposals use a separate fixed seed. Search up to six anchors, eight interacting partners per anchor, a direct swap, a shared destination, and up to twelve by twelve sampled destination combinations. Try pairs at a single-move dead end or after twelve stagnant logical moves and every eight thereafter."
+}
