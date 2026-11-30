@@ -3,7 +3,7 @@
 from time import monotonic_ns
 
 
-def solve(case, deadline_ns, publish):
+def solve(case, deadline_ns, publish, *, lazy=False):
     """Publish the first complete plan found before the absolute deadline.
 
     Station indexes, channel domains and forbidden pairs follow frequency_repack.
@@ -21,8 +21,9 @@ def solve(case, deadline_ns, publish):
     for index, (u, cu, v, cv) in enumerate(case["forbidden"]):
         if index % 512 == 0 and monotonic_ns() >= deadline_ns:
             return
-        neighbors[u].setdefault(cu, []).append((v, cv))
-        neighbors[v].setdefault(cv, []).append((u, cu))
+        if not lazy:
+            neighbors[u].setdefault(cu, []).append((v, cv))
+            neighbors[v].setdefault(cv, []).append((u, cu))
         if prior[u] == cu and prior[v] == cv:
             old_collisions.append((u, v))
 
@@ -30,14 +31,28 @@ def solve(case, deadline_ns, publish):
     for u in forced:
         assigned[u] = None
     committed = set()
+    indexed = set()
 
-    def options(u, extra):
+    def adjacency(u):
+        if not lazy or u in indexed:
+            return neighbors[u]
+        for index, (left, a, right, b) in enumerate(case["forbidden"]):
+            if index % 512 == 0 and monotonic_ns() >= deadline_ns:
+                return None
+            if left == u:
+                neighbors[u].setdefault(a, []).append((right, b))
+            elif right == u:
+                neighbors[u].setdefault(b, []).append((left, a))
+        indexed.add(u)
+        return neighbors[u]
+
+    def options(u, extra, graph):
         choices = []
         for channel in domains[u]:
             if channel == prior[u]:
                 continue
             blocked = set()
-            for v, cv in neighbors[u].get(channel, ()):
+            for v, cv in graph.get(channel, ()):
                 if assigned[v] != cv:
                     continue
                 if v in committed:
@@ -77,9 +92,12 @@ def solve(case, deadline_ns, publish):
         if extra < 0:
             return False
         u = min(pending, key=lambda i: (len(domains[i]), i))
+        graph = adjacency(u)
+        if graph is None:
+            return False
         rest = pending - {u}
         committed.add(u)
-        for _, channel, blocked in options(u, extra):
+        for _, channel, blocked in options(u, extra, graph):
             assigned[u] = channel
             for v in blocked:
                 assigned[v] = None

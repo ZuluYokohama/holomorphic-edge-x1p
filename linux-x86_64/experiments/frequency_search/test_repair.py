@@ -33,10 +33,11 @@ class RepairTests(unittest.TestCase):
                 case["max_retunes"] = cap
                 expected = any(acceptable(case, plan)
                                for plan in itertools.product(*case["domains"]))
-                answers = []
-                solve(case, monotonic_ns() + 1_000_000_000, answers.append)
-                self.assertEqual(len(answers), int(expected), case)
-                self.assertTrue(all(acceptable(case, plan) for plan in answers), case)
+                for lazy in (False, True):
+                    answers = []
+                    solve(case, monotonic_ns() + 1_000_000_000, answers.append, lazy=lazy)
+                    self.assertEqual(len(answers), int(expected), (case, lazy))
+                    self.assertTrue(all(acceptable(case, plan) for plan in answers), (case, lazy))
 
     def test_displacement_with_locked_station_and_new_pair(self):
         case = {"domains": [[2], [2, 3], [3, 4], [5, 6], [5]],

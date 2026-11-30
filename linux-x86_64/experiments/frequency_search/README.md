@@ -33,6 +33,19 @@ python -B -m experiments.frequency_search.study replay --out experiments/frequen
 
 The first cycle also corrected the timer to end when the checked response is delivered to its caller. Worker cleanup is recorded separately and completed between requests. Engine identities are hashes of the request content so the scenario's negative-control label never enters solver input. The recorded source fingerprints and the enclosing Git commit pin those corrections.
 
+## Indexing experiment
+
+A follow-up engineering profile compared building the full station-channel conflict index at request entry with building a station's index only when repair reaches it. Both modes share the same search and passed exhaustive checks at every retune cap on 160 small random fixtures. They produced the same outcomes on all development requests.
+
+The profile alternates the mode order for 20 passes over the same 16 development requests. It includes request copying and original-source verification, runs inside one process and measures early returns on unresolved requests. The 320 observations per mode come from those repeated requests. Its p95 is an instrumentation statistic, separate from the primary caller deadline metric.
+
+| Index construction | Median | p95 |
+| --- | --- | --- |
+| Full index | 0.745 ms | 2.745 ms |
+| Index on demand | 0.735 ms | 4.863 ms |
+
+Repeated scans made on-demand indexing slower in the tail, so the full index remains the candidate's default. The source and individual timings are retained in [the profile](profiles/indexing-development-2.json). Reproduce with `python3 -B -m experiments.frequency_search.compare_indexing` from the Linux source root. No confirmation region was opened by this experiment.
+
 ### Replaying the first development cycle from its frozen source
 
 [Development source archive](snapshots/development-v1.tar.gz) contains the ten files named and hashed in the original setup record, including the dependency locks in force at measurement. The archive uses sorted member paths, zero timestamps and fixed file modes. Its SHA-256 is `19d58d8298209eb67489537784532bdacb7597b79e7fb5f540a078db387e2e4f`.
