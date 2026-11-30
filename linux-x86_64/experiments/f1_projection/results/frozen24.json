@@ -1,0 +1,2582 @@
+{
+  "schema": 1,
+  "protocol": {
+    "budget_ns": 2000000000,
+    "worker_reserve_ns": 180000000,
+    "kill_reserve_ns": 65000000,
+    "batch_width": 8,
+    "steps": 192,
+    "shard_steps": 16,
+    "cpu_max_learned": 65536,
+    "arms": [
+      "gpu",
+      "dsatur",
+      "seed_cpu",
+      "seed_gpu"
+    ],
+    "repeats": 1
+  },
+  "sources": {
+    "experiments/f1_projection/Makefile": "38ed17d6d2389ae8d6596ed65818934a0b365938907600b72f69bfc83869babc",
+    "experiments/f1_projection/study.py": "24dc02717632357288cdd88d2d9e4932ec744dc0d1142af69b0b9634bbc720bb",
+    "experiments/f1_projection/worker.c": "f9db33adf8ef81e3ca038fc3649b2b06d5e3946e078b1b8e503651f690b0d6eb",
+    "src/hx1p_types.c": "a8ea7dd5771d8b2663c61239ef454060a96b9a06ff27c7fc2e6eba799b23bb8d",
+    "src/hx1p_wcnf.c": "366a00d31fefadf93cb1e830fdb98f5cec56d36bdb0c4e678096a90a83314c97",
+    "src/hx1p_wcnf_io_verify.c": "cffeaa355cbb6f4fc9534d1e69804984c1963b117346d6be73b1c96fc2c87017",
+    "src/hx1p_oryon_cdcl_wmaxsat.c": "c46d867116e03a2af3220f21979c733b7935e3643388707e77c9eb4ff15f67a9",
+    "src/hx1p_gate1_swarm.c": "b44f3923f952832c0deea6c05682ae2f7c8f40491c1990be0ea0f536db5143f8",
+    "src/hx1p_opencl.c": "840bca5606a3f947dfd188e4001e1e8a0a4343a7fc0df6364b05413c163217b7",
+    "src/hx1p_x86_avx2_ir.c": "7ffeab5646e50f788b0bc3560f03e6ccc415081818c36b60d74deb405db376fb",
+    "include/hx1p_cpu.h": "3c2b6c0b5abcb913b3469cc03c6e6edf4d0aa12d56e60b4032aac2663378320f",
+    "include/hx1p_gate1_adreno.h": "18cecc34eb8cafde8962af2a7401423d7b9fffa5a39a0f6ba3bab53403cd33e8",
+    "include/hx1p_gate1_htp.h": "bbbc1d118ae9328cfa70436b1a46a5d1f7d010b2075cdc40d93ae5ecdd1363ee",
+    "include/hx1p_numeric.h": "b41bef26eb54ae42d7949d7fcbdd988de016f8cebac23c6d63e8e4b755d16d47",
+    "include/hx1p_opencl.h": "27aa815b8b51a29c7434f89b8784194f245aa4aaf31442fda3d75ee6164cf232",
+    "include/hx1p_types.h": "ec89dd615e05426559508b4e9faa0cb440edd93feb262cd1058a21721a120afe",
+    "include/hx1p_wcnf.h": "3ca338564ede29d51c346369fc3ed0b4e84b23472aee651da4775cf144a21a32",
+    "kernels/hx1p_gate3_adreno.cl": "c403627bb3ced77e4ef5edbc4ddc488f7790fb10983648241445e228e416a4b8"
+  },
+  "cases": [
+    {
+      "id": "f1-frontier-01",
+      "seed": "16029193947872141351",
+      "sha256": "d7166e92475c0a5bc3c68aea2bb4d200ea93041a76fd53f070825ec0c8e8cc50"
+    },
+    {
+      "id": "f1-frontier-02",
+      "seed": "3381371641715949819",
+      "sha256": "f375416192de10bead3310f372af12c1f0a9f6d91d47b8d848f9a147654a6bad"
+    },
+    {
+      "id": "f1-frontier-03",
+      "seed": "15279217114027414954",
+      "sha256": "7552799852ec2ea46ffce08bfd925d39743fe0b42ba513b4e4f4542ac6200e6d"
+    },
+    {
+      "id": "f1-frontier-04",
+      "seed": "7184413599266887113",
+      "sha256": "b51acf05621a45d74a2b38aabeeae6d76aaeb422d27e6e045ef34e44b9d32008"
+    },
+    {
+      "id": "f1-frontier-05",
+      "seed": "14407526399243982970",
+      "sha256": "6bc955f13daa784dbb813d60d09cf0ab32bd1259159fbaf35de398e153813dbb"
+    },
+    {
+      "id": "f1-frontier-06",
+      "seed": "1374634151138694387",
+      "sha256": "eaabc6e2f18c3e670572f7f8f7f9ea15068ecf198f8c01e973bbd0fdcd1e1eb6"
+    },
+    {
+      "id": "f1-frontier-07",
+      "seed": "450030120517112039",
+      "sha256": "59e5a0712820cebd7a2de4bfcebf44af8ff6357b4c9874b550275bff4ceba8b7"
+    },
+    {
+      "id": "f1-frontier-08",
+      "seed": "7812307778694590153",
+      "sha256": "5684b6c890e100088896aec6ecade41b719d50e1471ea4dbfa963e131f45ea15"
+    },
+    {
+      "id": "f1-hard-01",
+      "seed": "1194071770350974603",
+      "sha256": "b1cd0b7037b6ca25db626b210074142286cebecdb2f74d632939365ec06b5a3b"
+    },
+    {
+      "id": "f1-hard-02",
+      "seed": "10222367703006429958",
+      "sha256": "21edcb1b0eabb62fbacc75672ebe9870a4f3b613e835d88091e18266695c8b25"
+    },
+    {
+      "id": "f1-hard-03",
+      "seed": "189396014233976900",
+      "sha256": "97bcf09fffa8f88bd0f04ff9b93a513cff871216d3edaea4a3ab27394c4ef46a"
+    },
+    {
+      "id": "f1-hard-04",
+      "seed": "12753296604806069637",
+      "sha256": "31675360b7ea6b3884a3bf2683dc99697d39500a6ed00a785765005783490fcc"
+    },
+    {
+      "id": "f1-hard-05",
+      "seed": "5226171472014543813",
+      "sha256": "8eb866ddc8ce5808c3582172b76ce2735df1fd1778c0ab7b2a1515b4c8ea1b31"
+    },
+    {
+      "id": "f1-hard-06",
+      "seed": "17128116029680029352",
+      "sha256": "90664f3f0ddc8ca45a99defce4ecf547dd63b8f1ec2506e0967dc582dcfd8fea"
+    },
+    {
+      "id": "f1-hard-07",
+      "seed": "4714240748490002914",
+      "sha256": "d19acfaae668b3e8ae1a4a4cfc1873f91260dafd37223046b6804b899e1f380c"
+    },
+    {
+      "id": "f1-hard-08",
+      "seed": "11210495276485887141",
+      "sha256": "4e35ce8ebdaf33ce8f4a0ed0b9bd1f5b940937f195e5ccdc189a4660ae243fa7"
+    },
+    {
+      "id": "f1-medium-01",
+      "seed": "7447869000204897593",
+      "sha256": "239cc2ba9f5de1b76774efb92ba99d35e5ea7bc5a7720f8af55699b967f8ad8f"
+    },
+    {
+      "id": "f1-medium-02",
+      "seed": "8224902826229757188",
+      "sha256": "91ecd33c715bddea0a6770b5f291eb4bed25826bc0cad2d23ae6d30d5456fba5"
+    },
+    {
+      "id": "f1-medium-03",
+      "seed": "7414123617836143899",
+      "sha256": "c326c7ca3fae423983f21e065397fb81de070a58880b7a638f113ec4c9257619"
+    },
+    {
+      "id": "f1-medium-04",
+      "seed": "9270307727819668152",
+      "sha256": "3e2df8469f17ca5b6cbefc00f668c17e9f72370ba4aa73787d56e82f0547dfca"
+    },
+    {
+      "id": "f1-medium-05",
+      "seed": "746426387384382367",
+      "sha256": "40f42cafb51743463cf2cdcf4e8cf0555736e8b6f533b59ea365e3e9ef46186a"
+    },
+    {
+      "id": "f1-medium-06",
+      "seed": "8497167753047113894",
+      "sha256": "3bb390ef01ab058d144e33dff1b1fbdb013a66b2b9f98b3a6db49adcd3363dcd"
+    },
+    {
+      "id": "f1-medium-07",
+      "seed": "5564863441295842209",
+      "sha256": "11ba77185f8a0e6c3f127958f5318747d1afc157ef68cc1861c5f7ce71ead84a"
+    },
+    {
+      "id": "f1-medium-08",
+      "seed": "4965009385765256666",
+      "sha256": "defd7b156c908c9179060fa6268654f7ba09834c4000f1e0440c40e2ba283bb4"
+    }
+  ],
+  "binaries": {
+    "worker": "7eb611c85eb5d377d483ac216e3513d9421aee26e78df7966c564b7cad9af2b2",
+    "verifier": "c5bfc5b632bd6b3f694cb86a973ecc32f74e2b652803b3109616875bc299e90a"
+  },
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "compiler": "15.2.0",
+    "available_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "gpu": "NVIDIA GeForce GTX 1060, 580.178.04"
+  },
+  "rows": [
+    {
+      "case": "f1-frontier-01",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 230,
+        "chains": 152,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 152,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1907979916
+    },
+    {
+      "case": "f1-frontier-01",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010100010010100100100100001010010100001010100010010100010100010100100010001100010100010100010010100010100001100010010100010010100100001100100010100100010100010",
+          "cost": "65",
+          "source": "dsatur",
+          "verified_ns": 2796145,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2800406
+    },
+    {
+      "case": "f1-frontier-01",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010100010010100100100100001010010100001010100010010100010100010100100010001100010100010100010010100010100001100010010100010010100100001100100010100100010100010",
+          "cost": "65",
+          "source": "dsatur",
+          "verified_ns": 3027130,
+          "credited": true
+        },
+        {
+          "cost": "44",
+          "bits": "010100010010100100100100001010010100001010100010010100001001001100100010001100001100001100001010010010001010100010010001001010100100010100100001100001001100001",
+          "source": "cpu",
+          "verified_ns": 1677217560,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65560,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1677222477
+    },
+    {
+      "case": "f1-frontier-01",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010100010010100100100100001010010100001010100010010100010100010100100010001100010100010100010010100010100001100010010100010010100100001100100010100100010100010",
+          "cost": "65",
+          "source": "dsatur",
+          "verified_ns": 2446908,
+          "credited": true
+        },
+        {
+          "cost": "65",
+          "bits": "010100010010100100100100001010010100001010100010010100010100010100100010001100010100010100010010100010100001100010010100010010100100001100100010100100010100010",
+          "source": "gpu",
+          "verified_ns": 1909490865,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 63,
+        "chains": 40,
+        "partial_batches": 1,
+        "host_verified": 10,
+        "seed_accepted": 6,
+        "seeded_chains": 10,
+        "empty_assignments": 0,
+        "stagnated_at_48": 30,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1909498351
+    },
+    {
+      "case": "f1-frontier-02",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100010100100100010100100010100010001100100100100001010010001100010001010010010001001001100100001010001100010001010100010010001100100100010001100010010001001100",
+          "cost": "80",
+          "source": "dsatur",
+          "verified_ns": 3942477,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 3949063
+    },
+    {
+      "case": "f1-frontier-02",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100010100100100010100100010100010001100100100100001010010001100010001010010010001001001100100001010001100010001010100010010001100100100010001100010010001001100",
+          "cost": "80",
+          "source": "dsatur",
+          "verified_ns": 4784508,
+          "credited": true
+        },
+        {
+          "cost": "36",
+          "bits": "100010100100100010010100010001100010100100100001001010010100100001001001001010010100010010010001100010100100001001100001010001010001100001010100100100010001001",
+          "source": "cpu",
+          "verified_ns": 1082975709,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65665,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1082980090
+    },
+    {
+      "case": "f1-frontier-02",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100010100100100010100100010100010001100100100100001010010001100010001010010010001001001100100001010001100010001010100010010001100100100010001100010010001001100",
+          "cost": "80",
+          "source": "dsatur",
+          "verified_ns": 2510377,
+          "credited": true
+        },
+        {
+          "cost": "80",
+          "bits": "100010100100100010100100010100010001100100100100001010010001100010001010010010001001001100100001010001100010001010100010010001100100100010001100010010001001100",
+          "source": "gpu",
+          "verified_ns": 1876344504,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 63,
+        "chains": 40,
+        "partial_batches": 1,
+        "host_verified": 10,
+        "seed_accepted": 6,
+        "seeded_chains": 10,
+        "empty_assignments": 0,
+        "stagnated_at_48": 30,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1876349337
+    },
+    {
+      "case": "f1-frontier-02",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 242,
+        "chains": 160,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 160,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1887110152
+    },
+    {
+      "case": "f1-frontier-03",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010100010100010100010100010010010100001100010100010001100001001010010001100010100100100010100010100100010001100001010100100010010100100010010010001001001100010010010001010100",
+          "cost": "71",
+          "source": "dsatur",
+          "verified_ns": 3200028,
+          "credited": true
+        },
+        {
+          "cost": "47",
+          "bits": "010100010100010100010100010010010100001001010001010100100001100010001010100001001100100010100100010100001100001010010001010010010010001100001001001010001010001001010010010100",
+          "source": "cpu",
+          "verified_ns": 1604852812,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65601,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1604856861
+    },
+    {
+      "case": "f1-frontier-03",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010100010100010100010100010010010100001100010100010001100001001010010001100010100100100010100010100100010001100001010100100010010100100010010010001001001100010010010001010100",
+          "cost": "71",
+          "source": "dsatur",
+          "verified_ns": 2551948,
+          "credited": true
+        },
+        {
+          "cost": "71",
+          "bits": "010100010100010100010100010010010100001100010100010001100001001010010001100010100100100010100010100100010001100001010100100010010100100010010010001001001100010010010001010100",
+          "source": "gpu",
+          "verified_ns": 1911392083,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 56,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1911396180
+    },
+    {
+      "case": "f1-frontier-03",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 229,
+        "chains": 152,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 152,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1890793585
+    },
+    {
+      "case": "f1-frontier-03",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010100010100010100010100010010010100001100010100010001100001001010010001100010100100100010100010100100010001100001010100100010010100100010010010001001001100010010010001010100",
+          "cost": "71",
+          "source": "dsatur",
+          "verified_ns": 2986009,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2989325
+    },
+    {
+      "case": "f1-frontier-04",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010010010010010010100100100010100100100100100100010100010010010010100010100010010100010010010001001100100010100010100100001010100010010100001001100001100100100100010100001001100001010100010010100001100",
+          "cost": "53046",
+          "source": "dsatur",
+          "verified_ns": 4092553,
+          "credited": true
+        },
+        {
+          "cost": "53046",
+          "bits": "010010010010010010100100100010100100100100100100010100010010010010100010100010010100010010010001001100100010100010100100001010100010010100001001100001100100100100010100001001100001010100010010100001100",
+          "source": "gpu",
+          "verified_ns": 1901234533,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 48,
+        "chains": 32,
+        "partial_batches": 0,
+        "host_verified": 8,
+        "seed_accepted": 4,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1901239977
+    },
+    {
+      "case": "f1-frontier-04",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 194,
+        "chains": 128,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 128,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1880498780
+    },
+    {
+      "case": "f1-frontier-04",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010010010010010010100100100010100100100100100100010100010010010010100010100010010100010010010001001100100010100010100100001010100010010100001001100001100100100100010100001001100001010100010010100001100",
+          "cost": "53046",
+          "source": "dsatur",
+          "verified_ns": 3364664,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 3369967
+    },
+    {
+      "case": "f1-frontier-04",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010010010010010010100100100010100100100100100100010100010010010010100010100010010100010010010001001100100010100010100100001010100010010100001001100001100100100100010100001001100001010100010010100001100",
+          "cost": "53046",
+          "source": "dsatur",
+          "verified_ns": 4251179,
+          "credited": true
+        },
+        {
+          "cost": "17027",
+          "bits": "010010010010010010001100001010100001010001001001100001001100001010100001100100100001010010010010001100100010010100010100010010100100001010100001001010010010001001001100100010100100001010010010100001001",
+          "source": "cpu",
+          "verified_ns": 1234316564,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65622,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1234322477
+    },
+    {
+      "case": "f1-frontier-05",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 183,
+        "chains": 120,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 120,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1882261270
+    },
+    {
+      "case": "f1-frontier-05",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100010100010010010100010010100100001010010100010100001100100001010010010010001100010100001100010001100100100001100100010100100100010100100001001010100001100010010100010100010010100010010001100010010100",
+          "cost": "47036",
+          "source": "dsatur",
+          "verified_ns": 5458061,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 5462811
+    },
+    {
+      "case": "f1-frontier-05",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100010100010010010100010010100100001010010100010100001100100001010010010010001100010100001100010001100100100001100100010100100100010100100001001010100001100010010100010100010010100010010001100010010100",
+          "cost": "47036",
+          "source": "dsatur",
+          "verified_ns": 5156851,
+          "credited": true
+        },
+        {
+          "cost": "30027",
+          "bits": "100010100010010010100010010100100001010010100010001001100001001010010010010001100001100001001010100100100100001100100001100010001001100100001001010100001001010010100010100010010001001010001100010001001",
+          "source": "cpu",
+          "verified_ns": 1581696771,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65579,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1581704270
+    },
+    {
+      "case": "f1-frontier-05",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100010100010010010100010010100100001010010100010100001100100001010010010010001100010100001100010001100100100001100100010100100100010100100001001010100001100010010100010100010010100010010001100010010100",
+          "cost": "47036",
+          "source": "dsatur",
+          "verified_ns": 6018504,
+          "credited": true
+        },
+        {
+          "cost": "47036",
+          "bits": "100010100010010010100010010100100001010010100010100001100100001010010010010001100010100001100010001100100100001100100010100100100010100100001001010100001100010010100010100010010100010010001100010010100",
+          "source": "gpu",
+          "verified_ns": 1897128370,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 46,
+        "chains": 24,
+        "partial_batches": 1,
+        "host_verified": 6,
+        "seed_accepted": 4,
+        "seeded_chains": 6,
+        "empty_assignments": 0,
+        "stagnated_at_48": 18,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1897135773
+    },
+    {
+      "case": "f1-frontier-06",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100010100100010100010010010010010010100100100001100100010100100100010010100100100100001010010100001001010010001100100010100010100010010010100001001100100010010001100001100001100001010100",
+          "cost": "35050",
+          "source": "dsatur",
+          "verified_ns": 5354437,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 5361032
+    },
+    {
+      "case": "f1-frontier-06",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100010100100010100010010010010010010100100100001100100010100100100010010100100100100001010010100001001010010001100100010100010100010010010100001001100100010010001100001100001100001010100",
+          "cost": "35050",
+          "source": "dsatur",
+          "verified_ns": 3218863,
+          "credited": true
+        },
+        {
+          "cost": "20040",
+          "bits": "100010100100010100010010010010001010100100001010100100010001010001001010001100100100010100010010010010010010100001010010001010001100010001001001100001010010001100100001001100100100100001",
+          "source": "cpu",
+          "verified_ns": 934166374,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65637,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 934170973
+    },
+    {
+      "case": "f1-frontier-06",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100010100100010100010010010010010010100100100001100100010100100100010010100100100100001010010100001001010010001100100010100010100010010010100001001100100010010001100001100001100001010100",
+          "cost": "35050",
+          "source": "dsatur",
+          "verified_ns": 2778109,
+          "credited": true
+        },
+        {
+          "cost": "35050",
+          "bits": "100010100100010100010010010010010010100100100001100100010100100100010010100100100100001010010100001001010010001100100010100010100010010010100001001100100010010001100001100001100001010100",
+          "source": "gpu",
+          "verified_ns": 1930607995,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 52,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1930612628
+    },
+    {
+      "case": "f1-frontier-06",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 218,
+        "chains": 144,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 144,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1900723361
+    },
+    {
+      "case": "f1-frontier-07",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010010010100010010001100010010010010010100100001010010100100100100010100010010010001010100001010001010010100100100100010010010100100001100010010100100100100010010001100100100010100001010",
+          "cost": "40000040",
+          "source": "dsatur",
+          "verified_ns": 3312764,
+          "credited": true
+        },
+        {
+          "cost": "23000027",
+          "bits": "010010010100010010100001010010001010010100100001001010001100001001010001010010100100010001001010100010010100100100001001010001100100100100010001001001100100001100001001100100100001100001",
+          "source": "cpu",
+          "verified_ns": 947670876,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65573,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 947675119
+    },
+    {
+      "case": "f1-frontier-07",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010010010100010010001100010010010010010100100001010010100100100100010100010010010001010100001010001010010100100100100010010010100100001100010010100100100100010010001100100100010100001010",
+          "cost": "40000040",
+          "source": "dsatur",
+          "verified_ns": 2721616,
+          "credited": true
+        },
+        {
+          "cost": "40000040",
+          "bits": "010010010100010010001100010010010010010100100001010010100100100100010100010010010001010100001010001010010100100100100010010010100100001100010010100100100100010010001100100100010100001010",
+          "source": "gpu",
+          "verified_ns": 1891574347,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 51,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1891578957
+    },
+    {
+      "case": "f1-frontier-07",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 218,
+        "chains": 144,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 144,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1896697793
+    },
+    {
+      "case": "f1-frontier-07",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010010010100010010001100010010010010010100100001010010100100100100010100010010010001010100001010001010010100100100100010010010100100001100010010100100100100010010001100100100010100001010",
+          "cost": "40000040",
+          "source": "dsatur",
+          "verified_ns": 3047419,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 3051081
+    },
+    {
+      "case": "f1-frontier-08",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100001010010010100010010100100100100001100100100010100010010100100010100010010100100100010100100010010100001010010010010001001001010001100100010001010001001001100010100100100010100100010",
+          "cost": "40000035",
+          "source": "dsatur",
+          "verified_ns": 4705755,
+          "credited": true
+        },
+        {
+          "cost": "40000035",
+          "bits": "100001010010010100010010100100100100001100100100010100010010100100010100010010100100100010100100010010100001010010010010001001001010001100100010001010001001001100010100100100010100100010",
+          "source": "gpu",
+          "verified_ns": 1906194206,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 51,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1906198377
+    },
+    {
+      "case": "f1-frontier-08",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 218,
+        "chains": 144,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 144,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1901445774
+    },
+    {
+      "case": "f1-frontier-08",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100001010010010100010010100100100100001100100100010100010010100100010100010010100100100010100100010010100001010010010010001001001010001100100010001010001001001100010100100100010100100010",
+          "cost": "40000035",
+          "source": "dsatur",
+          "verified_ns": 3217138,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 3220571
+    },
+    {
+      "case": "f1-frontier-08",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100001010010010100010010100100100100001100100100010100010010100100010100010010100100100010100100010010100001010010010010001001001010001100100010001010001001001100010100100100010100100010",
+          "cost": "40000035",
+          "source": "dsatur",
+          "verified_ns": 2818262,
+          "credited": true
+        },
+        {
+          "cost": "18000027",
+          "bits": "100001010010010100010010100100001001010010100100001001010100001100001010100100100010010100010001001010001100001100001010010010010001001100100001001001010001001100010100100100010010100001",
+          "source": "cpu",
+          "verified_ns": 1285579100,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65613,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1285586238
+    },
+    {
+      "case": "f1-hard-01",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 267,
+        "chains": 176,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 176,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1886234469
+    },
+    {
+      "case": "f1-hard-01",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010010010100001100001100100010010100010001010001010100001010010010100100010100100010100010100001100010100001001010100010100010001001010100100",
+          "cost": "68",
+          "source": "dsatur",
+          "verified_ns": 2381151,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2384868
+    },
+    {
+      "case": "f1-hard-01",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010010010100001100001100100010010100010001010001010100001010010010100100010100100010100010100001100010100001001010100010100010001001010100100",
+          "cost": "68",
+          "source": "dsatur",
+          "verified_ns": 2268252,
+          "credited": true
+        },
+        {
+          "cost": "50",
+          "bits": "010010010100001100001100100001001100001010001010100100010001010010100100010100010010100010100010100001001001001010100010001010010001010100010",
+          "source": "cpu",
+          "verified_ns": 1822833757,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 64123,
+        "conflicts": 64097,
+        "status": 10,
+        "resource_limit": false
+      },
+      "backend_timeout": false,
+      "returned_ns": 1822838044
+    },
+    {
+      "case": "f1-hard-01",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010010010100001100001100100010010100010001010001010100001010010010100100010100100010100010100001100010100001001010100010100010001001010100100",
+          "cost": "68",
+          "source": "dsatur",
+          "verified_ns": 2636136,
+          "credited": true
+        },
+        {
+          "cost": "68",
+          "bits": "010010010100001100001100100010010100010001010001010100001010010010100100010100100010100010100001100010100001001010100010100010001001010100100",
+          "source": "gpu",
+          "verified_ns": 1901784466,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 67,
+        "chains": 40,
+        "partial_batches": 1,
+        "host_verified": 10,
+        "seed_accepted": 6,
+        "seeded_chains": 10,
+        "empty_assignments": 0,
+        "stagnated_at_48": 30,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1901788989
+    },
+    {
+      "case": "f1-hard-02",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100100010100100001010100100100010010100010001100010010010010100010001010100100010100010100010010100010001010100001010100100100100100001100001010010",
+          "cost": "64",
+          "source": "dsatur",
+          "verified_ns": 2742612,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2746134
+    },
+    {
+      "case": "f1-hard-02",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100100010100100001010100100100010010100010001100010010010010100010001010100100010100010100010010100010001010100001010100100100100100001100001010010",
+          "cost": "64",
+          "source": "dsatur",
+          "verified_ns": 2351951,
+          "credited": true
+        },
+        {
+          "cost": "36",
+          "bits": "100100010010100001010001100001001010001100001010010010001010100001001100100001001100010010100010100001100100100100010100100001100010100100010010001",
+          "source": "cpu",
+          "verified_ns": 1081531014,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65689,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1081534858
+    },
+    {
+      "case": "f1-hard-02",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100100010100100001010100100100010010100010001100010010010010100010001010100100010100010100010010100010001010100001010100100100100100001100001010010",
+          "cost": "64",
+          "source": "dsatur",
+          "verified_ns": 2351334,
+          "credited": true
+        },
+        {
+          "cost": "64",
+          "bits": "100100010100100001010100100100010010100010001100010010010010100010001010100100010100010100010010100010001010100001010100100100100100001100001010010",
+          "source": "gpu",
+          "verified_ns": 1893027307,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 63,
+        "chains": 40,
+        "partial_batches": 1,
+        "host_verified": 10,
+        "seed_accepted": 6,
+        "seeded_chains": 10,
+        "empty_assignments": 0,
+        "stagnated_at_48": 30,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1893031761
+    },
+    {
+      "case": "f1-hard-02",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 266,
+        "chains": 176,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 176,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1895756241
+    },
+    {
+      "case": "f1-hard-03",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100100100100010001010100100010010010001100010001100100100100100010010100100010010001001100100010100010001100100100010100010001010010010010001",
+          "cost": "58",
+          "source": "dsatur",
+          "verified_ns": 3334304,
+          "credited": true
+        },
+        {
+          "cost": "30",
+          "bits": "100100100100010100001010001010100010001010010001001010001100001010010100001001001100010001001001001001001010010100010010010001001100001100100",
+          "source": "cpu",
+          "verified_ns": 1750563983,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65877,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1750569140
+    },
+    {
+      "case": "f1-hard-03",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100100100100010001010100100010010010001100010001100100100100100010010100100010010001001100100010100010001100100100010100010001010010010010001",
+          "cost": "58",
+          "source": "dsatur",
+          "verified_ns": 2391911,
+          "credited": true
+        },
+        {
+          "cost": "58",
+          "bits": "100100100100010001010100100010010010001100010001100100100100100010010100100010010001001100100010100010001100100100010100010001010010010010001",
+          "source": "gpu",
+          "verified_ns": 1886655471,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 68,
+        "chains": 40,
+        "partial_batches": 1,
+        "host_verified": 10,
+        "seed_accepted": 6,
+        "seeded_chains": 10,
+        "empty_assignments": 0,
+        "stagnated_at_48": 30,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1886659926
+    },
+    {
+      "case": "f1-hard-03",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 266,
+        "chains": 176,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 176,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1889793229
+    },
+    {
+      "case": "f1-hard-03",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100100100100010001010100100010010010001100010001100100100100100010010100100010010001001100100010100010001100100100010100010001010010010010001",
+          "cost": "58",
+          "source": "dsatur",
+          "verified_ns": 2685736,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2689109
+    },
+    {
+      "case": "f1-hard-04",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010100001100010010100100010100100100100010010001100010010010010100001001010100100100001100100010010001010010100010001010010100100100001100100100100010010001100010100001",
+          "cost": "40027",
+          "source": "dsatur",
+          "verified_ns": 4400172,
+          "credited": true
+        },
+        {
+          "cost": "40027",
+          "bits": "010100001100010010100100010100100100100010010001100010010010010100001001010100100100001100100010010001010010100010001010010100100100001100100100100010010001100010100001",
+          "source": "gpu",
+          "verified_ns": 1876406450,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 53,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1876410895
+    },
+    {
+      "case": "f1-hard-04",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 217,
+        "chains": 144,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 144,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1901757431
+    },
+    {
+      "case": "f1-hard-04",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010100001100010010100100010100100100100010010001100010010010010100001001010100100100001100100010010001010010100010001010010100100100001100100100100010010001100010100001",
+          "cost": "40027",
+          "source": "dsatur",
+          "verified_ns": 4052712,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 4057134
+    },
+    {
+      "case": "f1-hard-04",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010100001100010010100100010100100100100010010001100010010010010100001001010100100100001100100010010001010010100010001010010100100100001100100100100010010001100010100001",
+          "cost": "40027",
+          "source": "dsatur",
+          "verified_ns": 3033886,
+          "credited": true
+        },
+        {
+          "cost": "23022",
+          "bits": "010100001100010010100100001100100100100001010001010100010010001100010010010010100001010100100001010001001010100010001001001100100100010100100100100010001001100001100100",
+          "source": "cpu",
+          "verified_ns": 1489856143,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65642,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1489860212
+    },
+    {
+      "case": "f1-hard-05",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 229,
+        "chains": 152,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 152,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1879624952
+    },
+    {
+      "case": "f1-hard-05",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010100100100010010010010010100001010001100001100001100100001010100100010001100100010100010010001001010100010001010010001001010100010100100010100100001001010001100",
+          "cost": "44035",
+          "source": "dsatur",
+          "verified_ns": 3029106,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 3033697
+    },
+    {
+      "case": "f1-hard-05",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010100100100010010010010010100001010001100001100001100100001010100100010001100100010100010010001001010100010001010010001001010100010100100010100100001001010001100",
+          "cost": "44035",
+          "source": "dsatur",
+          "verified_ns": 5679828,
+          "credited": true
+        },
+        {
+          "cost": "23028",
+          "bits": "010100100100010010010010100001100100001001100001001100010010010010001010100001100010001100010001001010001001001010001010100001100010100100010010100001100100001100",
+          "source": "cpu",
+          "verified_ns": 1220454993,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65579,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1220459837
+    },
+    {
+      "case": "f1-hard-05",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010100100100010010010010010100001010001100001100001100100001010100100010001100100010100010010001001010100010001010010001001010100010100100010100100001001010001100",
+          "cost": "44035",
+          "source": "dsatur",
+          "verified_ns": 2824162,
+          "credited": true
+        },
+        {
+          "cost": "44035",
+          "bits": "010100100100010010010010010100001010001100001100001100100001010100100010001100100010100010010001001010100010001010010001001010100010100100010100100001001010001100",
+          "source": "gpu",
+          "verified_ns": 1891419450,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 56,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1891423832
+    },
+    {
+      "case": "f1-hard-06",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100010010010010001100010100010010010100100100010010010010100001100010010100100001010100001010001100010100001001100100001100001001100010010100001100010",
+          "cost": "31000043",
+          "source": "dsatur",
+          "verified_ns": 2907405,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2911157
+    },
+    {
+      "case": "f1-hard-06",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100010010010010001100010100010010010100100100010010010010100001100010010100100001010100001010001100010100001001100100001100001001100010010100001100010",
+          "cost": "31000043",
+          "source": "dsatur",
+          "verified_ns": 2650489,
+          "credited": true
+        },
+        {
+          "cost": "24000036",
+          "bits": "100010010010010001100010001010010010100100100001010010010100001001010001100100001010010001001010100001100100001100100001100100001001010010100100100001",
+          "source": "cpu",
+          "verified_ns": 1727373592,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65568,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1727378164
+    },
+    {
+      "case": "f1-hard-06",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100010010010010001100010100010010010100100100010010010010100001100010010100100001010100001010001100010100001001100100001100001001100010010100001100010",
+          "cost": "31000043",
+          "source": "dsatur",
+          "verified_ns": 2407110,
+          "credited": true
+        },
+        {
+          "cost": "31000043",
+          "bits": "100010010010010001100010100010010010100100100010010010010100001100010010100100001010100001010001100010100001001100100001100001001100010010100001100010",
+          "source": "gpu",
+          "verified_ns": 1891330460,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 57,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1891335304
+    },
+    {
+      "case": "f1-hard-06",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 229,
+        "chains": 152,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 152,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1896260362
+    },
+    {
+      "case": "f1-hard-07",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100001100100010100100010100100100100001100100010100010010100100001010001100010100001100100010010010100010010001001010100001010010010100100010100100010",
+          "cost": "40000031",
+          "source": "dsatur",
+          "verified_ns": 3867828,
+          "credited": true
+        },
+        {
+          "cost": "17000022",
+          "bits": "100001100100010100001001100100100100001001001100010001100100010001010001100001100100001001010100010100010010001100010001010100001010010100010001001010",
+          "source": "cpu",
+          "verified_ns": 1484721301,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65574,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1484725858
+    },
+    {
+      "case": "f1-hard-07",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100001100100010100100010100100100100001100100010100010010100100001010001100010100001100100010010010100010010001001010100001010010010100100010100100010",
+          "cost": "40000031",
+          "source": "dsatur",
+          "verified_ns": 2566447,
+          "credited": true
+        },
+        {
+          "cost": "40000031",
+          "bits": "100001100100010100100010100100100100001100100010100010010100100001010001100010100001100100010010010100010010001001010100001010010010100100010100100010",
+          "source": "gpu",
+          "verified_ns": 1894261796,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 58,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1894266105
+    },
+    {
+      "case": "f1-hard-07",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 218,
+        "chains": 144,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 144,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1882545921
+    },
+    {
+      "case": "f1-hard-07",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100001100100010100100010100100100100001100100010100010010100100001010001100010100001100100010010010100010010001001010100001010010010100100010100100010",
+          "cost": "40000031",
+          "source": "dsatur",
+          "verified_ns": 2788888,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2792262
+    },
+    {
+      "case": "f1-hard-08",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100100100010100100001010010010100010100010010001001010010100010010001010010100100001010100100100100100100010001010100001010100010010001010001100100100001100010",
+          "cost": "46000038",
+          "source": "dsatur",
+          "verified_ns": 3378662,
+          "credited": true
+        },
+        {
+          "cost": "46000038",
+          "bits": "100100100010100100001010010010100010100010010001001010010100010010001010010100100001010100100100100100100010001010100001010100010010001010001100100100001100010",
+          "source": "gpu",
+          "verified_ns": 1909614032,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 55,
+        "chains": 32,
+        "partial_batches": 1,
+        "host_verified": 8,
+        "seed_accepted": 5,
+        "seeded_chains": 8,
+        "empty_assignments": 0,
+        "stagnated_at_48": 24,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1909618552
+    },
+    {
+      "case": "f1-hard-08",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 195,
+        "chains": 128,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 128,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1901583393
+    },
+    {
+      "case": "f1-hard-08",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100100100010100100001010010010100010100010010001001010010100010010001010010100100001010100100100100100100010001010100001010100010010001010001100100100001100010",
+          "cost": "46000038",
+          "source": "dsatur",
+          "verified_ns": 3167321,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 3170520
+    },
+    {
+      "case": "f1-hard-08",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100100100010100100001010010010100010100010010001001010010100010010001010010100100001010100100100100100100010001010100001010100010010001010001100100100001100010",
+          "cost": "46000038",
+          "source": "dsatur",
+          "verified_ns": 2577446,
+          "credited": true
+        },
+        {
+          "cost": "33000033",
+          "bits": "100100100010100100001010010010100100100001001001001100010001001100001001010100100001001100100100100010010010100010010010010010001001100010010100010001010100001",
+          "source": "cpu",
+          "verified_ns": 897704059,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65552,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 897709824
+    },
+    {
+      "case": "f1-medium-01",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 314,
+        "chains": 208,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 208,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1906117057
+    },
+    {
+      "case": "f1-medium-01",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010010100100100100010100010001100100010010010010010100010010001100001010001100100100100100010010100100010010010010001100100",
+          "cost": "64",
+          "source": "dsatur",
+          "verified_ns": 2165342,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2168667
+    },
+    {
+      "case": "f1-medium-01",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010010100100100100010100010001100100010010010010010100010010001100001010001100100100100100010010100100010010010010001100100",
+          "cost": "64",
+          "source": "dsatur",
+          "verified_ns": 2072078,
+          "credited": true
+        },
+        {
+          "cost": "30",
+          "bits": "010010001010100100100100001001010010001010001010100001100001100010100100100100001001001001100001010010001100010100100010001",
+          "source": "cpu",
+          "verified_ns": 1523828166,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65958,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1523832483
+    },
+    {
+      "case": "f1-medium-01",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010010100100100100010100010001100100010010010010010100010010001100001010001100100100100100010010100100010010010010001100100",
+          "cost": "64",
+          "source": "dsatur",
+          "verified_ns": 2062573,
+          "credited": true
+        },
+        {
+          "cost": "64",
+          "bits": "010010100100100100010100010001100100010010010010010100010010001100001010001100100100100100010010100100010010010010001100100",
+          "source": "gpu",
+          "verified_ns": 1923582128,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 74,
+        "chains": 48,
+        "partial_batches": 1,
+        "host_verified": 12,
+        "seed_accepted": 7,
+        "seeded_chains": 12,
+        "empty_assignments": 0,
+        "stagnated_at_48": 36,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1923596266
+    },
+    {
+      "case": "f1-medium-02",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100001100100010100010100100100001001010010100010100010100010001010010100001010001100001100100010010100",
+          "cost": "45",
+          "source": "dsatur",
+          "verified_ns": 3424452,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 3429804
+    },
+    {
+      "case": "f1-medium-02",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100001100100010100010100100100001001010010100010100010100010001010010100001010001100001100100010010100",
+          "cost": "45",
+          "source": "dsatur",
+          "verified_ns": 2441000,
+          "credited": true
+        },
+        {
+          "cost": "19",
+          "bits": "100010100100001100100001001100100010100010001010001001100010010001001001010100001001001010001100100100",
+          "source": "cpu",
+          "verified_ns": 1292782753,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 40560,
+        "conflicts": 40466,
+        "status": 30,
+        "resource_limit": false
+      },
+      "backend_timeout": false,
+      "returned_ns": 1292787875
+    },
+    {
+      "case": "f1-medium-02",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100001100100010100010100100100001001010010100010100010100010001010010100001010001100001100100010010100",
+          "cost": "45",
+          "source": "dsatur",
+          "verified_ns": 2562557,
+          "credited": true
+        },
+        {
+          "cost": "45",
+          "bits": "100001100100010100010100100100001001010010100010100010100010001010010100001010001100001100100010010100",
+          "source": "gpu",
+          "verified_ns": 1922822136,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 82,
+        "chains": 48,
+        "partial_batches": 1,
+        "host_verified": 12,
+        "seed_accepted": 7,
+        "seeded_chains": 12,
+        "empty_assignments": 0,
+        "stagnated_at_48": 36,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1922828578
+    },
+    {
+      "case": "f1-medium-02",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 327,
+        "chains": 216,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 216,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1902831477
+    },
+    {
+      "case": "f1-medium-03",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100010001010010001010100100010001001010010100100100001001010010100010010100001100001100010100100010100100001100100100001100010010",
+          "cost": "39031",
+          "source": "dsatur",
+          "verified_ns": 4543239,
+          "credited": true
+        },
+        {
+          "cost": "11020",
+          "bits": "100010010001100010010001010100100100010001010001001010001001001100100010001100010100001001100001100001001100001010010100001100010",
+          "source": "cpu",
+          "verified_ns": 1822249749,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 57255,
+        "conflicts": 57103,
+        "status": 10,
+        "resource_limit": false
+      },
+      "backend_timeout": false,
+      "returned_ns": 1822255120
+    },
+    {
+      "case": "f1-medium-03",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100010001010010001010100100010001001010010100100100001001010010100010010100001100001100010100100010100100001100100100001100010010",
+          "cost": "39031",
+          "source": "dsatur",
+          "verified_ns": 2506623,
+          "credited": true
+        },
+        {
+          "cost": "39031",
+          "bits": "100010001010010001010100100010001001010010100100100001001010010100010010100001100001100010100100010100100001100100100001100010010",
+          "source": "gpu",
+          "verified_ns": 1887485500,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 70,
+        "chains": 40,
+        "partial_batches": 1,
+        "host_verified": 10,
+        "seed_accepted": 6,
+        "seeded_chains": 10,
+        "empty_assignments": 0,
+        "stagnated_at_48": 30,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1887489714
+    },
+    {
+      "case": "f1-medium-03",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 289,
+        "chains": 192,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 192,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1879685559
+    },
+    {
+      "case": "f1-medium-03",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100010001010010001010100100010001001010010100100100001001010010100010010100001100001100010100100010100100001100100100001100010010",
+          "cost": "39031",
+          "source": "dsatur",
+          "verified_ns": 2348594,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2351873
+    },
+    {
+      "case": "f1-medium-04",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100100010010001010010001010100010010010010010100100010001001100100100010001100100001001010100100100001001010001010100100100100010",
+          "cost": "37037",
+          "source": "dsatur",
+          "verified_ns": 3180835,
+          "credited": true
+        },
+        {
+          "cost": "37037",
+          "bits": "100100010010001010010001010100010010010010010100100010001001100100100010001100100001001010100100100001001010001010100100100100010",
+          "source": "gpu",
+          "verified_ns": 1895869102,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 71,
+        "chains": 40,
+        "partial_batches": 1,
+        "host_verified": 10,
+        "seed_accepted": 6,
+        "seeded_chains": 10,
+        "empty_assignments": 0,
+        "stagnated_at_48": 30,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1895873810
+    },
+    {
+      "case": "f1-medium-04",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 290,
+        "chains": 192,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 192,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1902662190
+    },
+    {
+      "case": "f1-medium-04",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100100010010001010010001010100010010010010010100100010001001100100100010001100100001001010100100100001001010001010100100100100010",
+          "cost": "37037",
+          "source": "dsatur",
+          "verified_ns": 2452095,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2455863
+    },
+    {
+      "case": "f1-medium-04",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100100010010001010010001010100010010010010010100100010001001100100100010001100100001001010100100100001001010001010100100100100010",
+          "cost": "37037",
+          "source": "dsatur",
+          "verified_ns": 2400515,
+          "credited": true
+        },
+        {
+          "cost": "12016",
+          "bits": "100001001001010001001001001100001001001001001010010001010001010010010100010100100100010010010100100010010010010100100100100010100",
+          "source": "cpu",
+          "verified_ns": 926885481,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 45267,
+        "conflicts": 44913,
+        "status": 30,
+        "resource_limit": false
+      },
+      "backend_timeout": false,
+      "returned_ns": 926889624
+    },
+    {
+      "case": "f1-medium-05",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 289,
+        "chains": 192,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 192,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1878624071
+    },
+    {
+      "case": "f1-medium-05",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010100100100001010100010100010100010100100010010100100010001100010001010001100001100010100010010100010001001100001010010010100010",
+          "cost": "38039",
+          "source": "dsatur",
+          "verified_ns": 2398899,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2402051
+    },
+    {
+      "case": "f1-medium-05",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010100100100001010100010100010100010100100010010100100010001100010001010001100001100010100010010100010001001100001010010010100010",
+          "cost": "38039",
+          "source": "dsatur",
+          "verified_ns": 2161845,
+          "credited": true
+        },
+        {
+          "cost": "13032",
+          "bits": "010100100100100001010100010010001001001001001100001010010010010100100010100001001001100010100010100001100010010010100100001001001",
+          "source": "cpu",
+          "verified_ns": 1575723950,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 65686,
+        "conflicts": 65537,
+        "status": 10,
+        "resource_limit": true
+      },
+      "backend_timeout": false,
+      "returned_ns": 1575728397
+    },
+    {
+      "case": "f1-medium-05",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010100100100001010100010100010100010100100010010100100010001100010001010001100001100010100010010100010001001100001010010010100010",
+          "cost": "38039",
+          "source": "dsatur",
+          "verified_ns": 2128730,
+          "credited": true
+        },
+        {
+          "cost": "38039",
+          "bits": "010100100100001010100010100010100010100100010010100100010001100010001010001100001100010100010010100010001001100001010010010100010",
+          "source": "gpu",
+          "verified_ns": 1874168284,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 70,
+        "chains": 40,
+        "partial_batches": 1,
+        "host_verified": 10,
+        "seed_accepted": 6,
+        "seeded_chains": 10,
+        "empty_assignments": 0,
+        "stagnated_at_48": 30,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1874172611
+    },
+    {
+      "case": "f1-medium-06",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010010100001100100100100100001100001100100010100010100100100001100100100010001100010001010010100010001001",
+          "cost": "20000028",
+          "source": "dsatur",
+          "verified_ns": 2798329,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2801653
+    },
+    {
+      "case": "f1-medium-06",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010010100001100100100100100001100001100100010100010100100100001100100100010001100010001010010100010001001",
+          "cost": "20000028",
+          "source": "dsatur",
+          "verified_ns": 2022615,
+          "credited": true
+        },
+        {
+          "cost": "12000021",
+          "bits": "001001100100001001010100100001100100010010001100010001010001100100100100010001100010001010001010001100001",
+          "source": "cpu",
+          "verified_ns": 152361229,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 15639,
+        "conflicts": 15561,
+        "status": 30,
+        "resource_limit": false
+      },
+      "backend_timeout": false,
+      "returned_ns": 152366166
+    },
+    {
+      "case": "f1-medium-06",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010010100001100100100100100001100001100100010100010100100100001100100100010001100010001010010100010001001",
+          "cost": "20000028",
+          "source": "dsatur",
+          "verified_ns": 2018316,
+          "credited": true
+        },
+        {
+          "cost": "20000028",
+          "bits": "010010100001100100100100100001100001100100010100010100100100001100100100010001100010001010010100010001001",
+          "source": "gpu",
+          "verified_ns": 1889731862,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 82,
+        "chains": 48,
+        "partial_batches": 1,
+        "host_verified": 12,
+        "seed_accepted": 7,
+        "seeded_chains": 12,
+        "empty_assignments": 0,
+        "stagnated_at_48": 36,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1889736470
+    },
+    {
+      "case": "f1-medium-06",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 338,
+        "chains": 224,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 224,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1891743519
+    },
+    {
+      "case": "f1-medium-07",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "100010010001100100010010001010010010001001010100001100100010010001100010100010100010100100100010010100100100001100",
+          "cost": "33000027",
+          "source": "dsatur",
+          "verified_ns": 2684134,
+          "credited": true
+        },
+        {
+          "cost": "11000013",
+          "bits": "100001100010100100001001010001001100010001001010100010100001001010010001100001100001100100010001001100100100010010",
+          "source": "cpu",
+          "verified_ns": 445583903,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 29710,
+        "conflicts": 29611,
+        "status": 30,
+        "resource_limit": false
+      },
+      "backend_timeout": false,
+      "returned_ns": 445588486
+    },
+    {
+      "case": "f1-medium-07",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "100010010001100100010010001010010010001001010100001100100010010001100010100010100010100100100010010100100100001100",
+          "cost": "33000027",
+          "source": "dsatur",
+          "verified_ns": 2149266,
+          "credited": true
+        },
+        {
+          "cost": "33000027",
+          "bits": "100010010001100100010010001010010010001001010100001100100010010001100010100010100010100100100010010100100100001100",
+          "source": "gpu",
+          "verified_ns": 1902529141,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 76,
+        "chains": 48,
+        "partial_batches": 1,
+        "host_verified": 12,
+        "seed_accepted": 7,
+        "seeded_chains": 12,
+        "empty_assignments": 0,
+        "stagnated_at_48": 36,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1902533964
+    },
+    {
+      "case": "f1-medium-07",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 313,
+        "chains": 208,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 208,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1889845515
+    },
+    {
+      "case": "f1-medium-07",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "100010010001100100010010001010010010001001010100001100100010010001100010100010100010100100100010010100100100001100",
+          "cost": "33000027",
+          "source": "dsatur",
+          "verified_ns": 2257260,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2260397
+    },
+    {
+      "case": "f1-medium-08",
+      "arm": "seed_gpu",
+      "events": [
+        {
+          "bits": "010010100100001100010010010100100010001010010010001001100010010001100100010100010010001100100100001100100010010100",
+          "cost": "28000035",
+          "source": "dsatur",
+          "verified_ns": 3608186,
+          "credited": true
+        },
+        {
+          "cost": "28000035",
+          "bits": "010010100100001100010010010100100010001010010010001001100010010001100100010100010010001100100100001100100010010100",
+          "source": "gpu",
+          "verified_ns": 1911971082,
+          "credited": false
+        }
+      ],
+      "backend": {
+        "dispatches": 76,
+        "chains": 48,
+        "partial_batches": 1,
+        "host_verified": 12,
+        "seed_accepted": 7,
+        "seeded_chains": 12,
+        "empty_assignments": 0,
+        "stagnated_at_48": 36,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1911975255
+    },
+    {
+      "case": "f1-medium-08",
+      "arm": "gpu",
+      "events": [],
+      "backend": {
+        "dispatches": 313,
+        "chains": 208,
+        "partial_batches": 1,
+        "host_verified": 0,
+        "seed_accepted": 0,
+        "seeded_chains": 0,
+        "empty_assignments": 0,
+        "stagnated_at_48": 208,
+        "winner_chain": 0
+      },
+      "backend_timeout": false,
+      "returned_ns": 1899648707
+    },
+    {
+      "case": "f1-medium-08",
+      "arm": "dsatur",
+      "events": [
+        {
+          "bits": "010010100100001100010010010100100010001010010010001001100010010001100100010100010010001100100100001100100010010100",
+          "cost": "28000035",
+          "source": "dsatur",
+          "verified_ns": 2230924,
+          "credited": true
+        }
+      ],
+      "backend": null,
+      "backend_timeout": false,
+      "returned_ns": 2234262
+    },
+    {
+      "case": "f1-medium-08",
+      "arm": "seed_cpu",
+      "events": [
+        {
+          "bits": "010010100100001100010010010100100010001010010010001001100010010001100100010100010010001100100100001100100010010100",
+          "cost": "28000035",
+          "source": "dsatur",
+          "verified_ns": 2071491,
+          "credited": true
+        },
+        {
+          "cost": "6000024",
+          "bits": "100010001010001001010100010001001010010100100100001010100010100010001001100100100100001001001010001001001100010100",
+          "source": "cpu",
+          "verified_ns": 1011387113,
+          "credited": true
+        }
+      ],
+      "backend": {
+        "decisions": 61491,
+        "conflicts": 61443,
+        "status": 30,
+        "resource_limit": false
+      },
+      "backend_timeout": false,
+      "returned_ns": 1011391151
+    }
+  ],
+  "summary": {
+    "gpu": {
+      "timely_feasible": 0,
+      "strict_seed_improvements": 0,
+      "deadline_misses": 0,
+      "backend_timeouts": 0,
+      "median_return_ms": 1893.75,
+      "costs": {},
+      "chains": 4032,
+      "dispatches": 6092,
+      "host_verified": 0,
+      "seeded_chains": 0,
+      "stagnated_at_48": 4032
+    },
+    "dsatur": {
+      "timely_feasible": 24,
+      "strict_seed_improvements": 0,
+      "deadline_misses": 0,
+      "backend_timeouts": 0,
+      "median_return_ms": 2.856,
+      "costs": {
+        "f1-frontier-01": "65",
+        "f1-frontier-02": "80",
+        "f1-frontier-03": "71",
+        "f1-frontier-04": "53046",
+        "f1-frontier-05": "47036",
+        "f1-frontier-06": "35050",
+        "f1-frontier-07": "40000040",
+        "f1-frontier-08": "40000035",
+        "f1-hard-01": "68",
+        "f1-hard-02": "64",
+        "f1-hard-03": "58",
+        "f1-hard-04": "40027",
+        "f1-hard-05": "44035",
+        "f1-hard-06": "31000043",
+        "f1-hard-07": "40000031",
+        "f1-hard-08": "46000038",
+        "f1-medium-01": "64",
+        "f1-medium-02": "45",
+        "f1-medium-03": "39031",
+        "f1-medium-04": "37037",
+        "f1-medium-05": "38039",
+        "f1-medium-06": "20000028",
+        "f1-medium-07": "33000027",
+        "f1-medium-08": "28000035"
+      }
+    },
+    "seed_cpu": {
+      "timely_feasible": 24,
+      "strict_seed_improvements": 24,
+      "deadline_misses": 0,
+      "backend_timeouts": 0,
+      "median_return_ms": 1289.187,
+      "costs": {
+        "f1-frontier-01": "44",
+        "f1-frontier-02": "36",
+        "f1-frontier-03": "47",
+        "f1-frontier-04": "17027",
+        "f1-frontier-05": "30027",
+        "f1-frontier-06": "20040",
+        "f1-frontier-07": "23000027",
+        "f1-frontier-08": "18000027",
+        "f1-hard-01": "50",
+        "f1-hard-02": "36",
+        "f1-hard-03": "30",
+        "f1-hard-04": "23022",
+        "f1-hard-05": "23028",
+        "f1-hard-06": "24000036",
+        "f1-hard-07": "17000022",
+        "f1-hard-08": "33000033",
+        "f1-medium-01": "30",
+        "f1-medium-02": "19",
+        "f1-medium-03": "11020",
+        "f1-medium-04": "12016",
+        "f1-medium-05": "13032",
+        "f1-medium-06": "12000021",
+        "f1-medium-07": "11000013",
+        "f1-medium-08": "6000024"
+      }
+    },
+    "seed_gpu": {
+      "timely_feasible": 24,
+      "strict_seed_improvements": 0,
+      "deadline_misses": 0,
+      "backend_timeouts": 0,
+      "median_return_ms": 1896.505,
+      "costs": {
+        "f1-frontier-01": "65",
+        "f1-frontier-02": "80",
+        "f1-frontier-03": "71",
+        "f1-frontier-04": "53046",
+        "f1-frontier-05": "47036",
+        "f1-frontier-06": "35050",
+        "f1-frontier-07": "40000040",
+        "f1-frontier-08": "40000035",
+        "f1-hard-01": "68",
+        "f1-hard-02": "64",
+        "f1-hard-03": "58",
+        "f1-hard-04": "40027",
+        "f1-hard-05": "44035",
+        "f1-hard-06": "31000043",
+        "f1-hard-07": "40000031",
+        "f1-hard-08": "46000038",
+        "f1-medium-01": "64",
+        "f1-medium-02": "45",
+        "f1-medium-03": "39031",
+        "f1-medium-04": "37037",
+        "f1-medium-05": "38039",
+        "f1-medium-06": "20000028",
+        "f1-medium-07": "33000027",
+        "f1-medium-08": "28000035"
+      },
+      "chains": 904,
+      "dispatches": 1508,
+      "host_verified": 226,
+      "seeded_chains": 226,
+      "stagnated_at_48": 678
+    }
+  }
+}
