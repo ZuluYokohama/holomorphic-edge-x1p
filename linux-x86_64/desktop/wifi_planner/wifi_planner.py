@@ -11,6 +11,7 @@ from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 
 from model import CHANNELS, Survey, clock, compare, example, export_to, manual, points
 from network import load_survey
+from comparison import comparison_lines, export_comparison, take_before, take_after
 
 
 def label(text="", style=None):
@@ -92,6 +93,10 @@ class Planner(Gtk.ApplicationWindow):
         self.active_dialog = None
         self.survey = example()
         self.report = None
+        self.before = None
+        self.paired = None
+        self.generation = 0
+        self.history_window = None
         self.plan_button = button("Save plan (.txt)…", lambda *_: self.save("txt"))
         self.plan_button.set_tooltip_text("Save a readable channel plan")
         self.export_button = button("Export data (.json)…", lambda *_: self.save("json"))
@@ -107,13 +112,14 @@ class Planner(Gtk.ApplicationWindow):
         scroll.set_child(page)
         page.append(label("2.4 GHz channel planner", "planner-title"))
         page.append(label("Compare channel overlap using nearby Wi-Fi observations."))
-        actions = flow(3)
+        actions = flow(4)
         actions.set_halign(Gtk.Align.START)
         page.append(actions)
         self.read_button = button("Read local Wi-Fi", self.read_wifi)
         self.read_button.add_css_class("suggested-action")
+        self.history_button = button("Before and after…", self.show_history)
         for w in (self.read_button, button("Enter manually…", self.manual_dialog),
-                  button("Use example", lambda *_: self.set_survey(example()))):
+                  button("Use example", lambda *_: self.set_survey(example())), self.history_button):
             add_to_flow(actions, w)
         self.source_label = label()
         self.source_label.add_css_class("channel")
@@ -220,6 +226,7 @@ class Planner(Gtk.ApplicationWindow):
         self.message.set_visible(bool(text))
 
     def set_survey(self, survey, note=""):
+        self.generation += 1
         self.request += 1
         self.read_button.set_sensitive(True)
         self.updating = True
@@ -236,8 +243,9 @@ class Planner(Gtk.ApplicationWindow):
         self.home.set_selected(self.keys.index(chosen))
         if not same_live:
             self.current.set_selected(0)
+            keep = self.before.point["allowed_channels"] if self.before and self.before.point["source"] == survey.source else ()
             for ch, tick in self.allowed.items():
-                tick.set_active(survey.source == "example" and ch in (1, 6, 11))
+                tick.set_active((survey.source == "example" and ch in (1, 6, 11)) or ch in keep)
         self.source_label.set_text({"example": "Example survey  ·  fictional radios",
                                     "manual": "Manual survey  ·  entered on this device",
                                     "NetworkManager": "Local survey  ·  NetworkManager cache"}[survey.source])
@@ -352,7 +360,7 @@ class Planner(Gtk.ApplicationWindow):
     def manual_dialog(self, *_):
         dialog = Gtk.Dialog(title="Enter observations", transient_for=self, modal=True)
         self.active_dialog = dialog
-        dialog.set_default_size(460, 320)
+        dialog.set_default_size(min(460, max(310, self.get_width() - 16)), 320)
         dialog.add_button("Cancel", Gtk.ResponseType.CANCEL)
         dialog.add_button("Use observations", Gtk.ResponseType.OK)
         content = dialog.get_content_area()
@@ -382,17 +390,131 @@ class Planner(Gtk.ApplicationWindow):
         dialog.connect("response", response)
         dialog.present()
 
-    def save(self, file_format):
-        self.refresh()
-        if self.report["status"] != "ranked":
+    def show_history(self, *_):
+        if self.history_window:
+            self.history_window.present()
             return
-        report = self.report
+        dialog = Gtk.Dialog(title="Before and after", transient_for=self, modal=True)
+        dialog.set_default_size(min(455, max(310, self.get_width()-16)), min(585, max(390, self.get_height()-30)))
+        dialog.add_button("Close", Gtk.ResponseType.CLOSE)
+        self.history_window = dialog
+        scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
+        self.history_scroll = scroll
+        self.history_body = box(10)
+        inset(self.history_body, 14)
+        scroll.set_child(self.history_body)
+        dialog.get_content_area().append(scroll)
+        def close(*_):
+            self.history_window = None
+            dialog.destroy()
+        dialog.connect("response", close)
+        def closing_dialog(*_):
+            close()
+            return True
+        dialog.connect("close-request", closing_dialog)
+        self.render_history()
+        dialog.present()
+
+    def history_args(self):
+        return (self.survey, [ch for ch, w in self.allowed.items() if w.get_active()],
+                self.own_key(), self.current.get_selected() or None, clock(), self.generation)
+
+    def render_history(self, notice=""):
+        body = self.history_body
+        while child := body.get_first_child():
+            body.remove(child)
+        self.history_message = label(notice, "footnote")
+        self.history_message.set_visible(bool(notice))
+        if self.paired:
+            lines = comparison_lines(self.paired)
+            summary = label(lines[0], "section-title")
+            summary.set_focusable(True)
+            body.append(summary)
+            body.append(label(lines[1], "footnote"))
+            for index, line in enumerate(lines[2:], start=2):
+                body.append(label(line, "channel" if index in (2, 3) else None))
+            save = flow(2)
+            for ext in ("txt", "json"):
+                add_to_flow(save, button(f"Save comparison (.{ext})…", lambda _, fmt=ext: self.save(fmt, paired=True)))
+            body.append(save)
+        else:
+            before = self.before
+            if before:
+                p = before.point
+                body.append(label(f"Before · channel {p['current_channel']}", "section-title"))
+                body.append(label(f"{points(p['current_score_twentieths'])} overlap points · recommended channel {p['recommended_channel']}"))
+                body.append(label("Take the next survey from the same location after checking or changing your router."))
+                caption = "Read after survey" if p["source"] == "NetworkManager" else "Enter after survey…"
+                def reread(_):
+                    self.history_window.response(Gtk.ResponseType.CLOSE)
+                    if p["source"] == "NetworkManager":
+                        self.read_wifi()
+                    else:
+                        self.manual_dialog()
+                body.append(button(caption, reread))
+            else:
+                body.append(label("Keep a before survey", "section-title"))
+                body.append(label("Capture the current channel and modeled overlap before changing your 2.4 GHz router. The before reading stays in this session."))
+            def capture():
+                return take_after(before, *self.history_args()) if before else take_before(*self.history_args())
+            try:
+                capture()
+                available = True
+            except ValueError as exc:
+                available = False
+                body.append(label(str(exc), "footnote"))
+            def accept(_):
+                try:
+                    record = capture()
+                except ValueError as exc:
+                    self.render_history(str(exc))
+                    return
+                if before:
+                    self.paired = record
+                    self.history_button.set_label("Review comparison…")
+                else:
+                    self.before = record
+                    self.history_button.set_label("Check after survey…")
+                self.render_history()
+            capture_button = button("Compare surveys" if before else "Keep before survey", accept)
+            if before and available:
+                confirmed = Gtk.CheckButton(label="Same router and location")
+                confirmed.connect("toggled", lambda w: capture_button.set_sensitive(w.get_active()))
+                body.append(confirmed)
+            capture_button.set_sensitive(available and not before)
+            body.append(capture_button)
+        body.append(self.history_message)
+        if self.before:
+            def clear(_):
+                self.before = self.paired = None
+                self.history_button.set_label("Before and after…")
+                self.render_history()
+            body.append(button("Clear saved comparison", clear))
+        if self.paired:
+            # A removed Compare button can transfer focus to the save controls below the result.
+            def focus_summary():
+                if self.history_window and summary.get_root():
+                    summary.grab_focus()
+                    self.history_scroll.get_vadjustment().set_value(0)
+                return False
+            GLib.idle_add(focus_summary)
+
+    def save(self, file_format, paired=False):
+        self.refresh()
+        if (paired and not self.paired) or (not paired and self.report["status"] != "ranked"):
+            return
+        report = self.paired if paired else self.report
         readable = file_format == "txt"
         title = "Save readable channel plan" if readable else "Export aggregate channel data"
-        chooser = Gtk.FileChooserNative.new(title, self, Gtk.FileChooserAction.SAVE, "Save", "Cancel")
+        if paired:
+            title = "Save before-and-after comparison"
+        chooser = Gtk.FileChooserNative.new(title, self.history_window if paired else self, Gtk.FileChooserAction.SAVE, "Save", "Cancel")
         self.active_dialog = chooser
         suffix = "wifi-channel-plan.txt" if readable else "wifi-channel-report.json"
-        chooser.set_current_name(("example-" if report["source"] == "example" else "") + suffix)
+        if paired:
+            chooser.set_current_name("wifi-before-after." + file_format)
+        else:
+            chooser.set_current_name(("example-" if report["source"] == "example" else "") + suffix)
         file_filter = Gtk.FileFilter()
         file_filter.set_name("Plain text (.txt)" if readable else "JSON data (.json)")
         file_filter.add_pattern("*." + file_format)
@@ -406,13 +528,22 @@ class Planner(Gtk.ApplicationWindow):
                     if not path:
                         raise ValueError("Choose a local file.")
                     self.refresh()
-                    if self.report != report:
+                    if paired:
+                        export_comparison(path, report, file_format)
+                        self.history_message.set_text("Saved the before-and-after comparison.")
+                        self.history_message.set_visible(True)
+                    elif self.report != report:
                         self.notice("The survey changed while saving. Review the current comparison and save it again.")
                     else:
                         export_to(path, report, file_format)
                         self.notice("Saved the readable channel plan." if readable else "Saved the aggregate JSON report.")
                 except (OSError, ValueError):
-                    self.notice("Could not save the report. Choose a writable local file.")
+                    msg = "Could not save the report. Choose a writable local file."
+                    if paired:
+                        self.history_message.set_text(msg)
+                        self.history_message.set_visible(True)
+                    else:
+                        self.notice(msg)
             chooser.destroy()
             self.active_dialog = None
         chooser.connect("response", response)

@@ -213,6 +213,10 @@ def export_to(path, report, file_format="json"):
         content = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     else:
         raise ValueError("Unknown report format")
+    write_local(path, content)
+
+
+def write_local(path, content):
     path = Path(path)
     fd, temporary = tempfile.mkstemp(prefix=".wifi-plan-", dir=path.parent)
     try:

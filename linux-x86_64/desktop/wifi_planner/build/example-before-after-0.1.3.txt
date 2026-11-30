@@ -1,0 +1,11 @@
+HOME WI-FI BEFORE AND AFTER
+
+Modeled overlap fell by 56 points
+Manually entered readings, 90 seconds apart.
+Before  ·  Channel 6  ·  91 points
+After  ·  Channel 11  ·  35 points
+The after channel matched the before recommendation of channel 11.
+In the after survey, the original channel 6 scored 84 points.
+Before included 3 neighboring radios. Oldest observation 0 s. Home width entered as 20 MHz.
+After included 3 neighboring radios. Oldest observation 0 s. Home width entered as 20 MHz.
+Neighbor activity and signal can change between surveys. These scores do not measure throughput or establish the cause of a change.

@@ -1,6 +1,8 @@
 """Run with a private display (e.g. xvfb-run -a /usr/bin/python3 -B test_gui.py)."""
 import json
 import os
+import re
+import subprocess
 from pathlib import Path
 import tempfile
 from unittest.mock import patch
@@ -120,6 +122,75 @@ class NativePlannerCheck(TestCase):
                        before_response=lambda: setattr(fake_clock, "return_value", 1301))
                 self.assertFalse(stale.exists())
                 self.assertIn("survey changed", win.message.get_text())
+
+    def test_before_after_native_flow_and_compact_export(self):
+        app = Application()
+        app.set_application_id("org.missionlab.HomeWifiPlanner.CompareTest")
+        app.set_flags(Gio.ApplicationFlags.NON_UNIQUE)
+        app.register(None)
+        app.activate()
+        win = app.get_active_window()
+        self.addCleanup(app.quit)
+        self.addCleanup(win.close)
+        win.set_default_size(390,640)
+        settle()
+        def control(text, kind=Gtk.Button):
+            return next(w for w in children(win.history_window)
+                        if isinstance(w,kind) and w.get_label()==text)
+        def enter(text):
+            win.manual_dialog()
+            dlg=win.active_dialog
+            settle()
+            self.assertLessEqual(dlg.get_width(),390)
+            entry=next(w for w in children(dlg) if isinstance(w,Gtk.TextView))
+            entry.get_buffer().set_text(text)
+            dlg.response(Gtk.ResponseType.OK)
+            win.home.set_selected(2)
+        with patch("wifi_planner.clock",return_value=100) as timer:
+            enter("6,96\n1,65\n6,91\n11,20")
+            for ch in (1,6,11): win.allowed[ch].set_active(True)
+            win.history_button.emit("clicked")
+            control("Keep before survey").emit("clicked")
+            self.assertFalse(control("Compare surveys").get_sensitive())
+            win.history_window.response(Gtk.ResponseType.CLOSE)
+            timer.return_value=190
+            enter("11,96\n1,65\n6,84\n11,35")
+            self.assertTrue(win.allowed[11].get_active())
+            win.history_button.emit("clicked")
+            self.assertFalse(control("Compare surveys").get_sensitive())
+            control("Same router and location", Gtk.CheckButton).set_active(True)
+            control("Compare surveys").emit("clicked")
+            self.assertEqual(win.paired["change_twentieths"],-1120)
+            settle()
+            self.assertLessEqual(win.history_window.get_width(),390)
+            self.assertEqual(win.history_scroll.get_vadjustment().get_value(),0)
+            preview=os.environ.get("WIFI_PLANNER_AFTER_PREVIEW")
+            if preview:
+                from PIL import ImageGrab
+                geom=subprocess.check_output(["xwininfo","-name","Before and after"],text=True)
+                fields=[int(re.search(key+r":\s+(-?\d+)",geom).group(1)) for key in
+                        ("Absolute upper-left X","Absolute upper-left Y","Width","Height")]
+                x,y,w,h=fields
+                ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).crop((x,y,x+w,y+h)).save(preview)
+            with tempfile.TemporaryDirectory() as folder:
+                for fmt in ("json","txt"):
+                    control(f"Save comparison (.{fmt})…").emit("clicked")
+                    settle(150)
+                    chooser=next(w for w in Gtk.Window.get_toplevels()
+                                 if isinstance(w,Gtk.FileChooserDialog) and w.get_visible())
+                    chooser.set_current_folder(Gio.File.new_for_path(folder))
+                    settle(200)
+                    self.assertEqual(chooser.get_current_name(),"wifi-before-after."+fmt)
+                    chooser.get_widget_for_response(Gtk.ResponseType.ACCEPT).emit("clicked")
+                    for _ in range(20):
+                        settle(50)
+                        if win.active_dialog is None: break
+                    saved=(Path(folder)/("wifi-before-after."+fmt)).read_text()
+                    if fmt=="json":self.assertEqual(json.loads(saved),win.paired)
+                    else:self.assertIn("fell by 56 points",saved)
+            control("Clear saved comparison").emit("clicked")
+            self.assertIsNone(win.before)
+            win.history_window.response(Gtk.ResponseType.CLOSE)
 
     def test_home_manual_and_controls(self):
         self.assertTrue(Gtk.init_check(), "A private graphics display is required")

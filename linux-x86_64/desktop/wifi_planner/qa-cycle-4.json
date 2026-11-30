@@ -1,0 +1,35 @@
+{
+  "application": "Home Wi-Fi Planner",
+  "version": "0.1.3",
+  "host": "Ubuntu 26.04.1 LTS, x86_64, GTK 4.22.4",
+  "artifacts": {
+    "build/home-wifi-planner_0.1.3_all.deb": "80fbcc24d3ae3a1d2cd544418cc2a224db9487f8f1b168cb0abafd1c30d19904",
+    "build/native-preview-0.1.3.png": "cc56cc7f9303661d1949f3966e014d439af7b6b93b3b73ce32c8135a48e8818d",
+    "build/before-after-0.1.3.png": "148babbac08f129462ee8d29f71cee663a3b102016265ae1160adf96a2f5b2e8",
+    "build/example-before-after-0.1.3.txt": "223b4eba8ddc9ef17d7d1fcf14094463e1e89a2e01c9f118588776d40d0a19ea",
+    "build/example-before-after-0.1.3.json": "d433dd1ad023503f77120df9fba59f9f64b5d04eb3d6a3a40d1fe9553d4b8cfe"
+  },
+  "example": {
+    "basis": "Synthetic manual readings entered through the native UI. The screenshot and example files describe this test fixture.",
+    "elapsed_seconds": 90,
+    "channels": [1, 6, 11],
+    "before": {"channel": 6, "points": 91, "neighbors": 3},
+    "after": {"channel": 11, "points": 35, "neighbors": 3},
+    "before_channel_points_in_after_survey": 84,
+    "observed_model_change_points": -56
+  },
+  "checks": [
+    {"command": "/usr/bin/python3 -B -m unittest -v test_planner test_comparison", "tests_passed": 10, "coverage": "Single-survey regression and paired source, live BSSID, freshness, cache reuse, known width, current channel, allowed channels, fictional source exclusion, signed change, privacy and private file permissions."},
+    {"command": "./test-on-private-display.sh", "tests_passed": 4, "coverage": "Native entry of two manual surveys, explicit location confirmation, comparison, reset and file chooser round trips for both formats at a 390 by 640 main window. Existing chooser cancellation, write error and stale single-survey tests also passed."},
+    {"command": "./test-on-private-display.sh dbus-run-session -- /usr/bin/python3 -B test_accessibility.py", "tests_passed": 1, "coverage": "AT-SPI exposed the comparison button. Tab reached it, Return opened the dialog, the capture action reported disabled on example data, and Escape closed the dialog. Keyboard navigation of channel controls and both single-survey export actions also passed."},
+    {"check": "Two independent builds", "result": "Package bytes matched. The extracted desktop entry passed desktop-file-validate and the extracted launcher mapped a 970 by 765 native window."},
+    {"check": "Compact visual inspection", "result": "Inspected the 364 by 585 result dialog inside the 390 by 640 main window. The result receives focus at the top. Both format actions are visible. The native manual-entry dialog also fits the compact width."},
+    {"check": "Single-survey compatibility", "result": "Exported the same fictional survey using the extracted 0.1.2 model and the 0.1.3 model. TXT and JSON matched byte for byte.", "txt_sha256": "3ba4851a47140696132b2a66f766782fa5f0a5c0acb7f4a684d6555f08349304", "json_sha256": "3254abed92924d0738e0a573fd19fc29cc10ec68027dd84f44f69e0f1f18a895"}
+  ],
+  "limitations": [
+    "The paired workflow used generated manual and NetworkManager readings. A real router change, measured over-air improvement and field usability were outside this verification.",
+    "Scores use a 20 MHz rectangular overlap model weighted by reported signal quality. Differences in visible neighbors can change the score. The model does not estimate throughput, airtime or causation.",
+    "NetworkManager may return the same cached readings repeatedly. A fresh paired result requires newer observations of both the same home radio and at least one neighbor. With manual entry, identity, location, width and ages depend on the person entering the readings.",
+    "Native UI and accessibility checks used a private X11 display on one Ubuntu host and the in-process GTK chooser backend. Desktop portals, other operating systems and an actual screen-reader session were not exercised."
+  ]
+}

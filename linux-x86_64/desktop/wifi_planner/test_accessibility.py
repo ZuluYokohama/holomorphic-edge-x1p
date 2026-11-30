@@ -75,6 +75,7 @@ class AccessibleWindow(unittest.TestCase):
         self.assertIn("exclude its signal", home.get_description())
         self.assertTrue(control("Save plan (.txt)…", "button"))
         self.assertTrue(control("Export data (.json)…", "button"))
+        self.assertTrue(control("Before and after…", "button"))
         self.assertEqual(len([n for n in descendants(root) if n.get_role_name() == "check box"]), 13)
         tree = subprocess.check_output(["xwininfo", "-root", "-tree"], text=True)
         window = int(re.search(r'(0x[0-9a-f]+) "Home Wi-Fi Planner"', tree).group(1), 16)
@@ -84,12 +85,25 @@ class AccessibleWindow(unittest.TestCase):
             return next((n.get_name() for n in descendants(root) if n.get_state_set().contains(Atspi.StateType.FOCUSED)), "")
         tick = control("Router supports channel 1", "check box")
         self.assertTrue(tick.get_state_set().contains(Atspi.StateType.CHECKED))
-        for _ in range(12):
+        visited_comparison = False
+        for _ in range(18):
             before = focus_name()
             if before == tick.get_name():
                 break
+            if before == "Before and after…" and not visited_comparison:
+                keyboard.press(0xff0d)  # Return
+                keep = until(lambda: control("Keep before survey", "button"))
+                self.assertFalse(keep.get_state_set().contains(Atspi.StateType.SENSITIVE))
+                keyboard.press(0xff1b)  # Escape
+                until(lambda: control("Keep before survey", "button") is None)
+                # This private X server runs without a window manager to refocus the parent.
+                keyboard.x.XSetInputFocus(keyboard.display, window, 2, 0)
+                keyboard.x.XFlush(keyboard.display)
+                until(lambda: focus_name() == before)
+                visited_comparison = True
             keyboard.press(0xff09)  # Tab
             until(lambda: focus_name() != before)
+        self.assertTrue(visited_comparison)
         self.assertEqual(focus_name(), tick.get_name())
         keyboard.press(0x20)  # Space
         until(lambda: not tick.get_state_set().contains(Atspi.StateType.CHECKED))

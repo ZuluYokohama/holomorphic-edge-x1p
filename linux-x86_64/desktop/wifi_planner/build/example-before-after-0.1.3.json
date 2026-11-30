@@ -1,0 +1,83 @@
+{
+  "schema": "home-wifi-planner/before-after/1",
+  "model": "20 MHz rectangular overlap × signal quality",
+  "same_router_and_location_confirmed": true,
+  "elapsed_seconds": 90,
+  "before": {
+    "source": "manual",
+    "current_channel": 6,
+    "recommended_channel": 11,
+    "allowed_channels": [
+      1,
+      6,
+      11
+    ],
+    "scores": [
+      {
+        "channel": 1,
+        "score_twentieths": 1300
+      },
+      {
+        "channel": 6,
+        "score_twentieths": 1820
+      },
+      {
+        "channel": 11,
+        "score_twentieths": 400
+      }
+    ],
+    "current_score_twentieths": 1820,
+    "counts": {
+      "neighbors": 3,
+      "expired": 0,
+      "unknown_age": 0,
+      "unknown_width": 0,
+      "other_width": 0,
+      "other_band": 0,
+      "unreadable": 0
+    },
+    "oldest_neighbor_age_seconds": 0,
+    "earlier_cache_rows_excluded": 0,
+    "home_width": "entered as 20 MHz"
+  },
+  "after": {
+    "source": "manual",
+    "current_channel": 11,
+    "recommended_channel": 11,
+    "allowed_channels": [
+      1,
+      6,
+      11
+    ],
+    "scores": [
+      {
+        "channel": 1,
+        "score_twentieths": 1300
+      },
+      {
+        "channel": 6,
+        "score_twentieths": 1680
+      },
+      {
+        "channel": 11,
+        "score_twentieths": 700
+      }
+    ],
+    "current_score_twentieths": 700,
+    "counts": {
+      "neighbors": 3,
+      "expired": 0,
+      "unknown_age": 0,
+      "unknown_width": 0,
+      "other_width": 0,
+      "other_band": 0,
+      "unreadable": 0
+    },
+    "oldest_neighbor_age_seconds": 0,
+    "earlier_cache_rows_excluded": 0,
+    "home_width": "entered as 20 MHz"
+  },
+  "change_twentieths": -1120,
+  "before_channel_in_after_survey_twentieths": 1680,
+  "matched_before_recommendation": true
+}
