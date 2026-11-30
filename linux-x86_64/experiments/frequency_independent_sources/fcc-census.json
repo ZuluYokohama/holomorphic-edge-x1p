@@ -1,0 +1,196 @@
+{
+  "before_exit_evidence": {
+    "CA": {
+      "mutable": 11,
+      "shared_old_boundary": 43,
+      "strict_forced": 0,
+      "strict_mutable": 0
+    },
+    "ID": {
+      "mutable": 6,
+      "shared_old_boundary": 12,
+      "strict_forced": 0,
+      "strict_mutable": 0
+    },
+    "KS": {
+      "mutable": 7,
+      "shared_old_boundary": 43,
+      "strict_forced": 0,
+      "strict_mutable": 0
+    }
+  },
+  "earlier_source_sha256": {
+    "Phase_Assignment_Closing_PN.csv": "2cb89015cefe3750fb0a007ee04268ad2bd7f488e00558febfd5f1bb57e386f1",
+    "Post_Auction_Paramters.xlsx": "1d970eea00a85fe72175aaea33413b822d0c09477e21e12ec7dfbb602812def7",
+    "constraints.zip": "9ce1a937b947fb784f12732f56fd2b2283dd02999174ba06955e1b3a96d9eb14",
+    "reference.csv": "fa19063e8b9ee7062020371f24c7112d613069ee4d495479221705739f03da74"
+  },
+  "excluded": {
+    "closed_footprint_overlaps_previous": 907,
+    "historical_study_state": 553,
+    "missing_original_domain": 3,
+    "outside_uhf_scope": 509,
+    "phase_assignment_disagreement": 9,
+    "reference_incompatible_with_unresolved_exterior": 5
+  },
+  "excluded_facility_sets": {
+    "closed_footprint_overlaps_previous": "d79525121c994405f88c23e42782634bf7740f9d943dd1bcc88dc942526eb431",
+    "historical_study_state": "ca4b8eee7caaabdb8460b338da61749474ea7c5c55978cc58f7cbbad9679cadb",
+    "missing_original_domain": "def8903e72907f173a702890ec6b83fb3ab6b3f0c87bc39de0c2a949efb0f669",
+    "outside_uhf_scope": "0590b81467b826ad08946e3bdc26cb102bb53e4b5076d433b9a98e61d1d9ebf4",
+    "phase_assignment_disagreement": "0ee6bb1a3fe2e39cde1d128a2db6f56fe0d46f7a03eca3df0e35547089b6560e",
+    "reference_incompatible_with_unresolved_exterior": "ce4c1ca2092af3df04d8ba81ac83803a6db7855a78482888f0d73af47fa8acb3"
+  },
+  "groups": [
+    {
+      "core_sha256": "32ca5fe801cb536c5a157b0d06b99fdd45f58c6748b71525c9e0b9b1c8b901d0",
+      "excluded_previous_mutables_in_entire_physical_component": 0,
+      "explicit_off_air_boundary": 0,
+      "footprint": 8,
+      "footprint_sha256": "8fc887afa7e04c37872f0971140f91aa571f6e552ba04bcb49a098f89208b6d0",
+      "forced_exits": 0,
+      "mutable": 4,
+      "new_with_exit_evidence": 0,
+      "old_core_or_boundary_overlap": 0,
+      "physical_connected_component": 8,
+      "states": [
+        "AK"
+      ],
+      "status": "below_three_or_no_mandatory_exit",
+      "whole_component_unseen": true
+    },
+    {
+      "core_sha256": "f37e258b7741648c413d1ef6d9ec9d76fcd9daed38677fd9c15a8021ae54b451",
+      "excluded_previous_mutables_in_entire_physical_component": 0,
+      "explicit_off_air_boundary": 0,
+      "footprint": 6,
+      "footprint_sha256": "6c6b0e98e62356797280eb048914f438d3aaee9fafd1933327e8a229e2054feb",
+      "forced_exits": 0,
+      "mutable": 3,
+      "new_with_exit_evidence": 0,
+      "old_core_or_boundary_overlap": 0,
+      "physical_connected_component": 6,
+      "states": [
+        "AK"
+      ],
+      "status": "below_three_or_no_mandatory_exit",
+      "whole_component_unseen": true
+    },
+    {
+      "cap": 12,
+      "core_sha256": "43d9c7bb5c7757d99d1f544ddcd1f0ca599ce6fdcc478d04230246aec806ac14",
+      "domain_entries": 222,
+      "excluded_previous_mutables_in_entire_physical_component": 440,
+      "explicit_off_air_boundary": 6,
+      "footprint": 60,
+      "footprint_sha256": "c261550c86a124f7af0d8d3ca345088eb20752ea9ebc6e0cc59f434736786a5d",
+      "forbidden_tuples": 1958,
+      "forced_exits": 8,
+      "historical_certificate_sha256": "f7bddd8ab97e7344d9bd1faed611c1cd6ad6af9b52b28416ae388d0eeab54cea",
+      "id": "fcc-exit-43d9c7bb5c77",
+      "mutable": 19,
+      "new_with_exit_evidence": 17,
+      "old_core_or_boundary_overlap": 0,
+      "physical_connected_component": 2423,
+      "relation_structure": {
+        "binary_pairs": 118,
+        "channel_specific_pairs": 4,
+        "distance_only_pairs": 114
+      },
+      "request_sha256": "6b9d519226573d8f74c2c80d3183c60af8f5fbcc6949a23750e9768ebcfa81fe",
+      "states": [
+        "FL"
+      ],
+      "status": "admitted",
+      "whole_component_unseen": false
+    },
+    {
+      "core_sha256": "ab081e675e6a07ffdd0523b556f6b631f0299b0212731d3e8b393427d1db104c",
+      "excluded_previous_mutables_in_entire_physical_component": 440,
+      "explicit_off_air_boundary": 10,
+      "footprint": 42,
+      "footprint_sha256": "a6dea055d1b6e0695226ecf056f263ac68c4f7765ccf2320f8c5259ab87de2df",
+      "forced_exits": 1,
+      "mutable": 1,
+      "new_with_exit_evidence": 1,
+      "old_core_or_boundary_overlap": 0,
+      "physical_connected_component": 2423,
+      "states": [
+        "ME"
+      ],
+      "status": "below_three_or_no_mandatory_exit",
+      "whole_component_unseen": false
+    },
+    {
+      "cap": 6,
+      "core_sha256": "0ed9fd3e2d560d3ddd4f7dc5d5294133c9e02a09bfd4a0e99aef74fa1ead7a2c",
+      "domain_entries": 10,
+      "excluded_previous_mutables_in_entire_physical_component": 440,
+      "explicit_off_air_boundary": 19,
+      "footprint": 134,
+      "footprint_sha256": "1b483c7e20d465937ccf511576540c60ae25576de8a28a90cfa7fecd5cb1eb18",
+      "forbidden_tuples": 2,
+      "forced_exits": 4,
+      "historical_certificate_sha256": "e277c87b829d553abd2225080c6de949888860d12255eb7295764deaae609534",
+      "id": "fcc-exit-0ed9fd3e2d56",
+      "mutable": 7,
+      "new_with_exit_evidence": 6,
+      "old_core_or_boundary_overlap": 0,
+      "physical_connected_component": 2423,
+      "relation_structure": {
+        "binary_pairs": 2,
+        "channel_specific_pairs": 0,
+        "distance_only_pairs": 2
+      },
+      "request_sha256": "ba15d0e7c371e6a8ed12bd9ebdbff86fbf0b64f58bcee429ea342d72614c45f3",
+      "states": [
+        "OH",
+        "PA",
+        "WV"
+      ],
+      "status": "admitted",
+      "whole_component_unseen": false
+    },
+    {
+      "cap": 20,
+      "core_sha256": "a8145502a3e91b7541e9d1219fac943e593e1ade42e5514bca03de8bc277fe99",
+      "domain_entries": 658,
+      "excluded_previous_mutables_in_entire_physical_component": 0,
+      "explicit_off_air_boundary": 7,
+      "footprint": 44,
+      "footprint_sha256": "e1bd17bb8150bec4e2fa6a539529b83f60f7eeb0d6ca321d9025a746cd0c7f39",
+      "forbidden_tuples": 16101,
+      "forced_exits": 12,
+      "historical_certificate_sha256": "e5a7b31bcaa65df1596bb3422fbcce4e13017de37e0f4a301c0e993c7b82eb00",
+      "id": "fcc-exit-a8145502a3e9",
+      "mutable": 30,
+      "new_with_exit_evidence": 30,
+      "old_core_or_boundary_overlap": 0,
+      "physical_connected_component": 44,
+      "relation_structure": {
+        "binary_pairs": 364,
+        "channel_specific_pairs": 35,
+        "distance_only_pairs": 329
+      },
+      "request_sha256": "701a4b7a714b34070fb69669ac096f3f45564d04eb8121e9281ad9f50793c47b",
+      "states": [
+        "PR",
+        "VI"
+      ],
+      "status": "admitted",
+      "whole_component_unseen": true
+    }
+  ],
+  "official_file_sha256": "620e009cec06ee83e7ad3e603d7b370804e373bf04a079c033b91d7e6313c7ed",
+  "old_mutable": 463,
+  "previous_footprint": 1398,
+  "previous_footprint_sha256": "ea606bc79657f3971db3b3503f0af9373e48a496c1254b995aa335c913d2e27c",
+  "previous_selection_sha256": "fd2405ba311427ca95497d7d62e841277b40d752209f0b23b68385d84a446dd2",
+  "retained_before_group_admission": 64,
+  "source_only": true,
+  "winner_options": {
+    "Go off-air": 145,
+    "Move to High-VHF": 13,
+    "Move to Low-VHF": 17
+  }
+}
