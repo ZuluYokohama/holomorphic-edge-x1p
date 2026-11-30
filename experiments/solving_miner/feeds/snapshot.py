@@ -9,14 +9,24 @@ class SnapshotAssembler:
     def __init__(self, references):
         self.refs = references
         self.books = {"buy": {}, "sell": {}}
+        self.spot_ready = False
         self.fresh = {}
         self.history = deque(maxlen=10000)
+        self.last_emitted = 0
+
+    def invalidate(self):
+        """A dropped event invalidates every dependency until fresh observations arrive."""
+        self.books = {"buy": {}, "sell": {}}
+        self.spot_ready = False
+        self.fresh.clear()
+        self.history.clear()
         self.last_emitted = 0
 
     def accept(self, source, kind, data, received_ns):
         if kind in {"connection_reset", "unavailable"}:
             if source == "coinbase":
                 self.books = {"buy": {}, "sell": {}}
+                self.spot_ready = False
             self.fresh.pop(source, None)
             if source == "alpaca":
                 self.fresh.pop("ZCSH", None); self.fresh.pop("ZECX", None)
@@ -25,7 +35,9 @@ class SnapshotAssembler:
             if data.get("type") == "snapshot":
                 self.books = {"buy": {float(p):float(q) for p,q in data["bids"]},
                               "sell": {float(p):float(q) for p,q in data["asks"]}}
+                self.spot_ready = True
             elif data.get("type") == "l2update":
+                if not self.spot_ready:raise ValueError('spot snapshot required before deltas')
                 for side,p,q in data["changes"]:
                     p,q=float(p),float(q)
                     if q == 0: self.books[side].pop(p,None)

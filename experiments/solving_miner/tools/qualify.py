@@ -153,12 +153,16 @@ def isa_audit(out):
     atomic_json(out/'isa.json',report)
 
 
-def main():
+def campaign_identity():
     identity=hashlib.sha256()
     for path in sorted([*ROOT.glob('src/*.c'),*ROOT.glob('include/*.h'),*ROOT.glob('mission_lab_bridge/*.py'),ROOT/'Makefile',Path(__file__)]):identity.update(path.read_bytes())
     identity.update(subprocess.check_output(['gcc','--version']))
     identity.update((ROOT/'build/portable/solver_runner').read_bytes())
-    campaign=identity.hexdigest()
+    return identity.hexdigest()
+
+
+def main():
+    campaign=campaign_identity()
     out=ROOT/'results/qualification'
     if out.exists():
         old=json.loads((out/'identity.json').read_text())['sha256'] if (out/'identity.json').exists() else 'initial'

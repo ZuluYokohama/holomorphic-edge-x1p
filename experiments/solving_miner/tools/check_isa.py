@@ -7,6 +7,8 @@ import subprocess
 import sys
 
 root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root))
+from mission_lab_bridge.build_identity import inputs_digest
 profile=sys.argv[1] if len(sys.argv)>1 else 'portable'
 records=[]
 for binary in sorted((root/'build'/profile).iterdir()):
@@ -25,4 +27,7 @@ for binary in sorted((root/'build'/profile).iterdir()):
 path=root/'build'/profile/'isa_build.json'
 path.write_text(json.dumps(records,indent=2)+'\n')
 if any(r['bad_instructions'] for r in records):raise SystemExit('ISA audit FAILED')
+(root/'build'/profile/'build_identity.json').write_text(json.dumps({
+    'inputs_sha256':inputs_digest(root),'binaries':{r['binary']:r['sha256'] for r in records},
+    'profile':profile},sort_keys=True)+'\n')
 print(f'ISA audit passed: {profile}, {len(records)} executables')

@@ -12,7 +12,15 @@ sys.path.insert(0,str(ROOT))
 from mission_lab_bridge.runtime import atomic_json
 TOKEN=secrets.token_hex(24)
 class Handler(BaseHTTPRequestHandler):
+    def local_request(self):
+        if self.headers.get('Host') not in {'127.0.0.1:8768','localhost:8768'}:
+            self.send_error(403);return False
+        origin=self.headers.get('Origin')
+        if origin and origin not in {'http://127.0.0.1:8768','http://localhost:8768'}:
+            self.send_error(403);return False
+        return True
     def do_GET(self):
+        if not self.local_request():return
         if self.path=='/status':
             from mission_lab_bridge.runtime import control_state
             path=ROOT/'.private/budget.json'
@@ -38,6 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(data)
     def do_POST(self):
+        if not self.local_request():return
         state=self.path.removeprefix('/control/')
         if self.headers.get('X-Control-Token')!=TOKEN or state not in {'pause','resume','cancel'}:
             self.send_error(403);return

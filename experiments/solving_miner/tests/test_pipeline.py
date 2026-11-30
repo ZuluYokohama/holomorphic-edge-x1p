@@ -28,8 +28,31 @@ class PipelineTests(unittest.TestCase):
                 with self.assertRaises(ValueError):decode(backend,bad)
 
     def test_truncated_adapter_output_rejected(self):
-        with patch('mission_lab_bridge.runtime.bounded_process',return_value=(b'{"raw_status":',b'')):
-            with self.assertRaises(json.JSONDecodeError):solve_verified('/unused')
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp)/'case.wcnf';p.write_text('p wcnf 1 1\nh 1 0\n')
+            with patch('mission_lab_bridge.runtime.bounded_process',return_value=(b'{"raw_status":',b'')):
+                with self.assertRaises(json.JSONDecodeError):solve_verified(p)
+
+    def test_tmpfs_quota_and_weight_overflow(self):
+        from mission_lab_bridge.runtime import ram_scratch
+        from types import SimpleNamespace
+        with patch('mission_lab_bridge.runtime.os.statvfs',return_value=SimpleNamespace(f_bavail=0,f_frsize=4096)):
+            with self.assertRaises(RuntimeError):ram_scratch(4096)
+        with self.assertRaises(ValueError):ram_scratch(16*1024*1024+1)
+        with tempfile.TemporaryDirectory(dir='/dev/shm') as temp:
+            p=Path(temp)/'overflow.wcnf';p.write_text('p wcnf 1 1\n18446744073709551616 1 0\n')
+            with self.assertRaises(RuntimeError):solve_verified(p)
+
+    def test_exact_budget_ceiling_and_single_owner(self):
+        from mission_lab_bridge.runtime import atomic_json
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp)/'budget.json';b=Budget(p)
+            with self.assertRaises(BlockingIOError):Budget(p)
+            b.data['spent_ns']=7_199_000_000_000;atomic_json(p,b.data)
+            b.reserve(1);b.close()  # Crash recovery charges the full final second.
+            b=Budget(p);self.assertEqual(b.remaining_ns,0)
+            with self.assertRaises(RuntimeError):b.reserve(.000001)
+            b.close()
 
     def test_jovin_corruption_rejected(self):
         from tools.seal_evidence import LedgerChain
@@ -89,10 +112,12 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(regular_session('2027-01-04T10:00:00-05:00'))
 
     def test_paper_latency_borrow_and_lookahead(self):
-        intent={'symbol':'ZCSH','side':'buy','quantity':'1','receive_ns':100,'timestamp':'2026-11-30T10:00:00-05:00'}
-        quote={'symbol':'ZCSH','bid':'19','ask':'20','ask_size':'5','bid_size':'5','feed':'sip','receive_ns':90}
+        from datetime import datetime
+        now=int(datetime.fromisoformat('2026-11-30T10:00:00-05:00').timestamp()*1e9)
+        intent={'symbol':'ZCSH','side':'buy','quantity':'1','receive_ns':now,'timestamp':'2026-11-30T10:00:00-05:00'}
+        quote={'symbol':'ZCSH','bid':'19','ask':'20','ask_size':'5','bid_size':'5','feed':'sip','receive_ns':now-10}
         r=paper_fill(intent,[quote]);self.assertEqual(r['status'],'paper_filled');self.assertLess(float(r['cash_delta']),-20)
-        self.assertEqual(paper_fill(intent,[{**quote,'receive_ns':101}])['reason'],'quote_missing')
+        self.assertEqual(paper_fill(intent,[{**quote,'receive_ns':now+1}])['reason'],'quote_missing')
         self.assertEqual(paper_fill({**intent,'side':'sell'},[quote])['reason'],'borrow_unavailable')
         self.assertEqual(paper_fill(intent,[{**quote,'feed':'iex'}])['reason'],'invalid_or_non_nbbo_quote')
         events=[{**quote,'kind':'quote'},{**intent,'kind':'paper_intent'}]

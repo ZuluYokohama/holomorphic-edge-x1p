@@ -17,5 +17,15 @@ budget=Budget();budget.reserve(a.seconds+2)
 try:
     stdout,stderr=bounded_process(cmd,a.seconds,cwd=ROOT)
     sys.stdout.buffer.write(stdout);sys.stderr.buffer.write(stderr)
+    if 'check-inner' in cmd:
+        from mission_lab_bridge.build_identity import inputs_digest
+        from mission_lab_bridge.admission import pipeline_digest
+        from mission_lab_bridge.runtime import atomic_json
+        import hashlib
+        profile=next((x.split('=',1)[1] for x in cmd if x.startswith('PROFILE=')),'portable')
+        atomic_json(ROOT/f'.private/check-admission-{profile}.json',{
+            'inputs_sha256':inputs_digest(),'pipeline_sha256':pipeline_digest(),
+            'stdout_sha256':hashlib.sha256(stdout).hexdigest(),'stderr_sha256':hashlib.sha256(stderr).hexdigest(),
+            'command':cmd,'passed':True})
 finally:
     budget.settle();budget.close()

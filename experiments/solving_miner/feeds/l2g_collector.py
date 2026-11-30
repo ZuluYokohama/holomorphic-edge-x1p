@@ -102,54 +102,52 @@ class SegmentWriter:
 
 
 class Collector:
-    def __init__(self, ring=None, assembler=None):
+    def __init__(self, ring=None, assembler=None, evidence='UNCLASSIFIED'):
         self.ring = ring or Ring()
         self.seq = 0
         self.dropped = 0
         self.stop = asyncio.Event()
         self.assembler = assembler
+        self.evidence = evidence
         self.snapshots = asyncio.Queue(maxsize=1)
 
     def emit(self, source, kind, payload, connection=0):
         event = {"schema": "hx1p.feed.v1", "source": source, "kind": kind,
                  "sequence": self.seq, "connection": connection,
                  "receive_unix_ns": time.time_ns(), "receive_monotonic_ns": time.monotonic_ns(),
-                 "dropped_total": self.dropped, "payload": payload}
+                 "dropped_total": self.dropped, "evidence": self.evidence, "payload": payload}
         self.seq += 1
         if not self.ring.push(canonical(event)):
             self.dropped += 1
+            if self.assembler:
+                self.assembler.invalidate()
+            while not self.snapshots.empty():
+                self.snapshots.get_nowait();self.snapshots.task_done()
             raise BufferError("feed continuity lost: reconnect and acquire fresh snapshot")
-        if self.assembler:
+        if self.assembler and source != 'scanner':
             joined = self.assembler.accept(source, kind, payload, event['receive_unix_ns'])
             if joined:
                 if self.snapshots.full():
-                    self.snapshots.get_nowait()
+                    self.snapshots.get_nowait();self.snapshots.task_done()
                 self.snapshots.put_nowait(joined)
 
     async def scanner(self):
-        binary = ROOT/'build/portable/zec_l2g_scanner'
-        while True:
-            snapshot = await self.snapshots.get()
-            proc = await asyncio.create_subprocess_exec(str(binary), '--stdin-one',
-                stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE, start_new_session=True)
-            try:
-                output, _ = await asyncio.wait_for(proc.communicate(
-                    (' '.join(map(str,snapshot['values']))+'\n').encode()), timeout=2)
-                if proc.returncode:
-                    self.emit('scanner','rejected',{'reason':'invalid_input_or_solver_failure'})
-                else:
-                    result=json.loads(output)
+        from mission_lab_bridge.scanner import ScannerSession
+        from mission_lab_bridge.admission import active_engine, require_checks
+        if self.evidence == 'LIVE_OBSERVATION':require_checks()
+        async with ScannerSession(active_engine()) as session:
+            while True:
+                snapshot = await self.snapshots.get()
+                continuity = self.dropped
+                try:
+                    result = await session.evaluate(snapshot['values'])
+                    if continuity != self.dropped:continue
                     self.emit('scanner','scenario_only',{'result':result,'observation':snapshot,
                               'live_order_submission':False})
-            finally:
-                if proc.returncode is None:
-                    os.killpg(proc.pid,signal.SIGTERM)
-                    try:
-                        await asyncio.wait_for(proc.wait(),1)
-                    except asyncio.TimeoutError:
-                        os.killpg(proc.pid,signal.SIGKILL)
-                        await proc.wait()
+                except (ValueError, RuntimeError, TimeoutError) as exc:
+                    self.emit('scanner','rejected',{'reason':type(exc).__name__})
+                    if session.process is None or session.process.returncode is not None:raise
+                finally:self.snapshots.task_done()
 
     async def websocket(self, session, source, url, subscriptions, auth=None, text_ping=False, headers=None):
         generation = 0
@@ -247,12 +245,13 @@ async def run(args):
     if args.references:
         from feeds.snapshot import SnapshotAssembler
         assembler = SnapshotAssembler(json.loads(Path(args.references).read_text()))
-    collector = Collector(assembler=assembler)
+    collector = Collector(assembler=assembler, evidence='SYNTHETIC_FIXTURE' if args.fixture else 'LIVE_OBSERVATION')
     writer = SegmentWriter(lake)
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGTERM, signal.SIGINT):
         loop.add_signal_handler(sig, collector.stop.set)
     consumer = asyncio.create_task(collector.drain(writer))
+    consumer.add_done_callback(lambda task: collector.stop.set() if not task.cancelled() and task.exception() else None)
     tasks = []
     try:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)) as session:
@@ -293,12 +292,16 @@ async def run(args):
             if args.zebra:
                 tasks.append(asyncio.create_task(collector.zebra(session, args.zebra_cookie)))
             if assembler:
-                tasks.append(asyncio.create_task(collector.scanner()))
+                scanner_task=asyncio.create_task(collector.scanner())
+                scanner_task.add_done_callback(lambda task: collector.stop.set() if not task.cancelled() and task.exception() else None)
+                tasks.append(scanner_task)
             if args.fixture:
                 for line in Path(args.fixture).read_text().splitlines():
                     event = json.loads(line)
                     collector.emit(event["source"], event["kind"], event["payload"])
                     await asyncio.sleep(0)
+                if assembler:
+                    await asyncio.wait_for(collector.snapshots.join(),3)
                 collector.stop.set()
             else:
                 try:
@@ -309,11 +312,13 @@ async def run(args):
         collector.stop.set()
         for task in tasks:
             task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
+        terminal = await asyncio.gather(*tasks, return_exceptions=True)
         await consumer
         receipt = await asyncio.to_thread(writer.close)
         receipt["dropped"] = collector.dropped
         print(json.dumps(receipt, sort_keys=True))
+        failures=[x for x in terminal if isinstance(x,Exception)]
+        if failures:raise RuntimeError('collector subtask failed; see local receipt') from failures[0]
 
 
 def main():

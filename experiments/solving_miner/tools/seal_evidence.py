@@ -41,6 +41,7 @@ def main():
     artifacts={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'results').glob('*.json') if p.name!='evidence_seal.json'}
     q=ROOT/'results/qualification'
     artifacts.update({str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in q.glob('*.json')})
+    artifacts.update({str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'results/nightly').rglob('*.json')})
     anchored_append(chain,'solving-miner-r4',{'kind':'qualification_seal','artifacts':artifacts},private/'evidence_head.json')
     ok,count,head=chain.verify_all()
     atomic_json(ROOT/'results/evidence_seal.json',{'verified':ok,'events':count,'head':head,'artifacts':artifacts,
