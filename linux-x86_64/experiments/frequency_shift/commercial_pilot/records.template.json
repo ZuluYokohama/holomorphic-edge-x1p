@@ -1,0 +1,12 @@
+{
+  "ref": {"path": "", "sha256": ""},
+  "protocol": {"kind": "protocol", "evidence_kind": "template", "frozen_at": null, "deployment_scope": "", "technical_criterion": null, "original_checker": null, "quality_contract": null, "batch_deadline_ms": null},
+  "roster": {"kind": "roster", "freeze_log": null, "protocol_sha256": "", "evidence_kind": "template", "frozen_at": null, "window_start": null, "window_end": null, "batches": [{"batch_id": "", "order": ["incumbent", "candidate"], "jobs": [{"job": "", "input_sha256": ""}]}]},
+  "manifest_batch": {"batch_id": "", "incumbent": null, "candidate": null},
+  "batch_receipt": {"kind": "batch_receipt", "evidence_kind": "template", "arm": "", "batch_id": "", "quality_sha256": "", "checker_sha256": "", "started_at": null, "makespan_ms": null, "original_checker_log": null, "analyst_observation_log": null},
+  "checker_log": {"kind": "checker_log", "evidence_kind": "template", "batch_id": "", "arm": "", "checker_sha256": "", "quality_sha256": "", "original_export": null, "outcomes": [{"job": "", "input_sha256": "", "status": "", "checked_plan_sha256": ""}]},
+  "analyst_observation": {"kind": "analyst_observation", "evidence_kind": "template", "batch_id": "", "arm": "", "original_export": null, "blocked_intervals_ms": []},
+  "volume": {"kind": "volume", "observed_workload_sha256": "", "evidence_kind": "template", "window_start": null, "window_end": null, "observed_batches": null, "observed_jobs": null, "volume_log": null},
+  "cost": {"kind": "cost", "protocol_sha256": "", "volume_sha256": "", "evidence_kind": "template", "currency": "", "window_start": null, "window_end": null, "deployment_cost_minor": null, "incremental_operating_cost_minor": null, "realized_savings_minor": null, "deployment_log": null, "operating_cost_log": null, "realized_savings_log": null},
+  "acceptance": {"kind": "acceptance", "evidence_kind": "template", "decision": "", "decided_at": null, "protocol_sha256": "", "roster_sha256": "", "volume_sha256": "", "cost_sha256": "", "paired_receipts_sha256": "", "decision_log": null}
+}
