@@ -1,4 +1,4 @@
-# Home Wi-Fi Planner 0.1.3
+# Home Wi-Fi Planner 0.1.4
 
 A local GTK4 desktop application for choosing a 20 MHz channel on a 2.4 GHz home router. Launch it with Ubuntu’s system Python and PyGObject.
 
@@ -21,8 +21,8 @@ Choose **Export data (.json)…** for the same version 1 JSON schema as prior re
 ## Check a channel change
 
 1. At your usual Wi-Fi location, read local Wi-Fi or enter a manual survey. Identify the home radio and its current channel and select its supported 20 MHz channels. Choose **Before and after…**, then **Keep before survey**. Leave the app open.
-2. Check or change the channel in your router settings. From the same location, choose **Check after survey…** and take another reading from the same source. Select the home radio in the new survey. Both readings must use the same set of supported channels.
-3. Choose **Check after survey…**, confirm **Same router and location**, then **Compare surveys**. The local reader matches the home radio by BSSID in memory and requires observations newer than the before capture. NetworkManager can take time to refresh its cache. For manual surveys, the person entering the data identifies the router and observation ages.
+2. Check or change the channel in your router settings. From the same location, choose **Check after survey…**. For a local survey, choose **Read local cache again**. If the dialog says the neighbors were last seen at or before the first capture, wait for NetworkManager to refresh its cache and then use that button again. The comparison stays open. If using manual entry, choose **Enter after survey…**, record newly observed radios with their actual ages, select your home radio, and reopen **Check after survey…**.
+3. Confirm **Same router and location**, then choose **Compare surveys**. Both readings use the same source and set of supported channels. Local readings match the home radio by BSSID in memory and need a recent observation of the home radio and at least one neighbor after the first capture.
 4. Read the before and after channel scores, how the original channel scored in the newer survey, the age of the oldest included neighbor, and how many radios each reading covered. Variation in the observed neighbors can affect the score even if the router keeps its original channel. A throughput or latency assessment requires separate measurements.
 
 Save the comparison as readable text or JSON from its own window. Both exports contain aggregate measurements. The comparison JSON uses `home-wifi-planner/before-after/1`, with scores and signed changes in twentieths of a point. **Clear saved comparison** starts a new pair. Closing the application clears the readings held in memory.
@@ -34,9 +34,9 @@ Save the comparison as readable text or JSON from its own window. Both exports c
 ./test-on-private-display.sh
 ./test-on-private-display.sh dbus-run-session -- /usr/bin/python3 -B test_accessibility.py
 ./build-deb.sh
-dpkg-deb -I build/home-wifi-planner_0.1.3_all.deb
+dpkg-deb -I build/home-wifi-planner_0.1.4_all.deb
 staging=$(mktemp -d)
-dpkg-deb -x build/home-wifi-planner_0.1.3_all.deb "$staging"
+dpkg-deb -x build/home-wifi-planner_0.1.4_all.deb "$staging"
 "$staging/usr/bin/home-wifi-planner"
 ```
 
@@ -53,3 +53,5 @@ On a compact window, the comparison appears before the settings. The home and cu
 [Cycle 3 verification record](qa-cycle-3.json)
 
 [Cycle 4 verification record and synthetic before/after example](qa-cycle-4.json)
+
+[Cycle 5 verification record and local-cache retry preview](qa-cycle-5.json)

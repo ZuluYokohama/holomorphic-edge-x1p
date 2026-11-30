@@ -42,8 +42,31 @@ class ComparisonTests(unittest.TestCase):
         text=json.dumps(data)+comparison_text(data)
         for secret in (key,"Secret home","Secret neighbor","DE:AD","Hidden"):
             self.assertNotIn(secret,text)
-        with self.assertRaisesRegex(ValueError,"fresh"):
+        with self.assertRaisesRegex(ValueError,"cached neighbor readings.*NetworkManager to refresh"):
             take_after(before,live(120,90),self.channels,key,None,130,2)
+
+    def test_followup_freshness_and_manual_retry(self):
+        def local(times):
+            radios = [Radio("home", "Home", 6, 90, 510)]
+            radios += [Radio(str(i), "", 1, 40, seen) for i, seen in enumerate(times)]
+            return Survey("NetworkManager", tuple(radios))
+        baseline = Survey("NetworkManager", (Radio("home","Home",6,90,98),Radio("n","",1,40,97)))
+        before = take_before(baseline,self.channels,"home",None,100,1)
+        for times, expected in (([99], "first capture or earlier"), ([], "no neighboring 2.4 GHz"),
+                ([200,None,530,99], "1 older than five minutes, 2 with an unknown age")):
+            with self.subTest(times=times), self.assertRaisesRegex(ValueError,expected):
+                take_after(before,local(times),self.channels,"home",None,520,2)
+        result = take_after(before,local([99,200,None,511]),self.channels,"home",None,520,3)
+        self.assertEqual(result["after"]["counts"]["neighbors"],1)
+        self.assertEqual(result["after"]["earlier_cache_rows_excluded"],1)
+        self.assertEqual(result["after"]["counts"]["expired"],1)
+        self.assertEqual(result["after"]["counts"]["unknown_age"],1)
+
+        first = take_before(manual("6,90\n1,40",100),self.channels,"entry-1",None,100,1)
+        with self.assertRaisesRegex(ValueError,"entered neighbor readings.*Enter after survey"):
+            take_after(first,manual("6,90\n1,40,23",120),self.channels,"entry-1",None,120,2)
+        updated = take_after(first,manual("6,90\n1,40,3",125),self.channels,"entry-1",None,125,3)
+        self.assertEqual(updated["after"]["oldest_neighbor_age_seconds"],3)
 
     def test_ineligible_sources_widths_channels_and_unchanged_result(self):
         with self.assertRaisesRegex(ValueError,"manual survey"):

@@ -30,6 +30,75 @@ def settle(milliseconds=450):
 
 
 class NativePlannerCheck(TestCase):
+    def test_cached_neighbor_retry_in_place(self):
+        app = Application()
+        app.set_application_id("org.missionlab.HomeWifiPlanner.RetryTest")
+        app.set_flags(Gio.ApplicationFlags.NON_UNIQUE)
+        app.register(None)
+        app.activate()
+        win = app.get_active_window()
+        self.addCleanup(app.quit)
+        self.addCleanup(win.close)
+        win.set_default_size(390, 640)
+        settle()
+
+        def snapshot(home_seen, neighbor_seen):
+            return Survey("NetworkManager", (Radio("home","Test router",6,95,home_seen),
+                                             Radio("neighbor","Test neighbor",6,60,neighbor_seen)))
+
+        def action(text, kind=Gtk.Button):
+            return next(w for w in children(win.history_window)
+                        if isinstance(w, kind) and w.get_label() == text)
+
+        def reread():
+            generation = win.generation
+            action("Read local cache again").emit("clicked")
+            for _ in range(30):
+                settle(40)
+                if win.generation > generation:
+                    return
+            self.fail("Timed out waiting for the local cache reader")
+
+        with patch("wifi_planner.clock", return_value=100) as timer, patch("wifi_planner.load_survey",
+                side_effect=(snapshot(110,95), snapshot(120,119))) as reader:
+            win.set_survey(snapshot(98,95))
+            win.home.set_selected(2)
+            for ch in (1,6,11):
+                win.allowed[ch].set_active(True)
+            win.history_button.emit("clicked")
+            action("Keep before survey").emit("clicked")
+            baseline, dialog = win.before, win.history_window
+            timer.return_value = 111
+            reread()
+            self.assertIs(win.before, baseline)
+            self.assertIs(win.history_window, dialog)
+            self.assertIsNone(win.paired)
+            self.assertFalse(action("Compare surveys").get_sensitive())
+            messages = [w.get_text() for w in children(dialog) if isinstance(w, Gtk.Label)]
+            self.assertTrue(any("All cached neighbor readings" in message for message in messages))
+            retry = action("Read local cache again")
+            self.assertTrue(retry.get_sensitive())
+            self.assertLessEqual(dialog.get_width(), 390)
+            _, bounds = retry.compute_bounds(dialog)
+            self.assertLessEqual(bounds.get_y() + bounds.get_height(), dialog.get_height())
+            preview = os.environ.get("WIFI_PLANNER_RETRY_PREVIEW")
+            if preview:
+                from PIL import ImageGrab
+                geom = subprocess.check_output(["xwininfo", "-name", "Before and after"],text=True)
+                x,y,w,h = [int(re.search(key+r":\s+(-?\d+)",geom).group(1)) for key in
+                           ("Absolute upper-left X","Absolute upper-left Y","Width","Height")]
+                ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).crop((x,y,x+w,y+h)).save(preview)
+            timer.return_value = 125
+            reread()
+            self.assertEqual(reader.call_count, 2)
+            self.assertIs(win.history_window, dialog)
+            action("Same router and location", Gtk.CheckButton).set_active(True)
+            action("Compare surveys").emit("clicked")
+            self.assertEqual(win.paired["after"]["oldest_neighbor_age_seconds"], 6)
+            self.assertEqual(win.paired["after"]["counts"]["neighbors"], 1)
+            self.assertIs(win.before, baseline)
+            dialog.response(Gtk.ResponseType.CLOSE)
+
     def test_compact_width_and_unknown_neighbor_width(self):
         self.assertTrue(Gtk.init_check(), "A private graphics display is required")
         app = Application()

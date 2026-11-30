@@ -15,6 +15,12 @@ class Before:
     home_key: str | None
 
 
+def retry_hint(source):
+    if source == "NetworkManager":
+        return "Wait for NetworkManager to refresh, then choose Read local cache again."
+    return "Choose Enter after survey… and enter newly observed radios with their actual ages."
+
+
 def point(survey, allowed, own_key, current, now, since=None):
     if survey.source == "example":
         raise ValueError("Read local Wi-Fi or enter a manual survey to compare your own router.")
@@ -23,8 +29,11 @@ def point(survey, allowed, own_key, current, now, since=None):
     own = next((r for r in survey.radios if r.key == own_key), None)
     if own and own.width not in (None, 20):
         raise ValueError("The home radio reports a width other than 20 MHz. This comparison requires 20 MHz.")
-    if since is not None and own and (own.seen is None or own.seen <= since):
-        raise ValueError("The home observation predates the before capture. Read a newer survey.")
+    if since is not None and own:
+        if own.seen is None or own.seen > now:
+            raise ValueError("The home reading has an unknown age. " + retry_hint(survey.source))
+        if own.seen <= since:
+            raise ValueError("The home reading predates or matches the first capture. " + retry_hint(survey.source))
     reused = 0
     if since is not None:
         usable = tuple(r for r in survey.radios if r.seen is None or r.seen > since)
@@ -33,6 +42,23 @@ def point(survey, allowed, own_key, current, now, since=None):
     if own_key and not own:
         raise ValueError("Select the home radio in the current survey.")
     report = compare(survey, allowed, own_key, current, now)
+    if since is not None and report["status"] in ("no_neighbors", "no_observations"):
+        counts = report["counts"]
+        reasons = []
+        if counts["expired"]:
+            reasons.append(f"{counts['expired']} older than five minutes")
+        if counts["unknown_age"]:
+            reasons.append(f"{counts['unknown_age']} with an unknown age")
+        if reasons:
+            reason = "No neighbor has a usable follow-up reading (" + ", ".join(reasons) + ")."
+        elif reused:
+            source = "cached" if survey.source == "NetworkManager" else "entered"
+            reason = f"All {source} neighbor readings are from the first capture or earlier."
+        else:
+            reason = "The follow-up contains no neighboring 2.4 GHz radios."
+        raise ValueError(reason + " " + retry_hint(survey.source))
+    if since is not None and report["status"] == "stale_home":
+        raise ValueError("The home reading is older than five minutes. " + retry_hint(survey.source))
     if report["status"] != "ranked":
         raise ValueError("A ranked survey with a fresh home channel and neighboring observations is needed. Review the channel comparison.")
     scores = {r["channel"]:r["score_twentieths"] for r in report["scores"]}
@@ -57,7 +83,8 @@ def take_after(before, survey, allowed, own_key, current, now, generation):
     if generation <= before.generation:
         raise ValueError("Take a second survey after the before capture.")
     if survey.source != before.point["source"]:
-        raise ValueError(f"Use the same source as before ({before.point['source']}).")
+        action = "Read local cache again" if before.point["source"] == "NetworkManager" else "Enter after survey…"
+        raise ValueError(f"Use the same source as before ({before.point['source']}). Choose {action}.")
     if before.home_key is not None and before.home_key != own_key:
         raise ValueError("Select the same home access point used in the before survey.")
     if sorted(set(allowed)) != before.point["allowed_channels"]:

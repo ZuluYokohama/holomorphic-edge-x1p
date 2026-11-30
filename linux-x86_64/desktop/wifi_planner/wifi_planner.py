@@ -339,7 +339,7 @@ class Planner(Gtk.ApplicationWindow):
         self.action_hint.set_text(hint)
         self.action_hint.set_visible(bool(hint))
 
-    def read_wifi(self, *_):
+    def read_wifi(self, *_, review_window=None):
         self.request += 1
         token = self.request
         self.read_button.set_sensitive(False)
@@ -353,6 +353,10 @@ class Planner(Gtk.ApplicationWindow):
             def done():
                 if self.request == token:
                     self.set_survey(survey, note)
+                    if review_window is not None and self.history_window is review_window:
+                        if self.before and self.own_key() is None and self.before.home_key in self.keys[2:]:
+                            self.home.set_selected(self.keys.index(self.before.home_key))
+                        self.render_history(note)
                 return False
             GLib.idle_add(done)
         threading.Thread(target=worker, daemon=True).start()
@@ -444,14 +448,19 @@ class Planner(Gtk.ApplicationWindow):
                 body.append(label(f"Before · channel {p['current_channel']}", "section-title"))
                 body.append(label(f"{points(p['current_score_twentieths'])} overlap points · recommended channel {p['recommended_channel']}"))
                 body.append(label("Take the next survey from the same location after checking or changing your router."))
-                caption = "Read after survey" if p["source"] == "NetworkManager" else "Enter after survey…"
-                def reread(_):
-                    self.history_window.response(Gtk.ResponseType.CLOSE)
+                caption = "Read local cache again" if p["source"] == "NetworkManager" else "Enter after survey…"
+                def reread(source_button):
                     if p["source"] == "NetworkManager":
-                        self.read_wifi()
+                        source_button.set_sensitive(False)
+                        capture_button.set_sensitive(False)
+                        if available:
+                            confirmed.set_sensitive(False)
+                        self.history_message.set_text("Reading the local Wi-Fi cache…")
+                        self.history_message.set_visible(True)
+                        self.read_wifi(review_window=self.history_window)
                     else:
+                        self.history_window.response(Gtk.ResponseType.CLOSE)
                         self.manual_dialog()
-                body.append(button(caption, reread))
             else:
                 body.append(label("Keep a before survey", "section-title"))
                 body.append(label("Capture the current channel and modeled overlap before changing your 2.4 GHz router. The before reading stays in this session."))
@@ -463,6 +472,8 @@ class Planner(Gtk.ApplicationWindow):
             except ValueError as exc:
                 available = False
                 body.append(label(str(exc), "footnote"))
+            if before:
+                body.append(button(caption, reread))
             def accept(_):
                 try:
                     record = capture()

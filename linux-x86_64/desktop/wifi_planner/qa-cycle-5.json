@@ -1,0 +1,21 @@
+{
+  "application": "Home Wi-Fi Planner",
+  "version": "0.1.4",
+  "host": "Ubuntu 26.04.1 LTS, x86_64, GTK 4.22.4",
+  "artifacts": {
+    "build/home-wifi-planner_0.1.4_all.deb": "47a344b641430d037dbc7556525f0db3a6f970534a0076c7438ab076b037c000",
+    "build/cached-retry-0.1.4.png": "a708fbc7c9adc60e922dae473336426da3383aea2cff95f895e12da513ec26af"
+  },
+  "checks": [
+    {"command": "/usr/bin/python3 -B -m unittest -v test_planner test_comparison", "tests_passed": 11, "coverage": "Earlier cached rows, stale, unknown and future ages, newly observed neighbors, missing neighbors, source matching, manual correction and successful next comparison."},
+    {"command": "./test-on-private-display.sh", "tests_passed": 5, "coverage": "Kept the 390 by 640 main window and its original comparison dialog open while two cache reads ran through the real asynchronous UI path. A fresh home reading with an unchanged neighbor kept Compare surveys disabled. A second result with a newer neighbor enabled confirmation and comparison using the saved baseline."},
+    {"command": "./test-on-private-display.sh dbus-run-session -- /usr/bin/python3 -B test_accessibility.py", "tests_passed": 1, "coverage": "External AT-SPI roles and keyboard navigation of the comparison dialog, channel controls and single-survey export actions."},
+    {"check": "Compact visual inspection", "result": "The 364 by 585 dialog displays the reason, the retry action and the disabled comparison control without scrolling. The preview uses generated observations."},
+    {"check": "Debian package", "result": "Two builds were byte-identical. The extracted desktop entry passed desktop-file-validate and its packaged launcher opened a 970 by 765 native window."},
+    {"check": "Export compatibility", "result": "Saved the same valid paired local-cache fixture and the same single fictional survey through model code from the extracted 0.1.3 and 0.1.4 packages. All four outputs compared byte for byte.", "paired_txt_sha256": "c0f7e5dab7757a70356ff54c773375e025361da8a425fe89d761ca94ac8409eb", "paired_json_sha256": "39357e5f66f8289cbc05f9004172d35bbffb538d8aa3d65237a065775ce3b244", "single_txt_sha256": "3ba4851a47140696132b2a66f766782fa5f0a5c0acb7f4a684d6555f08349304", "single_json_sha256": "3254abed92924d0738e0a573fd19fc29cc10ec68027dd84f44f69e0f1f18a895"}
+  ],
+  "limitations": [
+    "Native retry testing supplied deterministic NetworkManager-like observations to the cache adapter. Real radio refresh timing depends on the host, and no active scan or router change was performed.",
+    "This cycle verified the local retry workflow on one Ubuntu host. It did not measure actual network performance or consumer adoption."
+  ]
+}
