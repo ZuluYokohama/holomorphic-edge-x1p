@@ -1,0 +1,858 @@
+[
+  {
+    "trace_instance": "Rlfap-graph-02-f24",
+    "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120794",
+    "witness_search": [
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265431"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4260691"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4240246"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4268273"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f03",
+    "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120791",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4260694"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f05",
+    "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120793",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265435"
+  },
+  {
+    "trace_instance": "Rlfap-scen-09-w1-f03",
+    "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120808",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265436"
+  },
+  {
+    "trace_instance": "Rlfap-scen-05",
+    "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120819",
+    "witness_search": [
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265432"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4260692"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4240254"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4268274"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-06",
+    "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120826",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265433"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f01_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141182",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293501"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f02_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141177",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293457"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f03_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141178",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293466"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f04_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141183",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293511"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f05_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141185",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293521"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f06_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141184",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293512"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f07_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141180",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293476"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f08_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141187",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293539"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f09_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141179",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293467"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f10_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141181",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293485"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f11_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141176",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293440"
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f12_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141186",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293530"
+  },
+  {
+    "trace_instance": "Rlfap-graph-01-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141197",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304324"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292701"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293586"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4306995"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-02-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141207",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293626"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292705"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4306999"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304344"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-03-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141199",
+    "witness_search": [
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293594"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304077"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291907"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292721"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-04-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141196",
+    "witness_search": [
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304064"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291892"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293582"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292708"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-05-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141204",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293614"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304337"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293613"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304338"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-06-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141194",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293574"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291883"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304317"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293573"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-07-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141193",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292699"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4306993"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291878"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293570"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-08-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141210",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304349"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293636"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293638"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304350"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-09-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141203",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293610"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304335"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293608"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293609"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-10-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141212",
+    "witness_search": [
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291972"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304054"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4306992"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292698"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-11-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141209",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291958"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292715"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4307009"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304347"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-12-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141195",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291888"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293578"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292707"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4307001"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-13-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141198",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291903"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292720"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4307014"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304326"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-14-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141211",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293641"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304352"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4307016"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304351"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-01-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141190",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292717"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293558"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4307011"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293557"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-02-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141201",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292713"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293602"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304332"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293600"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-03-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141205",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293618"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304339"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293616"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304340"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-04-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141206",
+    "witness_search": [
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293622"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291946"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292702"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4306996"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-05-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141191",
+    "witness_search": [
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293562"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304059"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291867"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4306997"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-06-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141208",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291953"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293630"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291956"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293629"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-07-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141200",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291913"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293598"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304329"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293597"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-08-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141189",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293554"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304307"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304308"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292711"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-09-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141188",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291853"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293550"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292700"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4306994"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-10-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141202",
+    "witness_search": [
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291923"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292712"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4307006"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304068"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP18/results/bench.php?idev=92&idbench=141192",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293566"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293565"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293564"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304313"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f05_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=141185",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4389386"
+  },
+  {
+    "trace_instance": "Rlfap-graph-08-f10",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=120805",
+    "witness_search": [
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4386678"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4396739"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4407999"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4389459"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-10",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=120852",
+    "witness_search": [
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4386680"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4396703"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4407963"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4389423"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-11-f04",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=120792",
+    "witness_search": [],
+    "reported_unsat": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4387608"
+  },
+  {
+    "trace_instance": "Rlfap-scen-01",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=120825",
+    "witness_search": [
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4386679"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4396665"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4407925"
+      },
+      {
+        "result": "SAT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4389385"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-05-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=141204",
+    "witness_search": [
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4390991"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4408431"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4397171"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4389891"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-08-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=141210",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4391048"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4404808"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4400008"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4407208"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-graph-10-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=141212",
+    "witness_search": [
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4397067"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4408327"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4389787"
+      },
+      {
+        "result": "OPT",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4390887"
+      }
+    ]
+  },
+  {
+    "trace_instance": "Rlfap-scen-09-opt_c18",
+    "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=141188",
+    "witness_search": [
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4407200"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4404800"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4406300"
+      },
+      {
+        "result": "SAT (TO)",
+        "url": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4400000"
+      }
+    ]
+  }
+]

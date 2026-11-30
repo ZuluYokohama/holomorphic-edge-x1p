@@ -1,0 +1,965 @@
+{
+  "archive_sha256": "2d8851aa35f4797ec7053b2bf8fd269e7890911238c33f55baa037adc1a464d9",
+  "cases": {
+    "Rlfap-graph-01": {
+      "family": "GRAPH-01+05",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 1034
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 200,
+      "witness": {
+        "certificate_sha256": "f1971d13f7c1548afbd405bb087b5d2b2885820a81562e3e61d6c3608fd3be5f",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304324",
+        "trace_instance": "Rlfap-graph-01-opt_c18"
+      },
+      "xml_sha256": "8811822bc3102fc9fa35b0c49c27ccedf656a2cf6aaa36af21cce2e38c2f638c"
+    },
+    "Rlfap-graph-02": {
+      "family": "GRAPH-02",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2045
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 400,
+      "witness": {
+        "certificate_sha256": "8c78b13a3989fbc163359ed304bd3e757f04d34653aa9cf7030c5e3bfab2cbb2",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265431",
+        "trace_instance": "Rlfap-graph-02-f24"
+      },
+      "xml_sha256": "a437df877538a1fce15bd072b9e9fb343e0b29f0629f0ace60bdc1a83f4f7948"
+    },
+    "Rlfap-graph-02-f24": {
+      "family": "GRAPH-02",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2045
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 400,
+      "witness": {
+        "certificate_sha256": "8c78b13a3989fbc163359ed304bd3e757f04d34653aa9cf7030c5e3bfab2cbb2",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265431",
+        "trace_instance": "Rlfap-graph-02-f24"
+      },
+      "xml_sha256": "cfe7036cce5a660428e3a15ed3bc441e7a578463c8ea494ee3c43c0b60eaa4bf"
+    },
+    "Rlfap-graph-02-f25": {
+      "family": "GRAPH-02",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2045
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 400,
+      "xml_sha256": "a07bba5c0d4198e881d309cbcd6730bc6e1c5457b5167d6e0185438d6f2480b1"
+    },
+    "Rlfap-graph-03": {
+      "family": "GRAPH-03",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 1034
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 200,
+      "witness": {
+        "certificate_sha256": "aba457ac4bfbd38b78410496f2e65fbc8005637179cdcaee584e6214f806afa4",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293594",
+        "trace_instance": "Rlfap-graph-03-opt_c18"
+      },
+      "xml_sha256": "f93f34a2169213991cfd0f02c54468b768d309b0a0f0d32698f1aa2d43844674"
+    },
+    "Rlfap-graph-04": {
+      "family": "GRAPH-04",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2044
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 400,
+      "witness": {
+        "certificate_sha256": "80bf3d73ec23e9f38c7dab370f28bfc80cf3e7bb7176c9daf56bdff1eab99304",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304064",
+        "trace_instance": "Rlfap-graph-04-opt_c18"
+      },
+      "xml_sha256": "fadcf077f16ae660f99b0582eb18e6d4d7c675e38cd0f014072980a2ab2ce26c"
+    },
+    "Rlfap-graph-05": {
+      "family": "GRAPH-01+05",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 1034
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 200,
+      "xml_sha256": "404c806b15247dea30668780ec3b97022ac95cbfeeb552c8f63bcc00226a0fc2"
+    },
+    "Rlfap-graph-06": {
+      "family": "GRAPH-06+07",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 1970
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 400,
+      "xml_sha256": "4f9912ccc1a86e8c8b711ab962b7c394a832f787ad6a4ae4c1dde15d094f8c6e"
+    },
+    "Rlfap-graph-07": {
+      "family": "GRAPH-06+07",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 1970
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 400,
+      "xml_sha256": "43749f339497eedf829a5008bddc04ecaefd0ad8a4d68a5f6b1761fc275ac096"
+    },
+    "Rlfap-graph-08": {
+      "family": "GRAPH-08+11",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3417
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 680,
+      "witness": {
+        "certificate_sha256": "214603bc2873ea6ff8d0b0e78045d6a407121af49df231408432b83e2e0929da",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4304349",
+        "trace_instance": "Rlfap-graph-08-opt_c18"
+      },
+      "xml_sha256": "2f722683737b37762f09559bd5f2ce7ddea0589abd11dd66cec1ea8abb85ce5d"
+    },
+    "Rlfap-graph-08-f10": {
+      "family": "GRAPH-08+11",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3417
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 680,
+      "witness": {
+        "certificate_sha256": "63e1dc7cd0f0ca89072d68877d3d5a74e2b36eef22ce4cec712469b83e0c1865",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4386678",
+        "trace_instance": "Rlfap-graph-08-f10"
+      },
+      "xml_sha256": "511b7a02af4e158ee282c22fb486a5c48f9a0586cd5a83dae62445020c1da1b1"
+    },
+    "Rlfap-graph-08-f11": {
+      "family": "GRAPH-08+11",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3417
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "4a222295345e4b172d9a632382ac1ae968f207e5a6aa2185041c753d25df053a"
+    },
+    "Rlfap-graph-09": {
+      "family": "GRAPH-09",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 4788
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 916,
+      "witness": {
+        "certificate_sha256": "4a90217fe6180fd7b342189bfcb51b8e3ac43be2da24a1f877100e1206108417",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293610",
+        "trace_instance": "Rlfap-graph-09-opt_c18"
+      },
+      "xml_sha256": "529cecea171dec192f77421620add8a8365d94d64d62c1ed8548271d2fa3fe42"
+    },
+    "Rlfap-graph-09-f09": {
+      "family": "GRAPH-09",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 4788
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 916,
+      "xml_sha256": "1d3411e04ea4249462c2ff70125fe7bc4cc3d6d42c18bea3165b9c4b81fc4b79"
+    },
+    "Rlfap-graph-09-f10": {
+      "family": "GRAPH-09",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 4788
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 916,
+      "xml_sha256": "0944f8bd86894e73f46fcf7a98e5f897ed0c58139183d983a4e42b1c9f3955d5"
+    },
+    "Rlfap-graph-10": {
+      "family": "GRAPH-10",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3567
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 680,
+      "witness": {
+        "certificate_sha256": "3b26ad7f1472bcd593dbee363a8a2613dd7cb4e91eb0eaa64f2ebf4a3ddb02cc",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4386680",
+        "trace_instance": "Rlfap-graph-10"
+      },
+      "xml_sha256": "842951e5fa005ba4158fc403583a3460c3ded96eed49bdcee371ed8056925c51"
+    },
+    "Rlfap-graph-11": {
+      "family": "GRAPH-08+11",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3417
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "4f75722a8fc1612d315b5c42ce3ab2801ee3fd67b2378f0f6550329815c81016"
+    },
+    "Rlfap-graph-12": {
+      "family": "GRAPH-12",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3677
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "033eebebcd95e36325a97b5b1a65570d39308a5bb536b9e70f2782698d3ea128"
+    },
+    "Rlfap-graph-12-w0": {
+      "family": "GRAPH-12",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 680,
+      "witness": {
+        "certificate_sha256": "7ddb716901c60863ea67fa72b6d9b1684fec6323e5f2b7d2f88d5d10814e2670",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291888",
+        "trace_instance": "Rlfap-graph-12-opt_c18"
+      },
+      "xml_sha256": "92bf935af44d0d83de88764f74012877a94a271cb61d09834da6f277042cdfe5"
+    },
+    "Rlfap-graph-12-w1": {
+      "family": "GRAPH-12",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 808
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "64ddcbb519e76c909e9960c8a2a527ee16745cf467a94530bbfe0611c8e75388"
+    },
+    "Rlfap-graph-13": {
+      "family": "GRAPH-13",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 4815
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 916,
+      "xml_sha256": "f100a8bee2ed9a79110250845cef886e82f2fe034113b4f55be001909752bea3"
+    },
+    "Rlfap-graph-13-w0": {
+      "family": "GRAPH-13",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 916,
+      "witness": {
+        "certificate_sha256": "8cda67769ab87cff428d3d479ae7bd3dc532cbaa8bc5f88bc58faae70b3761de",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4291903",
+        "trace_instance": "Rlfap-graph-13-opt_c18"
+      },
+      "xml_sha256": "fe2dd88c1b551b5cb6d74424f8027d70fbe3c1d81e637556ad31684a8748c8d7"
+    },
+    "Rlfap-graph-13-w1": {
+      "family": "GRAPH-13",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 1021
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 916,
+      "xml_sha256": "994de7178663a19100d75464168c89a453a8aec4e0cfa335fc921fecdf0ae5d9"
+    },
+    "Rlfap-graph-14": {
+      "family": "GRAPH-14",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 4180
+      },
+      "split": "confirmation",
+      "status": "witnessed",
+      "variables": 916,
+      "witness": {
+        "certificate_sha256": "5a6eb91a38ed9e715f2128f1f3d95f320fdf7d342331d3f2e9359f7879afc464",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293641",
+        "trace_instance": "Rlfap-graph-14-opt_c18"
+      },
+      "xml_sha256": "2510d30d6fe49050c56eb113aac2bc04735de3af073de029f1bf2d7623e5ed2c"
+    },
+    "Rlfap-graph-14-f27": {
+      "family": "GRAPH-14",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 4180
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 916,
+      "xml_sha256": "fadc886f4eb13bef9497820ece0a943910354f6c73c329bc49d9d47d6632a270"
+    },
+    "Rlfap-graph-14-f28": {
+      "family": "GRAPH-14",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 4180
+      },
+      "split": "confirmation",
+      "status": "unlabelled",
+      "variables": 916,
+      "xml_sha256": "ddd756b81e194843d0ce8e97fe4aa922ae5af005a53342dac450def05b932458"
+    },
+    "Rlfap-scen-01": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 5090
+      },
+      "split": "development",
+      "status": "witnessed",
+      "variables": 916,
+      "witness": {
+        "certificate_sha256": "98bcc89afaec8219b78468d106808f6e40b346e311ad7d70fffde05b326db2f8",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4386679",
+        "trace_instance": "Rlfap-scen-01"
+      },
+      "xml_sha256": "047917a16c5fa152153ad81c76a0a7112926620093b613acd1809030b378cae4"
+    },
+    "Rlfap-scen-01-f08": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 5090
+      },
+      "split": "development",
+      "status": "witnessed",
+      "variables": 916,
+      "witness": {
+        "certificate_sha256": "c644bc669071f58c9495879a2a3e8a8724314fd4d2a78d25963753148c86ba78",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293558",
+        "trace_instance": "Rlfap-scen-01-opt_c18"
+      },
+      "xml_sha256": "ff1fa41bca96c0a4bb87f75b060c69923555c7d5f49f246d7ebda3d353d36d85"
+    },
+    "Rlfap-scen-01-f09": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 5090
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 916,
+      "xml_sha256": "0ef8ab5b98c66371f0cf09ff0a0a6fdb8e903d484a2edaad7e56673c7d3a6b99"
+    },
+    "Rlfap-scen-02": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 1135
+      },
+      "split": "development",
+      "status": "witnessed",
+      "variables": 200,
+      "witness": {
+        "certificate_sha256": "b7b4afe56742244da4b2500c9b7fc1583e01b670c05ec87318966f86f239ffb0",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4292713",
+        "trace_instance": "Rlfap-scen-02-opt_c18"
+      },
+      "xml_sha256": "f74c6a908ea0061e7fa4f702d92f67c904928a739e81b88fa2b993af4dd79944"
+    },
+    "Rlfap-scen-02-f24": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 1135
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 200,
+      "xml_sha256": "8d325ccd82007ce240db56365a7e48a0d3d6fbf4d7ec9ca34c012dc1ee2718d4"
+    },
+    "Rlfap-scen-02-f25": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 1135
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 200,
+      "xml_sha256": "4c5c6b9bc61eb26d27180a94c1e730d0246da5999476519e3d9b63bbf344429b"
+    },
+    "Rlfap-scen-03": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2560
+      },
+      "split": "development",
+      "status": "witnessed",
+      "variables": 400,
+      "witness": {
+        "certificate_sha256": "7d6bb8e1886865630a3004c3117727a44fa9f1723beb3f40751adc4d98aa7b1c",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293618",
+        "trace_instance": "Rlfap-scen-03-opt_c18"
+      },
+      "xml_sha256": "380cd4c946a8ae8bc65bc9b4fbcb47e69bff516474975b94f6faec2d60a04961"
+    },
+    "Rlfap-scen-03-f10": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2560
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 400,
+      "xml_sha256": "2a6c89103fb08198066014b4e7ad9f9a58019a20cf0e8eff3fcca2aeebad5dfc"
+    },
+    "Rlfap-scen-03-f11": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2560
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 400,
+      "xml_sha256": "7f285dbb8c70eff425b49634f98a709f8e8c54bdc2b8a9b3b17c460159eab275"
+    },
+    "Rlfap-scen-04": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3627
+      },
+      "split": "development",
+      "status": "witnessed",
+      "variables": 680,
+      "witness": {
+        "certificate_sha256": "670e8c298438d54102ea1cb247d114de4dd6d3dc2c5d7979dca6f28cff7ef3eb",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293622",
+        "trace_instance": "Rlfap-scen-04-opt_c18"
+      },
+      "xml_sha256": "17cd31141168be62f4741bd9b5e115c897abbab4bffc25e05e37bdba28ef8184"
+    },
+    "Rlfap-scen-05": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2398
+      },
+      "split": "development",
+      "status": "witnessed",
+      "variables": 400,
+      "witness": {
+        "certificate_sha256": "fc2acdbbb0d0bffa3c9aed687c2d920b049cb163300e5d86c99eeed4219e9e41",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265432",
+        "trace_instance": "Rlfap-scen-05"
+      },
+      "xml_sha256": "91c84202311cc6b6452e26816113ee1b3eb997759735a67b29d0c304e7c18b76"
+    },
+    "Rlfap-scen-06": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 1222
+      },
+      "split": "development",
+      "status": "published_unsat",
+      "unsat": {
+        "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120826",
+        "example_trace": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265433"
+      },
+      "variables": 200,
+      "xml_sha256": "22e1f87289ab4d5dae209413e2735d71fd7cd637f2242b781728843d5a83e768"
+    },
+    "Rlfap-scen-06-w1": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 219
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 200,
+      "xml_sha256": "cbaa54621c72e1e4cdea8fbda6bca12c7384c1a6b7f2ecd1324ed32e938ff319"
+    },
+    "Rlfap-scen-06-w1-f02": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 219
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 200,
+      "xml_sha256": "7c6efdb2c2644f7b0a15d5db318e9f4dd1aef1eac524a7d8201b8ec121a652ac"
+    },
+    "Rlfap-scen-06-w2": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 100,
+        "gt": 548
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 200,
+      "xml_sha256": "3f56e494f20409d4aebb052d456f190bdac576091159d06d0e53a4e0c447a0fb"
+    },
+    "Rlfap-scen-07": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 2665
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 400,
+      "xml_sha256": "a0308b54996df5bc92a49b96bfb9b0516586f24a10f36ffd37bad33471c97195"
+    },
+    "Rlfap-scen-07-w1-f04": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 460
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 400,
+      "xml_sha256": "e0cc27ddff0717743c876060fa2e951f478bc96ca6c4c5c4cffdc681bc982b8a"
+    },
+    "Rlfap-scen-07-w1-f05": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 200,
+        "gt": 460
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 400,
+      "xml_sha256": "a2e2a6604595d0a00a5950902c0018ed114b327b689078c04f639cd1ce2c4d5a"
+    },
+    "Rlfap-scen-08": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 458,
+        "gt": 5286
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 916,
+      "xml_sha256": "053aa484ecd314d06ba812f23603b77f228219283c8416091e2d51caef54d971"
+    },
+    "Rlfap-scen-09": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "a9ddeca98367b8ddc2ebad55430ec4d95516a31b1cc0ac82070f521e69785757"
+    },
+    "Rlfap-scen-09-w1-f03": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 798
+      },
+      "split": "development",
+      "status": "published_unsat",
+      "unsat": {
+        "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120808",
+        "example_trace": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265436"
+      },
+      "variables": 680,
+      "xml_sha256": "cb338a98ce76e5d878b276d932a667022eb2a96257579b1150b4b91773b9a063"
+    },
+    "Rlfap-scen-11": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "witnessed",
+      "variables": 680,
+      "witness": {
+        "certificate_sha256": "a8ced5637ad5fe1a2d36f568bb204f1dabc3beb4123d7836f7a498f07d047ce8",
+        "instantiation": 0,
+        "trace": "https://www.cril.univ-artois.fr/XCSP18/results/trace.php?idev=92&idjob=4293566",
+        "trace_instance": "Rlfap-scen-11-opt_c18"
+      },
+      "xml_sha256": "5141a02e8d589a0794745e0414259a326809be27a8c21544deb4c1dd2cc3410c"
+    },
+    "Rlfap-scen-11-f01": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "469167dbad651b28d20044bae89e3a7c9bb36b145bbc07662e554919b221e9f8"
+    },
+    "Rlfap-scen-11-f02": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "f4eabcfae5d2c0cf93c3de5ab337190bd514b9286219371285982a8895900fd0"
+    },
+    "Rlfap-scen-11-f03": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "published_unsat",
+      "unsat": {
+        "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120791",
+        "example_trace": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4260694"
+      },
+      "variables": 680,
+      "xml_sha256": "c1f4a4556206f82f730a00dd042f4877c0d9a04110ce20426c4efa200ab91d39"
+    },
+    "Rlfap-scen-11-f04": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "published_unsat",
+      "unsat": {
+        "benchmark_page": "https://www.cril.univ-artois.fr/XCSP19/results/bench.php?idev=99&idbench=120792",
+        "example_trace": "https://www.cril.univ-artois.fr/XCSP19/results/trace.php?idev=99&idjob=4387608"
+      },
+      "variables": 680,
+      "xml_sha256": "99ab967e3b2f203833b71a8b58db8e81216ae232a3a4c067d97bc98d107f5619"
+    },
+    "Rlfap-scen-11-f05": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "published_unsat",
+      "unsat": {
+        "benchmark_page": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/bench.php?idev=88&idbench=120793",
+        "example_trace": "https://www.cril.univ-artois.fr/CompetitionXCSP17/results/trace.php?idev=88&idjob=4265435"
+      },
+      "variables": 680,
+      "xml_sha256": "bf8c560661d5c6b70ced5747bd1dbaf209d324bf09488ff7733a312776eaafdb"
+    },
+    "Rlfap-scen-11-f06": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "c70a20f2d96928ff167145d844fdf6a583a6c50eecb2d4bc2af5fe34eb8bcb42"
+    },
+    "Rlfap-scen-11-f07": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "aff3a21f3f7c3653bd9247fcf279000adfa9579ec7d325c835e1d8d18a07df3e"
+    },
+    "Rlfap-scen-11-f08": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "338fc506a167a103b5f5ff0d585d1a1d45e0043305799bcfcade2d11b8465d1f"
+    },
+    "Rlfap-scen-11-f09": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "6426c6c0e89f61eaf58e40a8e432ebb1dcc9d201d91d7b575fe6a9623229aa2f"
+    },
+    "Rlfap-scen-11-f10": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "a9a261af9cfbb0a1cfdcb4e690ab9f97a154fa5f36d99ab82b79a8b285d1bea2"
+    },
+    "Rlfap-scen-11-f11": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "c7f64eb5dbfe862b1d64f196f14418d4c3911c76ef10cd6b167e57c8fe73e609"
+    },
+    "Rlfap-scen-11-f12": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 340,
+        "gt": 3763
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 680,
+      "xml_sha256": "4b0808c256f4bcc34d2d8bdd0d91a78a0117b8cba32437942940f6a314ee64d6"
+    },
+    "Rlfap-scen06-sub-00": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 16,
+        "gt": 207
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 32,
+      "xml_sha256": "9a5d531557dc84b0e7fc69abceee156548a144bbbb11e348ca994db933cd2220"
+    },
+    "Rlfap-scen06-sub-01": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 14,
+        "gt": 300
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 28,
+      "xml_sha256": "c3400a1824ffdf75cb7c37fd7d9712bdefda9c191876a83b279122e0540e8520"
+    },
+    "Rlfap-scen06-sub-02": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 16,
+        "gt": 353
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 32,
+      "xml_sha256": "c8167f982611aa14e76c6ccc2e78f9cf340b998a7c3d04574accb8c731110651"
+    },
+    "Rlfap-scen06-sub-03": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 18,
+        "gt": 421
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 36,
+      "xml_sha256": "d292319753f52aa11a30d23da34162260ed42e224753435f6169ab5265dff4d9"
+    },
+    "Rlfap-scen06-sub-04": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 22,
+        "gt": 477
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 44,
+      "xml_sha256": "ed9b9f88c421e6dec3b533fcd4ec0177426d87b4394cc318d3a72635a6d711e3"
+    },
+    "Rlfap-scen07-sub-01": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 14,
+        "gt": 300
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 28,
+      "xml_sha256": "08fdc08c0bc61d5c00f83608fe890c00461c72b96d7871c6e7fa6aaf7c55e0d9"
+    },
+    "Rlfap-scen07-sub-02": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 16,
+        "gt": 353
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 32,
+      "xml_sha256": "062779998d577fc08eb0457c224ea690f0f1f53a4cf700fcdd0fc1ab813df006"
+    },
+    "Rlfap-scen07-sub-03": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 18,
+        "gt": 421
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 36,
+      "xml_sha256": "3df82b211b1c4936cf740d93829bf2a59b0a3f0e06c474006bb0d82d6c65ca6d"
+    },
+    "Rlfap-scen07-sub-04": {
+      "family": "CELAR",
+      "fixed_domains": 0,
+      "rules": {
+        "eq": 22,
+        "gt": 477
+      },
+      "split": "development",
+      "status": "unlabelled",
+      "variables": 44,
+      "xml_sha256": "6ba972174d7dfdac6142cf889d1507825b65e5ef1396418b9520e54bdd1cf237"
+    }
+  }
+}
