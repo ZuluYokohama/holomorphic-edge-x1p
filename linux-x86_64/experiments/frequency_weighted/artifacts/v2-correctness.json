@@ -1,0 +1,38 @@
+{
+  "compiler": "GCC 15.2.0 (Ubuntu 15.2.0-16ubuntu1), Linux x86_64",
+  "source_sha256": {
+    "solver.c": "b0ad5f6d8c89064f43b1fb05a33a9a572df8d9d1779c4bba885f1a07a722b94f",
+    "engine.py": "5ed5065594517afc5b054d177018b5afc889cf0a6409706272c0516018c1d136",
+    "test_engine.py": "0999a1cf5ebcb235ba9391dbc4d189773037c6721084b8e471fbb2f85358f3f1",
+    "development_probe.py": "fec9507548d91e883749762dbcf6c133a23c6e2b568b3f90ed2d3f860f06c642"
+  },
+  "unit_tests": {
+    "module": "experiments.frequency_weighted.test_engine",
+    "optimized": {"passed": 7, "flags": "-std=c11 -O3 -Wall -Wextra -Werror -fPIC -shared"},
+    "sanitized": {"passed": 7, "flags": "-std=c11 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -Wall -Wextra -Werror -fPIC -shared", "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1:quarantine_size_mb=8", "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"}
+  },
+  "exhaustive_checks": [
+    {"cases": 450, "assignments": 31591, "thresholds": 1683, "feasible": 524, "infeasible": 1159},
+    {"cases": 180, "assignments": 18746, "thresholds": 518, "feasible": 173, "infeasible": 345}
+  ],
+  "targeted_ablation": {
+    "case": "test_shared_fixed_neighbors_supply_root_bound",
+    "v1_source": "v1-weighted-kernel.tar.gz",
+    "v2_source": "v2-weighted-probe-source.tar.gz",
+    "rows": [
+      {"budget": 7, "version": 1, "status": "INFEASIBLE", "decisions": 2},
+      {"budget": 7, "version": 2, "status": "INFEASIBLE", "decisions": 0},
+      {"budget": 8, "version": 1, "status": "FEASIBLE", "decisions": 2, "plan": [-65, -63, -65, -63]},
+      {"budget": 8, "version": 2, "status": "FEASIBLE", "decisions": 2, "plan": [-65, -63, -65, -63]}
+    ]
+  },
+  "development_payload_comparison": {
+    "probe": "development-probe-v2.json",
+    "verified_on_time": {"v1": 0, "v2": 0, "cases_per_version": 4},
+    "cross_check": "All four canonical normalized payload lengths and SHA-256 digests matched the weighted arm in both archived Siemens service passes.",
+    "earlier_service_pass_sha256": [
+      "fd4d09e80b59baa6be2a021ea21c5c72de293770f08ee8ad1dbf6025c1e292eb",
+      "d756992e122fec3c303bd31781c80234bdb77df784c2c8080a6c07653b05eacb"
+    ]
+  }
+}

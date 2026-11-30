@@ -1,0 +1,137 @@
+{
+  "binary_sha256": "79e503c40d54a10ee55c744f4e9528afd3acaef75d69497ef6f2fa846f6e0548",
+  "comparison": {
+    "basis": "Four identical development cases and 10-second budgets, one sequential diagnostic observation per binary. Decision counts and arc revisions describe different searches.",
+    "v1": {
+      "commit": "810cf4d5c63be3d062723555d0b8bd2c4797577b",
+      "denominator": 4,
+      "unknown": 4,
+      "verified_on_time": 0
+    },
+    "v2": {
+      "denominator": 4,
+      "unknown": 4,
+      "verified_on_time": 0
+    }
+  },
+  "rows": [
+    {
+      "budget_ns": 10000000000,
+      "filtered_scale": 100000000,
+      "id": "SIEMENS1",
+      "metrics": {
+        "arc_revisions": 121060160,
+        "arena_limit_bytes": 65962956,
+        "arena_used_bytes": 3250336,
+        "budget_prunes": 19865440,
+        "decisions": 1273328,
+        "ffi_buffer_bytes": 1145908,
+        "fixed_pair_checks": 63579554,
+        "workspace_limit_bytes": 67108864
+      },
+      "on_time_verified": false,
+      "payload_bytes": 1022684,
+      "payload_sha256": "70e3e6fe4f17a91bcc9463872858caf5a7383dec8e7e0134b7ce90265dc360ba",
+      "quality_budget": 220011826,
+      "raw_scale": 10000000000000,
+      "raw_units": null,
+      "score": null,
+      "solve_return_ns": 10002069833,
+      "status": "UNKNOWN",
+      "verified_return_ns": 10002071660
+    },
+    {
+      "budget_ns": 10000000000,
+      "filtered_scale": 100000000,
+      "id": "SIEMENS2",
+      "metrics": {
+        "arc_revisions": 80506665,
+        "arena_limit_bytes": 61021340,
+        "arena_used_bytes": 8839056,
+        "budget_prunes": 814305,
+        "decisions": 104292,
+        "ffi_buffer_bytes": 6087524,
+        "fixed_pair_checks": 32229265,
+        "workspace_limit_bytes": 67108864
+      },
+      "on_time_verified": false,
+      "payload_bytes": 5139729,
+      "payload_sha256": "a301f2779420efcfb5e523c36baca98cad2f22841974eca92e12dbc22a978050",
+      "quality_budget": 1427367441,
+      "raw_scale": 1000000000000,
+      "raw_units": null,
+      "score": null,
+      "solve_return_ns": 10009646314,
+      "status": "UNKNOWN",
+      "verified_return_ns": 10009648281
+    },
+    {
+      "budget_ns": 10000000000,
+      "filtered_scale": 100000000,
+      "id": "SIEMENS3",
+      "metrics": {
+        "arc_revisions": 203685816,
+        "arena_limit_bytes": 63613796,
+        "arena_used_bytes": 7826208,
+        "budget_prunes": 1118390,
+        "decisions": 263314,
+        "ffi_buffer_bytes": 3495068,
+        "fixed_pair_checks": 41907763,
+        "workspace_limit_bytes": 67108864
+      },
+      "on_time_verified": false,
+      "payload_bytes": 3193572,
+      "payload_sha256": "62d51b6bb8c6004dc932156e4aa1e59215047d288a0782441b8689a78b3053b9",
+      "quality_budget": 518581317,
+      "raw_scale": 1000000000000,
+      "raw_units": null,
+      "score": null,
+      "solve_return_ns": 10004989067,
+      "status": "UNKNOWN",
+      "verified_return_ns": 10004990732
+    },
+    {
+      "budget_ns": 10000000000,
+      "filtered_scale": 100000000,
+      "id": "SIEMENS4",
+      "metrics": {
+        "arc_revisions": 49362053,
+        "arena_limit_bytes": 56784744,
+        "arena_used_bytes": 14044888,
+        "budget_prunes": 826725,
+        "decisions": 255866,
+        "ffi_buffer_bytes": 10324120,
+        "fixed_pair_checks": 34891530,
+        "workspace_limit_bytes": 67108864
+      },
+      "on_time_verified": false,
+      "payload_bytes": 9206763,
+      "payload_sha256": "a31d3996e9f27c64c21221039bb2e324f443c5918c51d335b02f0ff7ba7ae42f",
+      "quality_budget": 7724646787,
+      "raw_scale": 100000000000000000,
+      "raw_units": null,
+      "score": null,
+      "solve_return_ns": 10016127955,
+      "status": "UNKNOWN",
+      "verified_return_ns": 10016129609
+    }
+  ],
+  "scope": "in-process native diagnostic on previously designated Siemens development only; no control or latency qualification",
+  "sources": {
+    "experiments/frequency_cost259/benchmark.py": "81291dd65374d0b52ec653c4bd4a30ea660c31b28a01179543dd8c68c1d78f60",
+    "experiments/frequency_cost259/sources.json": "25e177c4f3af37e781fca6d7c20a3e48b8bf41616612220d6724d16adc1e2c04",
+    "experiments/frequency_cost259/sources.py": "4a6ac8f974a9655b80308a504edbd04fb6da7215d0c5b20d0cbbf1d31a33eded",
+    "experiments/frequency_cost259/weighted-census.json": "e20830fac41c3c4bb7b1a50b305da83bf8ad8988b343a55c31285f50c8cd7569",
+    "experiments/frequency_cost259/weighted.py": "f5360dfdc56a5adc4aeb8362bd0c7a190dea914317d1ba817864e2b27b2d1e91",
+    "experiments/frequency_native/engine.py": "f8a645bac463137ff7ec00053d266f15a6c848286ee5be690ec7d1e99a1c1e9e",
+    "experiments/frequency_shift/engine.py": "87471047fee4e02bccca13d733bfa8ca2a82ba671451c7b1225db299bf2c1575",
+    "experiments/frequency_shift/solver.c": "ad6302a55ad7611562ebc4d1b953f61de3b4c692229a5682e78b6c3ebb9c4666",
+    "experiments/frequency_weighted/artifacts/v1-weighted-kernel.tar.gz": "b65bdeec81a006a7745212a218a90c548a42435bde468928082f427423853767",
+    "experiments/frequency_weighted/artifacts/v2-weighted-probe-source.tar.gz": "c576316a62535a45bfa7793de0268242d2bb17583a912344dcf63ca71ad0db12",
+    "experiments/frequency_weighted/development-probe-v1.json": "c34b79bca5a2df2c3779cb871e0f619f1e2e90237918b2dffb2462eb84aca279",
+    "experiments/frequency_weighted/development_probe.py": "fec9507548d91e883749762dbcf6c133a23c6e2b568b3f90ed2d3f860f06c642",
+    "experiments/frequency_weighted/engine.py": "5ed5065594517afc5b054d177018b5afc889cf0a6409706272c0516018c1d136",
+    "experiments/frequency_weighted/solver.c": "b0ad5f6d8c89064f43b1fb05a33a9a572df8d9d1779c4bba885f1a07a722b94f",
+    "experiments/frequency_weighted/test_engine.py": "0999a1cf5ebcb235ba9391dbc4d189773037c6721084b8e471fbb2f85358f3f1"
+  }
+}
