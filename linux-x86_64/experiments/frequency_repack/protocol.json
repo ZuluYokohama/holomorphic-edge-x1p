@@ -1,0 +1,18 @@
+{
+  "version": "fcc-regional-v1",
+  "source": "FCC November 2015 final constraints and June 2017 post-auction coverage baseline 2.0",
+  "selection_seed": "fcc-regional-v1/2026-11-30",
+  "region_sizes": [16, 24, 32, 16, 16, 12, 12, 8, 8, 8, 8, 8],
+  "development_regions": [0, 1, 5, 9],
+  "confirmation_regions": [2, 3, 4, 6, 7, 8, 10, 11],
+  "region_policy": "Select UHF cores with reference channels 14-36 by seeded center ordering and breadth-first growth with seeded neighbor ties. Require disjoint closed one-hop neighborhoods in the full station-pair graph. Use source inputs only, before any solver output. Skip undersized or structurally ineligible candidate cores. Abort if the grid cannot be built.",
+  "boundary": "Keep the published channel of every matched exterior station. For each unmatched exterior station, forbid interior assignments conflicting with any channel in its published domain. Every original directed pair involving a core station is considered. Only the modeled region is certified.",
+  "scenarios": [
+    "Withdraw the most occupied channel in the core, seeded ties, cap F, the number of currently assigned stations forced to move.",
+    "Same withdrawal with a shortlist of channels currently occupied inside the core plus its most broadly available unoccupied channel, cap F+2.",
+    "Mandate an alternate channel for one station that directly blocks at least one neighbor currently on its prior channel. Cap 1+B, where B is the number of distinct directly blocked neighbors. Choose the move with most blockers, seeded ties, independently of solver results.",
+    "Same mandated move with cap B, one below the forced minimum. Preserve the request as an infeasibility control."
+  ],
+  "admission": "Every admissible plan covers all stations, satisfies FCC domains, event restrictions, every in-scope FCC interference constraint and the request-specific integer retune cap. No incumbent, warm start, proof status, or checker state is supplied to a candidate beyond the public pre-event assignment.",
+  "evaluation": "Time to first externally verified qualifying assignment at the same retune cap. Show every expected case including misses, infeasibility controls, and zero-gain cases. Region is the independent evaluation unit. The cap is a scenario assumption, not a historical FCC target."
+}
