@@ -1,5 +1,7 @@
 # Positive-interference repair on Swisscom and E-Plus K
 
+Both confirmation passes failed on both networks: all 16 primary calls returned `UNKNOWN`, without a target-quality plan, invalid proposal or worker error. These networks are now exposed engineering inputs. [Complete results and replay](confirmationreport.md) · [Exposure record](../frequency_search/exposure_registry.json)
+
 This experiment asks whether bounded local repair meets each network’s best independently verified historical interference budget within ten seconds, and whether it reaches that quality at least 25% faster than the fastest control. The three controls are complete weighted native search v2, single-worker OR-Tools CP-SAT, and single-worker Choco with a 2 GiB maximum JVM heap. The earlier Siemens development trials retained every miss by the two complete native prototypes and local repair. [Frozen protocol](protocol.json)
 
 Two seeded passes admit all four methods on both reserved networks, for 16 primary requests. Each process starts with a synthetic request whose verified filtered cost is positive. The caller measures from input projection through actual return, including serialization, transfer, solver execution and both source and normalized checks. Timeout cleanup and cold initialization have their own clocks. Both native arms report their C arena and foreign-function buffer usage under a 64 MiB limit. The JVM and Python processes have separate memory usage.

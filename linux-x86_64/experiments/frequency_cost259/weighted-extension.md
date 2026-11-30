@@ -1,5 +1,7 @@
 # Positive-interference campaign on independent GSM network models
 
+Current status: the planned two-network confirmation described below completed without a qualifying plan from any of its four methods in either pass. Swisscom and E-Plus K are now exposed for engineering. The original admission and source targets remain preserved. [Completed result](../frequency_repair_study/confirmationreport.md) · [Exposure record](../frequency_search/exposure_registry.json)
+
 The next campaign asks whether a cold solver can produce an assignment meeting an existing independently demonstrated quality level within ten seconds. The data support two held-out operator networks, Swisscom GSM 900 and E-Plus K GSM 1800, with different numbers of sites, carriers, blocked channels and handover constraints. Historical allocations set each quality target and are available only to a reference auditor. The four Siemens scenarios are reserved for development. [COST 259 catalogue and scenario descriptions](https://fap.zib.de/problems/COST259/content.html) · [Pinned positive-cost census](weighted-census.json)
 
 ## Physical scope

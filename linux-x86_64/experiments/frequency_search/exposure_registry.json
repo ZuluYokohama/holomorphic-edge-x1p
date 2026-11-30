@@ -1,0 +1,53 @@
+{
+  "schema": "frequency-planner/exposure/1",
+  "purpose": "Current known COST259 exposure for prospective experiment admission; historical source splits remain unchanged.",
+  "prospective_rule": "An exposed physical-network family may support development or regression replay. Tuning on it requires different independent inputs for a later generalization claim. Repetition, changed deadlines, new seeds or new software do not create a new network.",
+  "families": [
+    {
+      "family": "Bradford",
+      "admission": "eight zero-interference requests from one physical network",
+      "state": "exposed",
+      "evidence": "../frequency_cost259_solvers/runs/bradford-confirmation-v1/manifest.json",
+      "manifest_sha256": "361036f65575d842d2d6397f95f92108fcf2b38c4923b88d5f52e9d6102c4deb",
+      "scope": "Prior passing zero-interference feasibility result; positive-cost variants do not establish another physical network."
+    },
+    {
+      "family": "Siemens",
+      "admission": [
+        "SIEMENS1",
+        "SIEMENS2",
+        "SIEMENS3",
+        "SIEMENS4"
+      ],
+      "state": "exposed",
+      "evidence": "../frequency_weighted_study/runs/siemens-development-v1/manifest.json",
+      "manifest_sha256": "270d8844246c8f4fd8b7017e8ee40ac09e1dffcfab0dd376f351bcbbb5b4ef36",
+      "scope": "One development contributor family with four supplied scenarios. City identities and physical overlap are unverified. Three candidate versions missed all four best-source targets."
+    },
+    {
+      "family": "Swisscom",
+      "admission": [
+        "SWISSCOM"
+      ],
+      "state": "exposed",
+      "freeze_commit": "bf017b9a365cd4ec1efc8d4206a2de4adacfc217",
+      "evidence": "../frequency_repair_study/runs/independent-confirmation-v1/manifest.json",
+      "manifest_sha256": "df9492dbf1760bbeb65c7dbd1b13254916519aad374e5b52da000f4622026c56",
+      "scope": "One supplied network, one request repeated in two passes. Failed target-quality confirmation on all four methods."
+    },
+    {
+      "family": "E-Plus K",
+      "admission": [
+        "K"
+      ],
+      "state": "exposed",
+      "freeze_commit": "bf017b9a365cd4ec1efc8d4206a2de4adacfc217",
+      "evidence": "../frequency_repair_study/runs/independent-confirmation-v1/manifest.json",
+      "manifest_sha256": "df9492dbf1760bbeb65c7dbd1b13254916519aad374e5b52da000f4622026c56",
+      "scope": "One separately supplied network, one request repeated in two passes. E-Plus also contributed Bradford; geographic disjointness is not established. Failed target-quality confirmation on all four methods."
+    }
+  ],
+  "commercial_value": "not_demonstrated",
+  "buyer_evidence": "../frequency_shift/commercial_pilot/README.md",
+  "other_corpora": "This file is not a complete exposure inventory. Earlier FCC, CELAR, GRAPH and F1 runs remain opened as documented in their archived reports."
+}
