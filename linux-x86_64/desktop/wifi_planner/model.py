@@ -50,10 +50,15 @@ class Survey:
     radios: tuple[Radio, ...]
     unreadable: int = 0
     other_band: int = 0
+    # Display context only, suppressed when any active 2.4 GHz radio is observed.
+    active_other_bands: tuple[str, ...] = ()
 
     def __post_init__(self):
         if self.source not in SOURCES or len({r.key for r in self.radios}) != len(self.radios):
             raise ValueError("Survey requires a known source and unique radio identities")
+        if not isinstance(self.active_other_bands, tuple) or any(
+                band not in ("5 GHz", "6 GHz", "other") for band in self.active_other_bands):
+            raise ValueError("Active band context must use known band categories")
 
 
 def example():

@@ -1,0 +1,22 @@
+{
+  "application": "Home Wi-Fi Planner",
+  "version": "0.1.5",
+  "host": "Ubuntu 26.04.1 LTS, x86_64, GTK 4.22.4",
+  "artifacts": {
+    "build/home-wifi-planner_0.1.5_all.deb": "bbd56d687f64b4bce4cb189ba1f55010731bdabff14911a6af46e38a0f0db8e6",
+    "build/active-band-0.1.5.png": "d88a7b34264424ad77c1933f724d57c630e9ed92205cb6d6257164b886fe3d23"
+  },
+  "checks": [
+    {"command": "/usr/bin/python3 -B -m unittest -v test_planner test_comparison", "tests_passed": 12, "coverage": "The simulated D-Bus cache reports 5 GHz, 6 GHz and other active connections by access point path and frequency. The test distinguishes inactive neighbors, duplicate adapters, absent active paths and missing frequency. An active 2.4 GHz connection suppresses the alternate-band guidance even when its AP is outside the returned cache list."},
+    {"command": "./test-on-private-display.sh", "tests_passed": 6, "coverage": "The compact explanation and home-radio shortcut are visible. The shortcut brings the selector into view and moves keyboard focus to it. Two radios sharing a name remain unselected until the user chooses a radio. The guidance updates across 5 GHz, 6 GHz, unknown connection and empty surveys, and the existing selection, retry and export flows pass."},
+    {"command": "./test-on-private-display.sh dbus-run-session -- /usr/bin/python3 -B test_accessibility.py", "tests_passed": 1, "coverage": "External AT-SPI and keyboard regression checks for home selection, channel choices and the single-survey export actions on the example workflow."},
+    {"check": "Visual inspection", "result": "Inspected the 390 by 640 native screen. The connection band, two 2.4 GHz home-radio choices and the shortcut are visible without scrolling or horizontal overflow. The screenshot uses a synthetic dataset."},
+    {"check": "Local passive reader", "result": "The adapter returned an active 5 GHz connection and no active 2.4 GHz connection in a read of the existing NetworkManager cache. Only aggregate band and presence information was observed in the verification output."},
+    {"check": "Compatibility", "result": "Compared TXT and JSON output from extracted 0.1.4 and 0.1.5 packages for identical valid live-style observations. The new survey contained the additional 5 GHz context. All single and paired outputs matched byte for byte.", "single_json_sha256": "be714f296afc0e1ac7bf6cfe15f780e4fcc638bdf8027da445b72610069064ef", "single_txt_sha256": "7f2aceea428b3dfb00b9ed2c0bb8a96d2355797445bcf738ff2d5bc03bc61704", "paired_json_sha256": "b8a2db27c69eaf3c0bb418152faed40dc93df44a7baaf7765664a8849b3c1145", "paired_txt_sha256": "c0f7e5dab7757a70356ff54c773375e025361da8a425fe89d761ca94ac8409eb"},
+    {"check": "Ubuntu package", "result": "Two independent builds matched, the extracted desktop entry passed desktop-file-validate, and its staged launcher opened a 970 by 765 native window."}
+  ],
+  "limitations": [
+    "The band label describes the active Wi-Fi link reported by NetworkManager. Identifying the same router's separate 2.4 GHz radio still requires the user's knowledge of the router. The planner ranks supported 2.4 GHz 20 MHz channels only.",
+    "Only one Ubuntu host and one physical 5 GHz connection were observed. The 6 GHz, other-band, and multi-adapter branches used generated cache data. No throughput or commercial adoption measurements were made."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "application": "Home Wi-Fi Planner",
+  "version": "0.1.5",
+  "package_sha256": "bbd56d687f64b4bce4cb189ba1f55010731bdabff14911a6af46e38a0f0db8e6",
+  "source_sha256": {
+    "install_local.py": "6af8625d1fc7fc987a66f3939a02393e233a2d5bdcfed4da8dc25a072a08ec0f"
+  },
+  "checks": [
+    {
+      "check": "Verified package upgrade",
+      "result": "The current-user helper checked the 0.1.5 digest and identity from one private package copy and installed the new versioned release. The earlier 0.1.4 directory remained present."
+    },
+    {
+      "check": "Application-menu command",
+      "result": "GLib parsed the menu command into system Python, -EsB and the new installed entry point."
+    },
+    {
+      "check": "Actual installed launch",
+      "result": "The updated launcher mapped a native window on a private X11 display, and its process command line selected the 0.1.5 installed path. The test closed only its own process group."
+    },
+    {
+      "check": "Source and exports",
+      "result": "The GUI source, decoder, accessible workflow, repeatable package and byte-compatible TXT/JSON exports passed the independent 19-check cycle recorded in qa-cycle-6.json."
+    },
+    {
+      "check": "Installer integrity and destination guards",
+      "result": "The ownership, receipt, regular-file, mode, snapshot-package and no-clobber code is unchanged from the final 0.1.4 installer review. Only the pinned version and digest changed; repeat installation completed successfully."
+    }
+  ],
+  "previous_checks": "qa-local-install-1.json",
+  "limits": [
+    "The installed application starts with its fictional example until the user chooses local or manual observations.",
+    "Band context is an observation of the active connection. It does not identify a separate 2.4 GHz home radio or establish an RF improvement.",
+    "No consumer throughput improvement, paid use, buyer acceptance or realized savings was collected."
+  ]
+}

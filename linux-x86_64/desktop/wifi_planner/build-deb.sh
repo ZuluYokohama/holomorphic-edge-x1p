@@ -21,7 +21,7 @@ EOF
 chmod 755 "$stage/usr/bin/home-wifi-planner"
 cat > "$stage/DEBIAN/control" <<'EOF'
 Package: home-wifi-planner
-Version: 0.1.4
+Version: 0.1.5
 Architecture: all
 Maintainer: Mission Lab <maintainer@localhost>
 Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0
@@ -33,4 +33,4 @@ Description: Local 2.4 GHz Wi-Fi channel planner
  Use NetworkManager, manual observations or an embedded example.
 EOF
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1704067200}
-dpkg-deb --root-owner-group -Zxz --build "$stage" "$out/home-wifi-planner_0.1.4_all.deb"
+dpkg-deb --root-owner-group -Zxz --build "$stage" "$out/home-wifi-planner_0.1.5_all.deb"

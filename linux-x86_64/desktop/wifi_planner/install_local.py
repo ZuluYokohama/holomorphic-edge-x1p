@@ -13,9 +13,9 @@ import subprocess
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-VERSION = '0.1.4'
+VERSION = '0.1.5'
 PACKAGE = HERE / 'build' / f'home-wifi-planner_{VERSION}_all.deb'
-PACKAGE_SHA256 = '47a344b641430d037dbc7556525f0db3a6f970534a0076c7438ab076b037c000'
+PACKAGE_SHA256 = 'bbd56d687f64b4bce4cb189ba1f55010731bdabff14911a6af46e38a0f0db8e6'
 MARKER = 'Managed by Home Wi-Fi Planner local installer'
 DESKTOP_ID = 'org.missionlab.HomeWifiPlanner.desktop'
 
@@ -31,7 +31,7 @@ def desktop_argument(value):
 def verify_package(package):
     data = package.read_bytes()
     if sha256(data).hexdigest() != PACKAGE_SHA256:
-        raise ValueError('Package differs from the verified 0.1.4 build')
+        raise ValueError(f'Package differs from the verified {VERSION} build')
     return data
 
 

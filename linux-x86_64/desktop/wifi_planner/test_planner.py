@@ -3,12 +3,55 @@ from pathlib import Path
 import stat
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from model import Radio, Survey, channel_for_frequency, compare, example, export_to, manual, text_plan
-from network import decode_radio
+from network import decode_radio, load_survey
 
 
 class PlannerTests(unittest.TestCase):
+    def test_active_band_context_uses_only_active_paths(self):
+        from types import SimpleNamespace
+        props = {
+            "/p2": dict(Frequency=2437, HwAddress="AA:00:00:00:00:01", Ssid=b"Same name", Strength=60, LastSeen=99),
+            "/p5": dict(Frequency=5180, HwAddress="AA:00:00:00:00:02", Ssid=b"Same name"),
+            "/p6": dict(Frequency=5935), "/p60": dict(Frequency=60480), "/unknown": dict(Frequency=0)}
+        def read(adapters):
+            frequency_reads = []
+            def call(service,path,interface,method,args,*rest):
+                if method == "GetDevices":
+                    result = list(adapters)
+                elif method == "Get" and args.unpack()[1] == "DeviceType":
+                    result = 2
+                elif method == "GetAll" and path in adapters:
+                    active, paths = adapters[path]
+                    result = {"ActiveAccessPoint":active,"AccessPoints":paths}
+                elif method == "GetAll" and path in props:
+                    result = props[path]
+                elif method == "Get" and args.unpack()[1] == "Frequency":
+                    frequency_reads.append(path)
+                    result = props[path]["Frequency"]
+                else:
+                    self.fail(f"Unexpected cache operation {method}")
+                return SimpleNamespace(unpack=lambda: (result,))
+            with patch("network.Gio.bus_get_sync", return_value=SimpleNamespace(call_sync=call)):
+                return load_survey(), frequency_reads
+
+        survey, reads = read({"/dev0":("/p5",["/p2","/p5","/p6"])})
+        self.assertEqual((survey.active_other_bands, survey.other_band, reads), (("5 GHz",),2,[]))
+        self.assertEqual([(r.channel,r.connected) for r in survey.radios],[(6,False)])
+        survey, reads = read({"/dev0":("/p6",["/p2"]),"/dev1":("/p60",[]),"/dev2":("/p6",["/p6"])})
+        self.assertEqual((survey.active_other_bands,reads),(("6 GHz","other"),["/p6","/p60"]))
+        survey, _ = read({"/dev0":("/p5",["/p5"]),"/dev1":("/p2",["/p2"])})
+        self.assertEqual(survey.active_other_bands,())
+        self.assertTrue(survey.radios[0].connected)
+        survey, _ = read({"/dev0":("/p5",["/p5"]),"/dev1":("/p2",[])})
+        self.assertEqual(survey.active_other_bands,())
+        survey, _ = read({"/dev0":("/",["/p5","/p6"]),"/dev1":("/unknown",[])})
+        self.assertEqual(survey.active_other_bands,())
+        with self.assertRaises(ValueError):
+            Survey("NetworkManager", (), active_other_bands=("an access point name",))
+
     def test_reference_example(self):
         result = compare(example(), (11, 1, 6, 6), "home", None, 0)
         self.assertEqual([r["score_twentieths"] for r in result["scores"]], [1840, 1940, 480])

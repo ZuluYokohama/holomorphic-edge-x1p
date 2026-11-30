@@ -30,6 +30,62 @@ def settle(milliseconds=450):
 
 
 class NativePlannerCheck(TestCase):
+    def test_other_band_does_not_pick_home_radio(self):
+        app = Application()
+        app.set_application_id("org.missionlab.HomeWifiPlanner.BandTest")
+        app.set_flags(Gio.ApplicationFlags.NON_UNIQUE)
+        app.register(None)
+        app.activate()
+        win = app.get_active_window()
+        self.addCleanup(app.quit)
+        self.addCleanup(win.close)
+        win.set_default_size(390,640)
+        with patch("wifi_planner.clock", return_value=100):
+            radios = (Radio("a","Same network name",6,85,98),Radio("b","Same network name",1,60,99))
+            win.set_survey(Survey("NetworkManager",radios,0,2,("5 GHz",)))
+            settle()
+            self.assertIsNone(win.own_key())
+            self.assertIn("This computer is connected on 5 GHz",win.source_label.get_text())
+            self.assertIn("choose your router’s 2.4 GHz radio",win.reason.get_text())
+            self.assertFalse(win.export_button.get_sensitive())
+            _, bounds = win.reason.compute_bounds(win)
+            self.assertLessEqual(bounds.get_y()+bounds.get_height(),win.get_height())
+            self.assertTrue(win.home_shortcut.get_visible())
+            _, action_bounds = win.home_shortcut.compute_bounds(win)
+            self.assertLessEqual(action_bounds.get_y()+action_bounds.get_height(),win.get_height())
+            adj = win.get_child().get_hadjustment()
+            self.assertLessEqual(adj.get_upper(),adj.get_page_size()+1)
+            preview = os.environ.get("WIFI_PLANNER_BAND_PREVIEW")
+            if preview:
+                from PIL import ImageGrab
+                geom = subprocess.check_output(["xwininfo","-name","Home Wi-Fi Planner"],text=True)
+                x,y,w,h = [int(re.search(key+r":\s+(-?\d+)",geom).group(1)) for key in
+                           ("Absolute upper-left X","Absolute upper-left Y","Width","Height")]
+                ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).crop((x,y,x+w,y+h)).save(preview)
+            win.home_shortcut.emit("clicked")
+            settle()
+            self.assertTrue(win.get_focus() == win.home or win.get_focus().is_ancestor(win.home))
+            _, home_bounds = win.home.compute_bounds(win)
+            self.assertLessEqual(home_bounds.get_y()+home_bounds.get_height(),win.get_height())
+            self.assertIsNone(win.own_key())
+            # Same scoring data, different active connection.
+            win.set_survey(Survey("NetworkManager",radios,0,2,("6 GHz",)))
+            self.assertIn("6 GHz",win.source_label.get_text())
+            self.assertNotIn("5 GHz",win.source_label.get_text())
+            win.set_survey(Survey("NetworkManager",radios,0,2))
+            self.assertNotIn("connected on",win.source_label.get_text())
+            self.assertFalse(win.home_shortcut.get_visible())
+            self.assertNotIn("This planner compares 2.4 GHz radios",win.reason.get_text())
+            win.set_survey(Survey("NetworkManager",(),0,2,("other",)))
+            self.assertIn("another Wi-Fi band",win.source_label.get_text())
+            self.assertIn("enter a 2.4 GHz survey manually",win.reason.get_text())
+            win.set_survey(Survey("NetworkManager",radios,0,2,("5 GHz",)))
+            win.home.set_selected(2)
+            win.allowed[1].set_active(True)
+            self.assertTrue(win.export_button.get_sensitive())
+            self.assertEqual(win.report["counts"]["neighbors"],1)
+            self.assertNotIn("5 GHz",json.dumps(win.report))
+
     def test_cached_neighbor_retry_in_place(self):
         app = Application()
         app.set_application_id("org.missionlab.HomeWifiPlanner.RetryTest")

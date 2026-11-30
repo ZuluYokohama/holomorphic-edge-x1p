@@ -180,6 +180,9 @@ class Planner(Gtk.ApplicationWindow):
         self.reason = label()
         results.append(self.headline)
         results.append(self.reason)
+        self.home_shortcut = button("Go to home radio selection", lambda *_: self.home.grab_focus())
+        self.home_shortcut.set_halign(Gtk.Align.START)
+        results.append(self.home_shortcut)
         self.score_title = label("Overlap points", "channel")
         results.append(self.score_title)
         self.rows = box(4)
@@ -246,11 +249,18 @@ class Planner(Gtk.ApplicationWindow):
             keep = self.before.point["allowed_channels"] if self.before and self.before.point["source"] == survey.source else ()
             for ch, tick in self.allowed.items():
                 tick.set_active((survey.source == "example" and ch in (1, 6, 11)) or ch in keep)
-        self.source_label.set_text({"example": "Example survey  ·  fictional radios",
-                                    "manual": "Manual survey  ·  entered on this device",
-                                    "NetworkManager": "Local survey  ·  NetworkManager cache"}[survey.source])
+        source = {"example": "Example survey  ·  fictional radios", "manual": "Manual survey  ·  entered on this device",
+                  "NetworkManager": "Local survey  ·  NetworkManager cache"}[survey.source]
+        self.other_connection = (survey.source == "NetworkManager" and bool(survey.active_other_bands)
+                                 and not any(r.connected for r in survey.radios))
+        if self.other_connection:
+            names = ["another Wi-Fi band" if band == "other" else band for band in survey.active_other_bands]
+            bands = " and ".join(names) if len(names) < 3 else ", ".join(names[:-1]) + " and " + names[-1]
+            source += f"\nThis computer is connected on {bands}."
+        self.source_label.set_text(source)
         self.notice(note)
         self.updating = False
+        self.report = None
         self.refresh()
 
     def own_key(self):
@@ -318,8 +328,15 @@ class Planner(Gtk.ApplicationWindow):
                 self.rows.append(row)
         else:
             head, why = STATUSES[report["status"]]
+            if self.other_connection and report["status"] == "choose_home":
+                why = ("This planner compares 2.4 GHz radios. Under Home access point, choose your router’s "
+                       "2.4 GHz radio. If it is missing, choose Home radio is absent.")
+            if self.other_connection and report["status"] == "no_observations":
+                why = ("This planner compares 2.4 GHz radios. Read again after the local cache refreshes, "
+                       "or enter a 2.4 GHz survey manually.")
         self.headline.set_text(head)
         self.reason.set_text(why)
+        self.home_shortcut.set_visible(self.other_connection and report["status"] == "choose_home")
         c = report["counts"]
         notes = [f"{c['neighbors']} fresh neighboring radio{'s' if c['neighbors'] != 1 else ''}" if self.survey.source != "example" else f"{c['neighbors']} example neighbors"] if own is not None else []
         for key, caption in (("expired", "older than 5 min"), ("unknown_age", "unknown age"),
