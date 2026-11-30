@@ -10,7 +10,7 @@ BIN = build/$(PROFILE)
 .PHONY: all build-inner check check-inner native-check clean
 all:
 	$(PYTHON) tools/budget_exec.py --seconds 120 -- $(MAKE) PROFILE=$(PROFILE) build-inner
-build-inner: $(BIN)/hhx_wcnf_verify $(BIN)/test_cpu_selftest $(BIN)/test_numeric_selftest $(BIN)/zec_l2g_scanner $(BIN)/hx1p_ast_innovator $(BIN)/solver_runner $(BIN)/runtime_numeric_test $(BIN)/hx1p_exec_guard build/libl2g_ring.so
+build-inner: $(BIN)/hhx_wcnf_verify $(BIN)/test_cpu_selftest $(BIN)/test_numeric_selftest $(BIN)/zec_l2g_scanner $(BIN)/hx1p_ast_innovator $(BIN)/solver_runner $(BIN)/runtime_numeric_test $(BIN)/hx1p_exec_guard $(BIN)/test_offer_contract build/libl2g_ring.so
 	$(PYTHON) tools/check_isa.py $(PROFILE)
 $(BIN)/hhx_wcnf_verify $(BIN)/test_cpu_selftest $(BIN)/test_numeric_selftest $(BIN)/zec_l2g_scanner $(BIN)/hx1p_ast_innovator $(BIN)/solver_runner $(BIN)/runtime_numeric_test $(BIN)/r21_ref.o: $(wildcard include/*.h) Makefile
 $(BIN):
@@ -33,6 +33,8 @@ $(BIN)/runtime_numeric_test: src/hx1p_types.c $(NUMERIC) src/runtime_numeric_tes
 	$(CC) $(CFLAGS) $(filter %.c %.o,$^) -lm -o $@
 $(BIN)/hx1p_exec_guard: src/hx1p_exec_guard.c Makefile | $(BIN)
 	$(CC) $(CFLAGS) $< -o $@
+$(BIN)/test_offer_contract: $(CORE) src/hx1p_offer_contract.c src/test_offer_contract.c $(wildcard include/*.h) Makefile | $(BIN)
+	$(CC) $(CFLAGS) $(filter %.c %.o,$^) -lm -o $@
 build/libl2g_ring.so: src/l2g_ring.c
 	mkdir -p build
 	$(CC) -O3 -march=x86-64 -std=c11 -Wall -Wextra -Werror -fPIC -shared $< -o $@
@@ -43,6 +45,7 @@ check-inner: build-inner
 	$(BIN)/test_cpu_selftest
 	$(BIN)/test_numeric_selftest
 	$(BIN)/runtime_numeric_test
+	$(BIN)/test_offer_contract
 	cd $(BIN) && ./zec_l2g_scanner && ./hx1p_ast_innovator
 	$(PYTHON) -m unittest discover -s tests -v
 native-check:
@@ -51,7 +54,19 @@ clean:
 	rm -rf build
 
 # Experimental only. Never part of all/check or admitted runtime without qualification.
+NVCC ?= nvcc
+CUDA_HOST_CXX ?= g++-13
+CUDA_C_SOURCES = $(CORE) $(NUMERIC) src/solver_runner.c src/hx1p_offer_contract.c
+CUDA_C_OBJECTS = $(patsubst src/%.c,build/experimental-cuda/%.o,$(CUDA_C_SOURCES))
+.PHONY: cuda-offer-object cuda-offer-inner
 cuda-offer-object:
-	command -v nvcc
+	$(PYTHON) tools/budget_exec.py --seconds 120 -- $(MAKE) cuda-offer-inner
+cuda-offer-inner:
+	$(PYTHON) tools/cuda_preflight.py --nvcc $(NVCC) --host-cxx $(CUDA_HOST_CXX)
 	mkdir -p build/experimental-cuda
-	nvcc -O3 -arch=sm_61 -Iinclude -c cuda/hx1p_incumbent_host.cu -o build/experimental-cuda/offer.o
+	$(NVCC) -O3 -arch=sm_61 -std=c++17 -ccbin $(CUDA_HOST_CXX) -Xcompiler=-march=x86-64,-mno-avx512f,-Wall,-Wextra,-Werror -Iinclude -c cuda/hx1p_incumbent_host.cu -o build/experimental-cuda/offer.o
+	$(MAKE) $(CUDA_C_OBJECTS)
+	$(NVCC) -arch=sm_61 -ccbin $(CUDA_HOST_CXX) $(CUDA_C_OBJECTS) build/experimental-cuda/offer.o -lm -o build/experimental-cuda/solver_runner
+	$(PYTHON) tools/check_isa.py experimental-cuda
+build/experimental-cuda/%.o: src/%.c $(wildcard include/*.h) Makefile
+	$(CC) -O3 -march=x86-64 -mtune=skylake -std=c11 -Wall -Wextra -Werror -ffp-contract=off -fno-lto -DHX1P_CUDA_OFFER -Iinclude -c $< -o $@

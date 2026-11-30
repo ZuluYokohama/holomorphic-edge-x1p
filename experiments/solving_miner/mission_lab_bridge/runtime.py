@@ -117,6 +117,13 @@ def guarded_argv(argv, required=False):
     return list(map(str,argv))  # Bootstrap of the first guarded build only.
 
 
+class ProcessFailure(RuntimeError):
+    """Retain diagnostics for callers without including arguments or output in repr."""
+    def __init__(self,name,code,stdout,stderr):
+        super().__init__(f'subprocess failed: {name}, exit {code}')
+        self.returncode=code;self.stdout=stdout;self.stderr=stderr
+
+
 def bounded_process(argv, timeout, input_data=None, **kwargs):
     p = subprocess.Popen(guarded_argv(argv), start_new_session=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)
     try:
@@ -141,7 +148,7 @@ def bounded_process(argv, timeout, input_data=None, **kwargs):
             p.communicate()
         raise
     if p.returncode:
-        raise RuntimeError(f"subprocess failed: {Path(argv[0]).name}, exit {p.returncode}")
+        raise ProcessFailure(Path(argv[0]).name,p.returncode,stdout,stderr)
     return stdout, stderr
 
 

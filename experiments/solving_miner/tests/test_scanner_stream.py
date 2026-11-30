@@ -46,6 +46,13 @@ class ScannerStreamTests(unittest.IsolatedAsyncioTestCase):
 
 
 class ScannerIdentityTests(unittest.TestCase):
+    def test_cuda_source_changes_invalidate_build_identity(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'Makefile').write_text('fixture');(root/'cuda').mkdir()
+            source=root/'cuda/fixture.cu';source.write_text('before')
+            first=inputs_digest(root);source.write_text('after')
+            self.assertNotEqual(first,inputs_digest(root))
+
     def test_corrupt_certificate_rejected(self):
         good={'scenario_count':16,'scenario_pnl_cents':[100]*16,'scenario_witness':'1'+'0'*15,
               'exact_verified':True,'worst_16state_pnl':1.,'triggered':False}

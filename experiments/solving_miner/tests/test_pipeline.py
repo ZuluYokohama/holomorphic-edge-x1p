@@ -18,6 +18,15 @@ from feeds.snapshot import SnapshotAssembler
 
 
 class PipelineTests(unittest.TestCase):
+    def test_failed_command_retains_safe_diagnostics(self):
+        from mission_lab_bridge.runtime import ProcessFailure
+        with self.assertRaises(ProcessFailure) as context:
+            bounded_process([sys.executable,'-c','import sys;print("diagnostic");print("failure",file=sys.stderr);sys.exit(7)'],2)
+        error=context.exception
+        self.assertEqual(error.returncode,7)
+        self.assertEqual(error.stdout,b'diagnostic\n');self.assertEqual(error.stderr,b'failure\n')
+        self.assertNotIn('diagnostic',str(error))
+
     def test_backend_statuses(self):
         for backend,a,b in [('archive-r4',10,30),('workspace',30,10)]:
             self.assertEqual(decode(backend,a),'optimum_reported')

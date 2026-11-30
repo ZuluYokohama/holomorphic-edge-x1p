@@ -55,7 +55,24 @@ The shared budget is 7,200 seconds per America/Chicago calendar day. Atomic rese
 
 ## Unavailable components
 
-The optional `cuda/hx1p_incumbent_host.cu` sketches an sm_61 offer path with 2,048 chains, a 128-MiB allocation ceiling, a 1.5-ms admission window, 256-variable limit, wide-cost rejection and exact CPU witness checks. It is **uncompiled and unvalidated**, is not linked into admitted binaries, and is disabled. `nvcc` is absent. No GPU speedup is claimed.
+The optional `cuda/hx1p_incumbent_host.cu` implements an experimental sm_61 offer path with 2,048 chains, a 128-MiB total explicit-device-allocation ceiling, a 1.5-ms admission window, a 256-variable / 4,096-clause limit, wide-cost rejection and exact CPU witness checks. Both readbacks are queued to registered caller-arena host buffers before the ready event, so the callback performs no blocking readback. GPU preparation and cleanup are charged. Disposal precedes arena reuse. A C11 contract test checks the bit codec, device allocation arithmetic, expiry, corrupted costs and 256-bit edge, and exhaustively checks 672 incumbent/cutoff/policy combinations.
+
+The incumbent hook now rejects witnesses at or above its strict cutoff and offers that do not improve an existing incumbent. A historical regression reproduced the old core returning cost 15 as optimal when the true optimum was 9 and the strict cutoff was 9. The fixed core reports no solution strictly below that cutoff. This restricted UNSAT result must not be interpreted as original-formula UNSAT.
+
+The optional executable now **compiles and links** with NVIDIA CUDA 12.9.86 and GCC 13.4 against a build-only Ubuntu 24.04 sysroot. Its sm_61 cubins, host ISA and CPU fallback were checked; **no GPU kernel has been executed or admitted**. Hardware correctness, allocation-failure, deadline, reset and paired performance qualification remain outstanding. No GPU speedup is claimed.
+
+The compiler/runtime live only in `/home/jt0/.cache/holomorphic-edge/cuda-12.9.1`; the build sysroot lives in the adjacent `cuda-noble-sysroot`. They were extracted from checksum-verified NVIDIA redistributables and Ubuntu packages without executing package installation scripts. Host packages, loader, PATH and drivers were not changed. `results/cuda_build.json` records component hashes and the exact build/fallback evidence. CUDA 13 removed Pascal offline compilation, and CUDA 12.9 does not qualify this host's native Ubuntu 26.04/glibc headers. The isolated sysroot avoids the observed native math-declaration conflicts; the result remains experimental, not vendor qualification of Ubuntu 26.04.
+
+To repeat only the experimental compilation with the existing isolated toolchain:
+
+```sh
+make cuda-offer-object \
+  NVCC=/home/jt0/.cache/holomorphic-edge/cuda-12.9.1/bin/nvcc \
+  CUDA_HOST_CXX=/home/jt0/.cache/holomorphic-edge/cuda-12.9.1/host-bin/g++-13 \
+  CC=/home/jt0/.cache/holomorphic-edge/cuda-12.9.1/host-bin/gcc-13
+```
+
+This does not run the GPU and is excluded from default `all`/`check`.
 
 The offline APEX guest launcher requests four vCPUs, 6 GiB RAM, no NIC and virtio-serial over a private Unix socket. QEMU and a provisioned locked image are absent; no guest or official APEX evaluation has run. No driver, PRIME, network, kernel or disk configuration was changed. Node sync, full market execution, CoW/NEAR submission and TIG reward integration are outside this release's validated behavior.
 
@@ -67,6 +84,9 @@ The offline APEX guest launcher requests four vCPUs, 6 GiB RAM, no NIC and virti
 - [Polymarket real-time data](https://docs.polymarket.com/market-data/realtime-data)
 - [Zebra RPC semantics](https://zebra.zfnd.org/next/user/rpc.html)
 - [NYSE calendar](https://www.nyse.com/trade/hours-calendars)
+- [CUDA 13 Pascal compilation removal](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html)
+- [CUDA 12.9 supported systems and host compilers](https://docs.nvidia.com/cuda/archive/12.9.1/cuda-installation-guide-linux/index.html)
+- [CUDA pinned buffers and asynchronous transfers](https://docs.nvidia.com/cuda/archive/12.9.0/cuda-runtime-api/group__CUDART__MEMORY.html)
 
 The original archive has no independently established license. Keep its solver internals and derived patches local. The private GitHub delivery contains integration tooling, receipts and hashes, not those source files or raw market traces.
 

@@ -21,7 +21,7 @@ for binary in sorted((root/'build'/profile).iterdir()):
         if len(line.split('\t'))<3:continue
         ymm+=bool(re.search(r'%ymm\d+',line))
         if re.search(r'%zmm|%k[0-7]\b',line) or re.match(r'^\s*[0-9a-f]+:\s+62\s',line):bad.append(line)
-        if profile=='portable' and re.match(r'^\s*[0-9a-f]+:\s+(c4|c5)\s',line) and 'avx2_residual_row' not in function:bad.append(line)
+        if profile in {'portable','experimental-cuda'} and re.match(r'^\s*[0-9a-f]+:\s+(c4|c5)\s',line) and 'avx2_residual_row' not in function:bad.append(line)
     records.append({'binary':binary.name,'sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),
                     'ymm_instruction_lines':ymm,'bad_instructions':bad})
 path=root/'build'/profile/'isa_build.json'

@@ -6,7 +6,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from mission_lab_bridge.runtime import Budget, bounded_process
+from mission_lab_bridge.runtime import Budget, bounded_process, ProcessFailure
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--seconds',type=float,default=120)
@@ -15,7 +15,13 @@ a=p.parse_args();cmd=a.command[1:] if a.command[:1]==['--'] else a.command
 if not cmd or not 0<a.seconds<=7190:p.error('bounded command required')
 budget=Budget();budget.reserve(a.seconds+2)
 try:
-    stdout,stderr=bounded_process(cmd,a.seconds,cwd=ROOT)
+    if 'check-inner' in cmd:
+        profile=next((x.split('=',1)[1] for x in cmd if x.startswith('PROFILE=')),'portable')
+        (ROOT/f'.private/check-admission-{profile}.json').unlink(missing_ok=True)
+    try:stdout,stderr=bounded_process(cmd,a.seconds,cwd=ROOT)
+    except ProcessFailure as exc:
+        sys.stdout.buffer.write(exc.stdout);sys.stderr.buffer.write(exc.stderr)
+        raise SystemExit(exc.returncode if 0<exc.returncode<256 else 1)
     sys.stdout.buffer.write(stdout);sys.stderr.buffer.write(stderr)
     if 'check-inner' in cmd:
         from mission_lab_bridge.build_identity import inputs_digest

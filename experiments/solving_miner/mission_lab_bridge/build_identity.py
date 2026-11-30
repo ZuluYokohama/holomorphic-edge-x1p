@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def inputs_digest(root=ROOT):
     entries={}
-    for path in sorted([*root.glob('src/*.c'),*root.glob('include/*.h'),root/'Makefile']):
+    for path in sorted([*root.glob('src/*.c'),*root.glob('include/*.h'),*root.glob('cuda/*.cu'),root/'Makefile']):
         entries[str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
     return hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
