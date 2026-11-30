@@ -143,6 +143,72 @@ static bool compare(const fixture_t *fixture, bool force_sat, bool force_conflic
     return ok;
 }
 
+/* r2: 18-variable instances near the 3-SAT threshold, solved with a 64-entry learned table so the
+   clause database must be reduced repeatedly. Each optimum is checked by exhaustive enumeration. */
+/* r2 heavy tier: 22 variables at a hard-clause ratio of about 4.3 with 70 soft clauses, so each case needs
+   hundreds of conflicts. This drives repeated reductions and Luby restarts (which begin after 128 conflicts). */
+#define STRESS_MAX_VARS 22u
+#define STRESS_MAX_ROWS 165u
+#define HEAVY_CASES 8u
+
+typedef struct {
+    hx1p_clause_t rows[STRESS_MAX_ROWS];
+    int32_t lits[STRESS_MAX_ROWS * 3];
+    hx1p_wcnf_t formula;
+} stress_t;
+
+typedef struct {
+    uint64_t reductions, restarts, conflicts;
+} stress_stats_t;
+
+static bool stress_case(uint32_t seed, uint32_t vars, uint32_t hard_rows, uint32_t rows, stress_stats_t *stats)
+{
+    static stress_t s;
+    s.formula = (hx1p_wcnf_t){.variables = vars, .rows = s.rows, .literals = s.lits};
+    uint32_t goal = sample(&seed);
+    for (uint32_t j = 0; j < rows; ++j) {
+        const bool hard = j < hard_rows;
+        const uint32_t size = hard ? 3u : 1u + sample(&seed) % 2u;
+        const uint32_t begin = s.formula.literal_count;
+        for (uint32_t k = 0; k < size; ++k) {
+            int32_t v = (int32_t)(1 + sample(&seed) % vars);
+            int32_t lit = (sample(&seed) & 1) != 0 ? v : -v;
+            if (hard && k == 0) {   /* plant a model so every case is feasible */
+                lit = (goal & (1u << (v - 1))) != 0 ? v : -v;
+            }
+            s.lits[s.formula.literal_count++] = lit;
+        }
+        s.rows[s.formula.clauses++] = (hx1p_clause_t){begin, size, hard ? 0u : 1u + sample(&seed) % 97u};
+    }
+    hx1p_u128_t best = {UINT64_MAX, UINT64_MAX};
+    for (uint32_t bits = 0; bits < (1u << vars); ++bits) {
+        hx1p_u128_t cost;
+        if (oracle_cost(&s.formula, bits, &cost) && hx1p_cost_cmp(cost, best) < 0) {
+            best = cost;
+        }
+    }
+    hx1p_arena_t arena;
+    if (!hx1p_arena_init(&arena, (size_t)2 << 20)) {
+        return false;
+    }
+    int8_t model[STRESS_MAX_VARS + 1] = {0};
+    const hx1p_search_hooks_t hooks = {.seed = seed, .max_learned = 64};
+    hx1p_search_result_t found = hx1p_cpu_solve_hooked(&s.formula, &arena, model, &hooks);
+    stats->reductions += found.reductions;
+    stats->restarts += found.restarts;
+    stats->conflicts += found.conflicts;
+    uint32_t bits = 0;
+    for (uint32_t i = 1; i <= vars; ++i) {
+        bits |= model[i] > 0 ? 1u << (i - 1) : 0u;
+    }
+    hx1p_u128_t evaluated;
+    bool ok = !found.resource_limit && hx1p_arena_ok(&arena) && found.status == HX1P_OPTIMUM &&
+              hx1p_cost_cmp(found.cost, best) == 0 && oracle_cost(&s.formula, bits, &evaluated) &&
+              hx1p_cost_cmp(evaluated, best) == 0;
+    hx1p_arena_destroy(&arena);
+    return ok;
+}
+
 int main(void)
 {
     fixture_t fixture;
@@ -160,10 +226,28 @@ int main(void)
         generated(&fixture, UINT32_C(0xaefd7512) + i * UINT32_C(0x592ef01), false);
         differential += compare(&fixture, false, false, &water, &learned) ? 1u : 0u;
     }
-    bool ok = unsat && optima == 5 && differential == 128 && learned > 0 && water < HX1P_ARENA_LIMIT;
+    unsigned stress = 0;
+    stress_stats_t light = {0};
+    for (uint32_t i = 0; i < 24; ++i) {
+        stress += stress_case(UINT32_C(0x3c6ef372) + i * UINT32_C(0x9e3779b9), 18u, 80u, 110u, &light) ? 1u : 0u;
+    }
+    unsigned heavy = 0;
+    stress_stats_t deep = {0};
+    for (uint32_t i = 0; i < HEAVY_CASES; ++i) {
+        heavy += stress_case(UINT32_C(0x510e527f) + i * UINT32_C(0x7f4a7c15), STRESS_MAX_VARS, 95u,
+                             STRESS_MAX_ROWS, &deep) ? 1u : 0u;
+    }
+    bool ok = unsat && optima == 5 && differential == 128 && learned > 0 && water < HX1P_ARENA_LIMIT &&
+              stress == 24 && light.reductions > 0 && heavy == HEAVY_CASES &&
+              deep.reductions >= HEAVY_CASES && deep.restarts > 0;
     printf("{\"passed\":%s,\"hard_unsat\":%s,\"optima\":%u,\"differential\":%u,"
-           "\"learned\":%llu,\"arena_high_water_bytes\":%zu}\n",
+           "\"learned\":%llu,\"arena_high_water_bytes\":%zu,\"db_stress\":%u,\"db_reductions\":%llu,"
+           "\"restarts\":%llu,\"conflicts\":%llu,\"heavy\":%u,\"heavy_reductions\":%llu,"
+           "\"heavy_restarts\":%llu,\"heavy_conflicts\":%llu}\n",
            ok ? "true" : "false", unsat ? "true" : "false", optima, differential,
-           (unsigned long long)learned, water);
+           (unsigned long long)learned, water, stress, (unsigned long long)light.reductions,
+           (unsigned long long)light.restarts, (unsigned long long)light.conflicts, heavy,
+           (unsigned long long)deep.reductions, (unsigned long long)deep.restarts,
+           (unsigned long long)deep.conflicts);
     return ok ? 0 : 1;
 }

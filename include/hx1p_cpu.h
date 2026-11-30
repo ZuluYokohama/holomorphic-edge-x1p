@@ -12,7 +12,19 @@ typedef struct {
     uint32_t assumptions_applied;
     uint32_t learned_capacity;
     bool resource_limit;
+    /* r2: learned-clause database reductions and Luby restarts inside one search. */
+    uint64_t reductions;
+    uint64_t restarts;
 } hx1p_search_result_t;
+
+/* r2: read-only soft-clause occurrence index, built once and shared by all CDCL workers.
+   occ[heads[l] .. heads[l + 1]) lists the soft ordinals that contain literal index l. */
+typedef struct {
+    uint32_t soft_count;
+    uint32_t *rows;   /* soft ordinal -> formula row */
+    uint32_t *heads;  /* 2 * (variables + 1) + 1 entries */
+    uint32_t *occ;
+} hx1p_soft_index_t;
 
 typedef struct {
     void *context;
@@ -24,7 +36,14 @@ typedef struct {
     /* A restricted replay with this cutoff proves whether it can improve it. */
     const hx1p_u128_t *strict_cutoff;
     uint32_t max_learned;
+    /* Optional shared index; when NULL the solver builds a private one in its arena. */
+    const hx1p_soft_index_t *soft;
 } hx1p_search_hooks_t;
+
+size_t hx1p_soft_index_bytes(const hx1p_wcnf_t *formula);
+bool hx1p_soft_index_build(const hx1p_wcnf_t *formula, hx1p_arena_t *arena, hx1p_soft_index_t *out);
+/* Smallest arena slice in which one worker can start a search (shared index excluded). */
+size_t hx1p_cpu_min_bytes(const hx1p_wcnf_t *formula);
 
 /* assignment has variables + 1 entries. The solver never modifies the WCNF. */
 hx1p_search_result_t hx1p_cpu_solve(const hx1p_wcnf_t *formula, hx1p_arena_t *arena, int8_t *assignment);

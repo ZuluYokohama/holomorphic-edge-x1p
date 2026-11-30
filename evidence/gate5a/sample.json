@@ -1,0 +1,234 @@
+{
+ "fit_report": "fit_anytime.jsonl",
+ "fit_report_sha256": "4dbc4a10a6c6a65e76322af1a508e45875d2694dd9950fe1fa519410b952c33a",
+ "instances": [
+  {
+   "best_cost": "274985739",
+   "bytes": 1776176,
+   "family": "BTBNSL",
+   "instance": "BTBNSL_wt-Rounded_BTWBNSL_Flag.BIC_TWBound_3.wcnf.xz",
+   "sha256": "732117d2b07fb1cc073843076092a3bfae50eb4901ff4d8590de52b708605949"
+  },
+  {
+   "best_cost": "56309",
+   "bytes": 27745234,
+   "family": "CSG",
+   "instance": "CSG_wt-CSGNaive140-140-6.wcnf.xz",
+   "sha256": "8c6a62d24ef4e0cfe563658c4d6b18b946cca3baf78aae99d40ff660e351122d"
+  },
+  {
+   "best_cost": "171",
+   "bytes": 76619,
+   "family": "MaxSATQueriesinInterpretableClassifiers",
+   "instance": "MaxSATQueriesinInterpretableClassifiers_wt-heart_train_1_CNF_3_5.wcnf.xz",
+   "sha256": "b1088e0a014d7c50305078fd2d86d63fd32d3206dccc16cc7f013e48f6d4950a"
+  },
+  {
+   "best_cost": "92485",
+   "bytes": 37976057,
+   "family": "ParametricRBACMaintenance",
+   "instance": "ParametricRBACMaintenance_mse20_wt-role_domino_multiple_0.3_9.wcnf.xz",
+   "sha256": "808a0ee5634ff3caa29b707e99806934bfce3ee58353d82e00b011276aed04de"
+  },
+  {
+   "best_cost": "115",
+   "bytes": 2867685,
+   "family": "af-synthesis",
+   "instance": "af-synthesis_wt-af-synthesis_stb_50_40_6.wcnf.xz",
+   "sha256": "ad7d89fa5e5f5b0a2b8db92303ee48e93fc257c91907cfaf87167f397a7443fa"
+  },
+  {
+   "best_cost": "91349",
+   "bytes": 824248,
+   "family": "causal-discovery",
+   "instance": "causal-discovery_wt-causal_Bands_6_277.wcnf.xz",
+   "sha256": "8f9da8ccda298a34097dad9cd3b3cf42a94c03c82ed1db0c8bfd9670f9874036"
+  },
+  {
+   "best_cost": "32719676",
+   "bytes": 7564049,
+   "family": "correlation-clustering",
+   "instance": "correlation-clustering_wt-Rounded_CorrelationClustering_Protein1_BINARY_N400.wcnf.xz",
+   "sha256": "ca8e7946582be34cafe181e9b102affb08f4f5e90457da339669d100c8b79b5d"
+  },
+  {
+   "best_cost": "390",
+   "bytes": 8130526,
+   "family": "decision-tree-australian-credit-un-formula",
+   "instance": "decision-tree-australian-credit-un-formula_0.8_2021_atleast_15_max-3_reduced_incomplete_adaboost_5.wcnf.xz",
+   "sha256": "008d5a60ec06df255e19ff8cb311013557e315a5e67920bd456205e44244ba0b"
+  },
+  {
+   "best_cost": "122",
+   "bytes": 4006467,
+   "family": "decision-tree-heart-cleveland-un-formula",
+   "instance": "decision-tree-heart-cleveland-un-formula_0.8_2021_atleast_15_max-3_reduced_incomplete_adaboost_5.wcnf.xz",
+   "sha256": "abeb94c64843654329e35bdd1abe0d2062404090239855b138a99c1c8dcc2d23"
+  },
+  {
+   "best_cost": "108",
+   "bytes": 4771924,
+   "family": "decision-tree-primary-tumor-un-formula",
+   "instance": "decision-tree-primary-tumor-un-formula_0.8_2021_atleast_31_max-4_reduced_incomplete_adaboost_3.wcnf.xz",
+   "sha256": "ea4cebd35d032e9a3630404eeb513a37389b9d927ef44a1df994473f79597dc5"
+  },
+  {
+   "best_cost": "177",
+   "bytes": 7437552,
+   "family": "decision-tree-tic-tac-toe-un-formula",
+   "instance": "decision-tree-tic-tac-toe-un-formula_0.8_2021_atleast_31_max-4_reduced_incomplete_adaboost_2.wcnf.xz",
+   "sha256": "6df70c8ec9e7ec0701ddec07f071e291d1ab0f6c838254c40fbf42d151a9c3d6"
+  },
+  {
+   "best_cost": "800",
+   "bytes": 239422,
+   "family": "drmx-cryptogen",
+   "instance": "drmx-cryptogen_wt-threshold128_0.wcnf.xz",
+   "sha256": "c75eb4bfa47a294be8b3724b942b1a9468a5dada9a317b9fa70f6cf1e2a2c9d2"
+  },
+  {
+   "best_cost": "720",
+   "bytes": 662840,
+   "family": "frb",
+   "instance": "frb_wt-frb40-19-4.wcnf.xz",
+   "sha256": "711a73d91a7ea5506979ba044d8a28058f44e5247279923040ffbdca3f3b0d74"
+  },
+  {
+   "best_cost": "776",
+   "bytes": 5223303,
+   "family": "judgment-aggregation-ja-kemeny",
+   "instance": "judgment-aggregation-ja-kemeny-preflib-00049-00000300.wcnf.xz",
+   "sha256": "c26f74e5d998b793496e6e6e9294247c93a217326460aa880e6bd2da1f775f91"
+  },
+  {
+   "best_cost": "961",
+   "bytes": 4115446,
+   "family": "lisbon-wedding",
+   "instance": "lisbon-wedding_wt-lisbon-wedding-1-18.wcnf.xz",
+   "sha256": "ea855b65e9bb54574241ea3057239d471b0ecb23bb60417011faf75f1d83d54c"
+  },
+  {
+   "best_cost": "126",
+   "bytes": 9469331,
+   "family": "max-realizability",
+   "instance": "max-realizability_wt-power-distribution_11_6.wcnf.xz",
+   "sha256": "f12f32aae00fcac19f24ec36659bf29c4874e2133059e97a83ec80b3cc49f1f5"
+  },
+  {
+   "best_cost": "138",
+   "bytes": 2784946,
+   "family": "metro",
+   "instance": "metro_wt-metro_8_8_5_20_10_6_500_1_3.lp.sm-extracted.wcnf.xz",
+   "sha256": "10611d9dde7871ea038da0a3af59ba5ce1427709ce65fcfb4f5d5a670d01c4be"
+  },
+  {
+   "best_cost": "51691",
+   "bytes": 57232,
+   "family": "mpe",
+   "instance": "mpe_wt-random-net-60-3_network-7.net.wcnf.xz",
+   "sha256": "79edff518981ad8cf7a710116b26f7967033259e3a50cb3b3e7c697ac32fa197"
+  },
+  {
+   "best_cost": "257",
+   "bytes": 2708259,
+   "family": "preference",
+   "instance": "preference_planning_wt-WCNF_pathways_p16.wcnf.xz",
+   "sha256": "7aeba0128bfcd5771eb17c19a2b12810eeb988a069dbc7f01418d45943bc0de7"
+  },
+  {
+   "best_cost": "2407",
+   "bytes": 38025994,
+   "family": "protein",
+   "instance": "protein_ins_wt-p1.wcnf.t.wcnf.xz",
+   "sha256": "dc4f5818e9e561d52a6904860cead766e8797c92628e700da2c2dc95347d575c"
+  },
+  {
+   "best_cost": "-1",
+   "bytes": 1809281,
+   "family": "pseudoBoolean",
+   "instance": "pseudoBoolean_wt-normalized-mps-v2-20-10-mod010.opb.msat.wcnf.xz",
+   "sha256": "208c381e06bfbac674f29f929ce71e26636f00594aea98fae63bf7b156dbf9f4"
+  },
+  {
+   "best_cost": "27",
+   "bytes": 5826282,
+   "family": "quantum-circuit-grover-noancilla",
+   "instance": "quantum-circuit-grover-noancilla_4_52_ibmq-casablanca_7.wcnf.xz",
+   "sha256": "51cc4e01859be5a9f51807d9a02d438dbeba66009a78e165c527755655b7fc00"
+  },
+  {
+   "best_cost": "24",
+   "bytes": 1944564,
+   "family": "quantum-circuit-qgan",
+   "instance": "quantum-circuit-qgan_6_15_ibmq-casablanca_7.wcnf.xz",
+   "sha256": "8fd2216abdf5cbe2521c9d04456d7cd9eede0b96e43506e1f656d9376d1bbda8"
+  },
+  {
+   "best_cost": "3271",
+   "bytes": 18030825,
+   "family": "railway-transport",
+   "instance": "railway-transport_wt-bf2030fvcons.wcnf.xz",
+   "sha256": "49926176e4e8c27efff4b3f4803e6baea2701eb1b69f47ab81d393c2ae6c3182"
+  },
+  {
+   "best_cost": "318",
+   "bytes": 12543,
+   "family": "ramsey",
+   "instance": "ramsey_wt-ram_k3_n11.ra1.wcnf.xz",
+   "sha256": "7d949c64d7a32933271f87b3b0c02a29c2d1a088d30e05d0d0d7b893fb4efa7b"
+  },
+  {
+   "best_cost": "394748",
+   "bytes": 56789569,
+   "family": "relational-inference",
+   "instance": "relational-inference_wt-ar-2.wcnf.xz",
+   "sha256": "84f4f08bcd8902f25399b78992f618ecc0c7e0b5a5d8d940b0f77c23dac013f0"
+  },
+  {
+   "best_cost": "174",
+   "bytes": 3069152,
+   "family": "setcover",
+   "instance": "setcover_wt-rail507.wcnf.xz",
+   "sha256": "aa6c8eb3576cb6de03412a1e2bfc78fc5644061d898098fb4519dc7d35f0941b"
+  },
+  {
+   "best_cost": "459570",
+   "bytes": 834725,
+   "family": "spot5",
+   "instance": "spot5_wt-1407.wcsp.log.wcnf.xz",
+   "sha256": "8d5599f8f70e738688b07b05f755ee6f26cf4ad472db8552a4c6b3b4bbaf0a57"
+  },
+  {
+   "best_cost": "16",
+   "bytes": 39983794,
+   "family": "switchingactivitymaximization-SwitchingActivityMaximization",
+   "instance": "switchingactivitymaximization-SwitchingActivityMaximization_OpenRISC1200_74.wcnf.xz",
+   "sha256": "65f256e274093e516d12dec85072ee2aa6b81cd320452b5695e12db4b5e7ddec"
+  },
+  {
+   "best_cost": "224",
+   "bytes": 1600029,
+   "family": "synplicate",
+   "instance": "synplicate_new-synplicate_complete_tree_arity2_feature_4_size_11_ms_0_25_0_erm.wcnf.xz",
+   "sha256": "4677a061cd3726ac0326ed36e23bd8a1d7d76cd2693eb20fd924780248aa2d47"
+  },
+  {
+   "best_cost": "2958",
+   "bytes": 2917823,
+   "family": "tcp",
+   "instance": "tcp_wt-tcp_students_112_it_13.wcnf.xz",
+   "sha256": "a77ce1844d9ea1b9862e49139e43e1c52a5febe6e53ccc1ef182d257e0dcaa0f"
+  },
+  {
+   "best_cost": "4",
+   "bytes": 31024609,
+   "family": "timetabling",
+   "instance": "timetabling_wt-comp10.wcnf.xz",
+   "sha256": "1ca5c6fc5f8581a2c4506a633fd30fef2848618703ae27630bcf7909d3716506"
+  }
+ ],
+ "rule": "one fitting instance per family, random.Random(seed).choice over sorted names",
+ "schema": "hhx-edge-x1p.gate5a-sample.v1",
+ "seed": 20261129,
+ "source": "mse24-anytime-weighted.zip"
+}

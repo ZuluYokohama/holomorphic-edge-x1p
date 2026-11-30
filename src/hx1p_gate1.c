@@ -15,12 +15,19 @@
 #define CPU_WORKERS 4u
 #define MAX_VALIDATIONS 128u
 #define MAX_GUIDANCE 16u
-#define HOST_BUDGET ((size_t)32 * 1024 * 1024)
+/* r2: no fixed host window. One pool of HX1P_ARENA_LIMIT minus the verifier charge is split by
+   plan_budget() between the formula, the CDCL workers, the Adreno session and the HTP slice. */
+#define HTP_SLICE ((size_t)8 * 1024 * 1024)
+#define PLAN_SLACK ((size_t)256 * 1024)
 #ifndef STUDY_MAX_LEARNED
 #define STUDY_MAX_LEARNED 16384u
 #endif
 #ifndef HX1P_GATE3
 #define HX1P_GATE3 0
+#endif
+#if defined(_MSC_VER)
+/* HX1P_GATE3 is a deliberate compile-time switch; with it at 0, `HX1P_GATE3 && x` is constant. */
+#pragma warning(disable : 4127)
 #endif
 #ifndef HX1P_GATE3_ADRENO
 #define HX1P_GATE3_ADRENO 0
@@ -141,6 +148,17 @@ struct pilot_t {
     bool validation_capacity;
     LONG producers;
     uint32_t free_count;
+    /* r2 memory plan */
+    unsigned int cpu_workers;
+    uint32_t gpu_stride;
+    size_t worker_bytes;
+    size_t gpu_slice_bytes;
+    size_t gpu_device_budget;
+    size_t plan_room;
+    bool plan_cpu_off;
+    bool plan_gpu_off;
+    const char *plan_note;
+    hx1p_soft_index_t soft;
     size_t verifier_charge;
     size_t verifier_high_water;
     int8_t *fixed;
@@ -178,8 +196,8 @@ static int64_t qpc(void)
     return tick.QuadPart;
 }
 
-static bool cpu_enabled(const pilot_t *run) { return run->arm != L'B'; }
-static bool gpu_enabled(const pilot_t *run) { return run->arm != L'A'; }
+static bool cpu_enabled(const pilot_t *run) { return run->arm != L'B' && !run->plan_cpu_off; }
+static bool gpu_enabled(const pilot_t *run) { return run->arm != L'A' && !run->plan_gpu_off; }
 static bool hybrid(const pilot_t *run) { return run->arm == L'C' || run->arm == L'D'; }
 
 static bool pin_thread(KAFFINITY mask)
@@ -490,7 +508,7 @@ static void run_study_cpu(cpu_worker_t *worker)
     bool have_floor = false;
     hx1p_u128_t floor = {0};
     hx1p_search_hooks_t hooks = {.context = worker, .stop = cpu_stop, .candidate = cpu_candidate,
-                                .max_learned = STUDY_MAX_LEARNED};
+                                .max_learned = STUDY_MAX_LEARNED, .soft = &run->soft};
     while (available(run)) {
         if (worker->searches != 0) {
             hx1p_arena_reset_slice(&worker->arena);
@@ -574,7 +592,8 @@ static DWORD WINAPI run_cpu(void *opaque)
         run_study_cpu(worker);
     } else if (pinned) {
         hx1p_search_hooks_t hooks = {.context = worker, .seed = run->seed + worker->index,
-            .stop = cpu_stop, .candidate = cpu_candidate, .incumbent = hybrid(run) ? cpu_incumbent : NULL};
+            .stop = cpu_stop, .candidate = cpu_candidate, .incumbent = hybrid(run) ? cpu_incumbent : NULL,
+            .soft = &run->soft};
         worker->result = hx1p_cpu_solve_hooked(&run->formula, &worker->arena, worker->assignment, &hooks);
         if (worker->result.resource_limit) {
             InterlockedExchange(&run->failure, 1);
@@ -836,9 +855,9 @@ static DWORD WINAPI run_gpu(void *opaque)
     if (ready_thread(run, ACCEL_MASK)) {
         run->gpu_start = qpc();
         const hx1p_adreno_options_t options = {
-            .seed = run->seed, .chains = 192, .batch_stride = HX1P_GATE3_ADRENO ? 8 : 64, .max_steps = 192,
+            .seed = run->seed, .chains = 192, .batch_stride = run->gpu_stride, .max_steps = 192,
             .deadline_qpc = (uint64_t)run->deadline,
-            .memory_limit_bytes = run->gpu_arena.reserved_bytes + (HX1P_ARENA_LIMIT - HOST_BUDGET) - run->verifier_charge,
+            .memory_limit_bytes = run->gpu_arena.reserved_bytes + run->gpu_device_budget,
             .reverse = hybrid(run) ? gpu_reverse : NULL, .publish = gpu_candidate, .context = run,
             .continuous = HX1P_GATE3 != 0, .stop = HX1P_GATE3 ? gpu_stop : NULL,
             .shard_steps = HX1P_GATE3_ADRENO ? 16 : 0,
@@ -1039,9 +1058,65 @@ static bool order_partitions(pilot_t *run, size_t slots)
     return true;
 }
 
+static size_t round64_up(size_t bytes) { return (bytes + 63u) & ~(size_t)63u; }
+static size_t round64_down(size_t bytes) { return bytes & ~(size_t)63u; }
+
+/* r2: split one unified pool (HX1P_ARENA_LIMIT minus the verifier process charge) between the
+   loaded formula, the CDCL workers and the Adreno session, sized from the formula itself.
+   Degrades to one engine instead of failing; fails only when neither engine fits. */
+static bool plan_budget(pilot_t *run, bool want_cpu, bool want_gpu, size_t slots)
+{
+    const size_t limit = HX1P_ARENA_LIMIT - run->verifier_charge;
+    const size_t used = run->arena.committed_bytes + PLAN_SLACK;
+    const size_t htp = run->arm == L'D' ? HTP_SLICE : 0;
+    size_t room = limit > used + htp ? limit - used - htp : 0;
+    run->plan_room = room;
+    const size_t soft = want_cpu ? round64_up(hx1p_soft_index_bytes(&run->formula)) : 0;
+    const size_t per_worker_extra = 2u * round64_up(slots) + 128u;
+    const size_t cpu_min = round64_up(hx1p_cpu_min_bytes(&run->formula)) + per_worker_extra;
+    const bool segmented = HX1P_GATE3_ADRENO != 0;
+    const size_t gpu_host = round64_up(hx1p_adreno_host_bytes(&run->formula));
+    const uint32_t max_stride = HX1P_GATE3_ADRENO ? 8u : 64u;
+    run->gpu_stride = 0;
+    if (want_gpu && room > gpu_host) {
+        /* With a CPU partner the GPU first gets at most half; then whatever one worker leaves. */
+        const size_t caps[2] = {want_cpu ? room / 2u : room,
+                                want_cpu && room > soft + cpu_min ? room - soft - cpu_min : 0};
+        for (int pass = 0; pass < 2 && run->gpu_stride == 0; ++pass) {
+            for (uint32_t stride = max_stride; stride >= 1u; stride /= 2u) {
+                const size_t device = hx1p_adreno_device_bytes(&run->formula, stride, segmented);
+                if (gpu_host + device <= caps[pass]) {
+                    run->gpu_stride = stride;
+                    run->gpu_device_budget = device;
+                    break;
+                }
+            }
+        }
+    }
+    run->plan_gpu_off = run->gpu_stride == 0;
+    run->gpu_slice_bytes = run->plan_gpu_off ? 0 : gpu_host;
+    size_t cpu_room = room - (run->plan_gpu_off ? 0 : gpu_host + run->gpu_device_budget);
+    run->cpu_workers = 0;
+    if (want_cpu && cpu_room > soft + cpu_min) {
+        cpu_room -= soft;
+        const size_t n = cpu_room / cpu_min;
+        run->cpu_workers = (unsigned int)(n > CPU_WORKERS ? CPU_WORKERS : n);
+        /* Small formulas keep r1's 3 MiB slices; large ones get room proportional to need. */
+        const size_t cap = cpu_min * 4u > ((size_t)3 << 20) ? cpu_min * 4u : ((size_t)3 << 20);
+        size_t share = cpu_room / run->cpu_workers - per_worker_extra;
+        run->worker_bytes = round64_down(share < cap ? share : cap);
+    }
+    run->plan_cpu_off = run->cpu_workers == 0;
+    const bool cpu_on = want_cpu && !run->plan_cpu_off, gpu_on = want_gpu && !run->plan_gpu_off;
+    run->plan_note = cpu_on && gpu_on ? "hybrid" : cpu_on ? (want_gpu ? "gpu_excluded_memory" : "cpu_only") :
+                     gpu_on ? (want_cpu ? "cpu_excluded_memory" : "gpu_only") : "no_engine_fits";
+    return cpu_on || gpu_on;
+}
+
 static bool allocate(pilot_t *run)
 {
-    if (!hx1p_arena_init(&run->arena, HOST_BUDGET) || (!HX1P_GATE3 && !inspect_l2(run)) ||
+    run->plan_note = "load_failed";
+    if (!hx1p_arena_init(&run->arena, HX1P_ARENA_LIMIT) || (!HX1P_GATE3 && !inspect_l2(run)) ||
         hx1p_wcnf_load(run->input, &run->arena, &run->formula) != HX1P_OK || run->formula.variables == 0) {
         return false;
     }
@@ -1049,7 +1124,8 @@ static bool allocate(pilot_t *run)
     if (HX1P_GATE3) {
         /* The sealed verifier uses the same WCNF loader, followed by a byte per model slot. */
         run->verifier_charge = ((run->arena.used_bytes + slots + 4095u) & ~(size_t)4095u) + 4096u;
-        if (run->verifier_charge >= HX1P_ARENA_LIMIT - HOST_BUDGET || !inspect_l2(run)) { return false; }
+        run->plan_note = "formula_twice_exceeds_limit";   /* host copy plus verifier copy */
+        if (run->verifier_charge + run->arena.committed_bytes >= HX1P_ARENA_LIMIT || !inspect_l2(run)) { return false; }
     }
 #define FIELD(name, type) \
     run->name = hx1p_arena_alloc(&run->arena, slots, sizeof(type), 64); \
@@ -1088,22 +1164,25 @@ static bool allocate(pilot_t *run)
             if (impossible && !hx1p_cost_add(run->fixed_soft_bound, row.weight, &run->fixed_soft_bound)) { return false; }
         }
     }
+    const bool want_cpu = run->arm != L'B', want_gpu = run->arm != L'A';
+    if (want_cpu && HX1P_GATE3 && !order_partitions(run, slots)) { return false; }
+    if (!plan_budget(run, want_cpu, want_gpu, slots)) { return false; }
     if (cpu_enabled(run)) {
-        if (HX1P_GATE3 && !order_partitions(run, slots)) { return false; }
-        for (unsigned int i = 0; i < CPU_WORKERS; ++i) {
+        if (!hx1p_soft_index_build(&run->formula, &run->arena, &run->soft)) { return false; }
+        for (unsigned int i = 0; i < run->cpu_workers; ++i) {
             cpu_worker_t *cpu = &run->cpu[i];
             cpu->pilot = run;
             cpu->index = i;
             cpu->assignment = hx1p_arena_alloc(&run->arena, slots, 1, 64);
             if (HX1P_GATE3) { cpu->prefix = hx1p_arena_alloc(&run->arena, slots, 1, 64); }
-            if (cpu->assignment == NULL || (HX1P_GATE3 && cpu->prefix == NULL) || !hx1p_arena_slice(&run->arena,
-                    (HX1P_GATE3 ? 3u : 2u) * 1024u * 1024u, &cpu->arena)) {
+            if (cpu->assignment == NULL || (HX1P_GATE3 && cpu->prefix == NULL) ||
+                !hx1p_arena_slice(&run->arena, run->worker_bytes, &cpu->arena)) {
                 return false;
             }
         }
     }
-    return (!gpu_enabled(run) || hx1p_arena_slice(&run->arena, 8u * 1024u * 1024u, &run->gpu_arena)) &&
-           (run->arm != L'D' || hx1p_arena_slice(&run->arena, 8u * 1024u * 1024u, &run->htp_arena));
+    return (!gpu_enabled(run) || hx1p_arena_slice(&run->arena, run->gpu_slice_bytes, &run->gpu_arena)) &&
+           (run->arm != L'D' || hx1p_arena_slice(&run->arena, HTP_SLICE, &run->htp_arena));
 }
 
 static bool launch(pilot_t *run)
@@ -1130,7 +1209,7 @@ static bool launch(pilot_t *run)
         START(run_htp, run);
     }
     if (cpu_enabled(run)) {
-        for (unsigned int i = 0; i < CPU_WORKERS; ++i) {
+        for (unsigned int i = 0; i < run->cpu_workers; ++i) {
             START(run_cpu, &run->cpu[i]);
         }
     }
@@ -1216,7 +1295,7 @@ static void witnesses(const pilot_t *run, bool credited_only)
 static bool used_capacity(const pilot_t *run)
 {
     bool exhausted = run->validation_capacity || run->gpu_status == HX1P_LIMIT;
-    for (unsigned int i = 0; i < CPU_WORKERS; ++i) {
+    for (unsigned int i = 0; i < run->cpu_workers; ++i) {
         exhausted = exhausted || run->cpu[i].exhausted;
     }
     return exhausted;
@@ -1257,7 +1336,7 @@ static void emit_study(const pilot_t *run, bool passed)
     uint64_t resource_stops = 0, guided_resource_stops = 0, splits = 0, closed_leaves = 0;
     unsigned int exhausted = 0, timed_out = 0;
     fputs(",\"cpu\":{\"workers\":[", stdout);
-    for (unsigned int i = 0; cpu_enabled(run) && i < CPU_WORKERS; ++i) {
+    for (unsigned int i = 0; cpu_enabled(run) && i < run->cpu_workers; ++i) {
         const cpu_worker_t *worker = &run->cpu[i];
         bool timed = worker->finished >= run->deadline && run->deadline != 0 && !closed && !worker->exhausted;
         searches += worker->searches;
@@ -1313,7 +1392,7 @@ static void emit(const pilot_t *run, bool passed)
            cpu_enabled(run) ? run->origin : 0, run->cpu[0].entered_search, run->gpu_start, run->htp_start,
            run->verification_start, run->validation_count != 0 ? run->validations[0].qpc : 0,
            run->ended, cpu_enabled(run) ? 15u : 0u, gpu_enabled(run) ? 240u : 0u,
-           cpu_enabled(run) ? CPU_WORKERS : 0u, run->cpu_l2_bytes, run->accelerator_l2_bytes);
+           cpu_enabled(run) ? run->cpu_workers : 0u, run->cpu_l2_bytes, run->accelerator_l2_bytes);
     if (HX1P_GATE3) {
         int64_t active_end = run->closure_qpc != 0 ? run->closure_qpc : min(run->ended, run->deadline);
         printf(",\"deadline\":%" PRId64 ",\"active_end\":%" PRId64 ",\"active_elapsed_ms\":%.9f,\"teardown_ms\":%.9f",
@@ -1392,14 +1471,22 @@ static void emit(const pilot_t *run, bool passed)
            htp->qnn_status, htp->graph_executions, htp->graph_finalizations, htp->bucket_count,
            htp->refinements, htp->graph_cache_hits, htp->jacobi_fallbacks, htp->output_fingerprint,
            htp->first_finalized_qpc, htp->last_padded_rows, htp->last_padded_inner, htp->last_padded_columns,
-           run->arena.reserved_bytes + gpu->gpu_buffer_bytes + run->verifier_charge, memory.PeakWorkingSetSize, jbool(measured));
+           run->arena.committed_bytes + gpu->gpu_buffer_bytes + run->verifier_charge, memory.PeakWorkingSetSize, jbool(measured));
     if (HX1P_GATE3) {
         size_t gpu_charge = gpu->gpu_buffer_bytes == 0 ? 0 : gpu->accounted_bytes - run->gpu_arena.reserved_bytes;
         printf(",\"unified_accounted_bytes\":%zu,\"limit_bytes\":%zu,\"host_reserved_bytes\":%zu,"
+               "\"host_committed_bytes\":%zu,"
                "\"adreno_page_charge_bytes\":%zu,\"verifier_charge_bytes\":%zu,\"verifier_high_water_bytes\":%zu",
-               run->arena.reserved_bytes + gpu_charge + run->verifier_charge, HX1P_ARENA_LIMIT,
-               run->arena.reserved_bytes, gpu_charge, run->verifier_charge, run->verifier_high_water);
+               run->arena.committed_bytes + gpu_charge + run->verifier_charge, HX1P_ARENA_LIMIT,
+               run->arena.reserved_bytes, run->arena.committed_bytes, gpu_charge, run->verifier_charge,
+               run->verifier_high_water);
     }
+    printf(",\"budget\":{\"revision\":\"r2\",\"note\":");
+    jstring(run->plan_note != NULL ? run->plan_note : "unplanned");
+    printf(",\"room_bytes\":%zu,\"cpu_workers\":%u,\"worker_bytes\":%zu,\"gpu_stride\":%" PRIu32
+           ",\"gpu_host_bytes\":%zu,\"gpu_device_budget_bytes\":%zu,\"soft_clauses\":%" PRIu32 "}",
+           run->plan_room, run->cpu_workers, run->worker_bytes, run->gpu_stride, run->gpu_slice_bytes,
+           run->gpu_device_budget, run->soft.soft_count);
     fputs("},\"witnesses\":", stdout);
     witnesses(run, true);
     printf(",\"validations\":");
@@ -1462,7 +1549,8 @@ int wmain(int argc, wchar_t **argv)
     size_t gpu_charge = HX1P_GATE3 && run.gpu.gpu_buffer_bytes != 0 ?
         run.gpu.accounted_bytes - run.gpu_arena.reserved_bytes : run.gpu.gpu_buffer_bytes;
     bool passed = ran && gpu_ok && htp_ok && (HX1P_GATE3 ? !used_capacity(&run) : run.validation_count > 0) &&
-                  hx1p_arena_ok(&run.arena) && gpu_charge + run.verifier_charge <= HX1P_ARENA_LIMIT - HOST_BUDGET;
+                  hx1p_arena_ok(&run.arena) &&
+                  run.arena.committed_bytes + gpu_charge + run.verifier_charge <= HX1P_ARENA_LIMIT;
     emit(&run, passed);
     hx1p_arena_destroy(&run.arena);
     if (run.notify_start != NULL) { CloseHandle(run.notify_start); }

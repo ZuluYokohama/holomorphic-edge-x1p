@@ -167,7 +167,10 @@ def classify_native(value: dict, row: dict, budget_ms: int) -> tuple[bool, str, 
     arena_bytes = memory.get("unified_accounted_bytes")
     require(type(arena_bytes) is int and memory.get("measured") is True
             and 0 < memory.get("arena_bytes", 0) <= arena_bytes <= ARENA_LIMIT_BYTES
-            and arena_bytes == sum(memory[key] for key in ("host_reserved_bytes", "adreno_page_charge_bytes", "verifier_charge_bytes")),
+            # r2 accounts committed host bytes (one planned pool); r1 accounted the fixed 32 MiB reservation.
+            and arena_bytes == sum(memory[key] for key in (
+                "host_committed_bytes" if "host_committed_bytes" in memory else "host_reserved_bytes",
+                "adreno_page_charge_bytes", "verifier_charge_bytes")),
             "Calibration exceeded the native arena cap")
     elapsed = (clock["active_end"] - origin) * 1_000_000 // frequency
     reason = value.get("terminal_reason")

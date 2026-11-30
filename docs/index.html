@@ -68,7 +68,7 @@ svg .lbl{fill:var(--ink)}
 .tblwrap{overflow-x:auto}
 .heat td.h{font-family:"IBM Plex Mono",monospace;text-align:center;border-radius:4px}
 .gates{display:grid;gap:10px;grid-template-columns:1fr}
-@media(min-width:800px){.gates{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:800px){.gates{grid-template-columns:repeat(3,1fr)}}
 .gate{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:16px;position:relative}
 .gate .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
 .gate .s{position:absolute;top:14px;right:14px;font-size:11px;font-family:"IBM Plex Mono",monospace;padding:2px 8px;border-radius:999px}
@@ -86,7 +86,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px soli
 <div class="wrap">
 <header class="top">
   <div class="mark">Holomorphic Edge · X1P</div>
-  <nav><a href="#silicon">Silicon</a><a href="#results">Results</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="#reproduce">Reproduce</a><button class="toggle" id="theme">theme</button></nav>
+  <nav><a href="#silicon">Silicon</a><a href="#results">Results</a><a href="#baselines">Baselines</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="#reproduce">Reproduce</a><button class="toggle" id="theme">theme</button></nav>
 </header>
 
 <div class="hero">
@@ -97,7 +97,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="stat"><div class="v">768</div><div class="k">trials in the study, interrupted and resumed on purpose</div></div>
     <div class="stat"><div class="v">0.996</div><div class="k">mean verified score, CPU + GPU at 30 s (CPU alone: 0.943)</div></div>
     <div class="stat"><div class="v">5,329</div><div class="k">answers independently re-verified, with energy measured</div></div>
-    <div class="stat"><div class="v">4 / 5</div><div class="k">evidence gates passed; Gate 4 is pending</div></div>
+    <div class="stat"><div class="v">0.47</div><div class="k">MSE24 score at 60 s on 18 instances, level with HiGHS and behind the local-search leaders (0.92–0.94)</div></div>
   </div>
 </div>
 
@@ -136,6 +136,21 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px soli
   </div>
 </section>
 
+<section id="baselines">
+  <h2>Against established solvers</h2>
+  <p class="sub">Gate 5a: 32 MaxSAT Evaluation 2024 industrial instances, one per family, with a 60 s deadline. Every answer is re-verified by the same separate verifier. On these instances Holomorphic Edge does not lead. The scaling revision (r2.1) brought it from 0.09 to 0.47, level with the HiGHS integer-programming solver and about half the score of the best local-search solvers.</p>
+  <div class="chartbox">
+    <h3>Mean MSE anytime score, 18 instances where every solver ran cleanly</h3>
+    <p class="note">Dots are means; lines are 95% bootstrap intervals. A score of 1.0 means the solver matched the best known cost. HX uses 8 cores plus the GPU, and every baseline is single-threaded.</p>
+    <svg id="g5a" viewBox="0 0 900 330" width="100%" role="img" aria-label="Mean score with 95% intervals by solver on 18 MSE24 instances"></svg>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="card"><div class="role">What r2.1 fixed</div><p>The r1 solver was sized for the small Gate 3 instances: fixed 3 MiB worker slices, no learned-clause deletion, and a cost bound that rescanned every clause on every decision. r2.1 replaces these with one memory planner, clause watching in place, glue-based clause reduction, restarts and an O(1) incremental bound. The 64 MiB cap and exact verification are unchanged. In the 5 s screen, verified answers rose from 7 to 24 of 32 instances.</p></div>
+    <div class="card"><div class="role">What it did not fix</div><p>The GPU adds nothing here: one search step takes 2.5–3.6 s on these instances, so CPU + GPU and CPU alone score the same. Six instances can't fit, because the verifier needs its own copy of the formula within the 64 MiB. On the original Gate 3 study, r2.1 scored below r1's interval in one of four cells (CPU only, 30 s).</p></div>
+  </div>
+  <p style="margin-top:16px;font-size:14px;color:var(--muted)">Full tables, paired differences and the regression are in <a href="https://github.com/ZuluYokohama/holomorphic-edge-x1p/blob/main/GATE5A_VERDICT.md">GATE5A_VERDICT.md</a>.</p>
+</section>
+
 <section id="evidence">
   <h2>The evidence pipeline</h2>
   <p class="sub">Gates run in order, and each one needs a signed pass from the gate before it. Each receipt records hashes of the source, syntax tree, hardware, executables and raw evidence. An offline replay recomputes every gate's pass criteria and checks the authenticated chain head without running the hardware again.</p>
@@ -144,6 +159,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="gate"><span class="s pass">pass</span><div class="n">Gate 1</div><h4>Concurrent pilot</h4><p>240 / 240 runs: 20 frozen cases, 3 deadlines, 4 arms. Paired seeds, alternating order, and a complete list of every run the CPU alone won.</p></div>
     <div class="gate"><span class="s pass">pass</span><div class="n">Gate 2</div><h4>GPU determinism</h4><p>20 / 20 live trials and 10 bit-exact pairs: whole batch of 192 vs. 3 × 64 slices, and 229 vs. 3 × 64 + 37.</p></div>
     <div class="gate"><span class="s pass">pass</span><div class="n">Gate 3</div><h4>Resumable study</h4><p>768 trials with a deliberate mid-study interrupt and resume. Wilson intervals, censored timing statistics, scores and energy.</p></div>
+    <div class="gate"><span class="s pass">pass</span><div class="n">Gate 5a</div><h4>External baselines</h4><p>32 MSE24 instances against 6 established solvers at 60 s, each answer re-verified. Passes on complete evidence; HX does not lead.</p></div>
     <div class="gate"><span class="s pend">pending</span><div class="n">Gate 4</div><h4>Three-processor numerics</h4><p>27 matched systems: NPU Schur, GPU Schur and NEON Jacobi, with QNN profiles and cold and warm timings.</p></div>
   </div>
   <p style="margin-top:24px;font-size:14px;color:var(--muted)">Evidence from the scored run is in <a href="https://github.com/ZuluYokohama/holomorphic-edge-x1p/tree/main/evidence/run-20261129T090436Z-3d7f4c27">evidence/</a>: cohort, comparison, energy and telemetry tables plus the receipt chain. The full write-up is <a href="https://github.com/ZuluYokohama/holomorphic-edge-x1p/blob/main/PIPELINE_VERDICT.md">PIPELINE_VERDICT.md</a>.</p>
@@ -153,7 +169,8 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px soli
   <h2>What this does not show yet</h2>
   <p class="sub">These are stated here so nobody has to find them.</p>
   <ul class="limits">
-    <li><strong>No outside baselines.</strong> The instances come from this project's own generator. It has not yet been compared with established MaxSAT solvers or the MaxSAT Evaluation benchmarks.</li>
+    <li><strong>Behind the best solvers on outside benchmarks.</strong> On MaxSAT Evaluation instances, HX r2.1 scores about half of what tt-open-wbo-inc, SPB-MaxSAT and NuWLS score in 60 s. That comparison is a pilot: one seed and one deadline per instance.</li>
+    <li><strong>The GPU does not help on large instances yet.</strong> One step of the current kernel takes seconds on industrial formulas. A clause-parallel kernel is the next GPU step.</li>
     <li><strong>One device.</strong> Every result comes from a single X1P-42-100 laptop.</li>
     <li><strong>The NPU's contribution is unproven.</strong> Arm D does not beat Arm C, and the numerical comparison in Gate 4 has not run.</li>
     <li><strong>The GPU only helps with the CPU.</strong> GPU-only search found answers in 65 of 96 cases, and none in the F1 family.</li>
@@ -173,7 +190,7 @@ build\hhx_wcnf_verify.exe instance.wcnf run.log   # 0 = valid, 42 = rejected</pr
   <p style="font-size:14px;color:var(--muted)">The full specification is <a href="https://github.com/ZuluYokohama/holomorphic-edge-x1p/blob/main/SPEC_HHX_WOA_V1.md">SPEC_HHX_WOA_V1.md</a>.</p>
 </section>
 
-<footer>Holomorphic Edge X1P · research workbench · results as of 29 Nov 2026</footer>
+<footer>Holomorphic Edge X1P · research workbench · results as of 30 Nov 2026</footer>
 </div>
 
 <script>
@@ -224,6 +241,20 @@ function txt(p,x,y,s,a={}){const t=el('text',Object.assign({x,y},a),p);t.textCon
   Object.keys(d).forEach((k,i)=>{const y=22+i*26;txt(s,L-12,y+4,k,{'text-anchor':'end',class:'lbl'});
     el('line',{x1:L,x2:X(d[k]),y1:y,y2:y,stroke:C[k],'stroke-width':2,opacity:.4},s);
     el('circle',{cx:X(d[k]),cy:y,r:6,fill:C[k]},s);txt(s,X(d[k])+12,y+4,d[k]+' s',{class:'lbl'})});
+})();
+
+// Gate 5a dot + interval
+(function(){
+  const s=document.getElementById('g5a');
+  const d=[['tt-open-wbo-inc',.943,.900,.981,0],['SPB-MaxSAT',.933,.871,.983,0],['NuWLS',.921,.859,.973,0],['HiGHS',.553,.358,.739,0],
+    ['HX r2.1 · CPU',.474,.311,.636,1],['HX r2.1 · CPU+GPU',.461,.306,.617,1],['EvalMaxSAT',.120,.022,.250,0],
+    ['HX r1 · CPU+GPU',.103,0,.231,2],['HX r1 · CPU',.090,0,.208,2],['RC2',.056,0,.167,0]];
+  const L=170,R=860,X=v=>L+v*(R-L);
+  [0,.25,.5,.75,1].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:6,y2:300,stroke:'var(--line)'},s);txt(s,X(v),318,v.toFixed(2),{'text-anchor':'middle'})});
+  d.forEach(([n,m,lo,hi,k],i)=>{const y=20+i*28,col=k===1?'var(--c)':k===2?'var(--b)':'var(--a)';
+    txt(s,L-12,y+4,n,{'text-anchor':'end',class:k?'lbl':''});
+    el('line',{x1:X(lo),x2:X(hi),y1:y,y2:y,stroke:col,'stroke-width':2,opacity:.55},s);
+    el('circle',{cx:X(m),cy:y,r:6,fill:col},s);txt(s,X(hi)+10,y+4,m.toFixed(3),{class:'lbl'})});
 })();
 
 // theme toggle

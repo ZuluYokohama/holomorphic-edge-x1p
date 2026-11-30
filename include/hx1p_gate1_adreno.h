@@ -140,4 +140,9 @@ hx1p_result_t hx1p_adreno_solve(const hx1p_wcnf_t *formula, hx1p_arena_t *arena,
                                const wchar_t *kernel_path, const hx1p_adreno_options_t *options,
                                int8_t *assignment, hx1p_adreno_result_t *result);
 
+/* r2 memory planner: upper bounds for one session, computed from the whole formula
+   (the active graph after level-0 fixing is never larger). */
+size_t hx1p_adreno_host_bytes(const hx1p_wcnf_t *formula);
+size_t hx1p_adreno_device_bytes(const hx1p_wcnf_t *formula, uint32_t batch_stride, bool segmented);
+
 #endif
