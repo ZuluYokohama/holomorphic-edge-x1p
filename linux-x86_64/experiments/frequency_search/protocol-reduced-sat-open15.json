@@ -1,0 +1,12 @@
+{
+  "version": "reduced-sat-open15-v1",
+  "verdict": "engineering only, exposed cases",
+  "population": "All 15 previously opened FCC historical development and confirmation states, one positive and one analytically impossible negative per state.",
+  "prior_confirmation_publication": "135f1cd8bb9080c30d596c7f6e6909bb963bc01b",
+  "methods": ["sat_pb", "reduced_sat", "greedy", "propagation"],
+  "seeds": [20261130, 20261201],
+  "deadline_ns": 2000000000,
+  "caller_measurement": "Start at caller request serialization, stop after independent source checking before worker rearm. One warmed worker per arm, identical synthetic warmup before schedule. Rotate the four arms per request and reverse in the second pass. Count positive deadline misses at the full 2 seconds in nearest-rank p95.",
+  "ablation": "Measure the same presolver alone after the caller timing runs. Include input and remaining stations, channel values and forbidden pairs, and residual change budget. This in-process elapsed time excludes verifier, IPC and SAT/PB. Only SAT/PB versus reduced SAT/PB directly attributes the effect of the presolver.",
+  "replay": "Recheck every stored complete solution using source FCC constraints and original cap. Recompute structural reductions, schedule, metrics and data and source fingerprints, while retaining original wall observations."
+}
