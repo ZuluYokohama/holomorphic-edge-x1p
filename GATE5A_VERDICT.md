@@ -103,7 +103,7 @@ Gate 3 regression. Pass means r2.1's mean is at or above the lower bound of the 
 | Arm C, 10 s (96 jobs) | 0.961 [0.932, 0.985] | 0.961 | −0.001 [−0.032, +0.031] | pass |
 | Arm C, 30 s (12 jobs) | 0.979 [0.955, 1.000] | 0.986 | +0.007 [−0.031, +0.042] | pass |
 
-Most of the Arm A 30 s failure comes from one job, f4-frontier-01, where r2.1 finds a cost of 35 against r1's 23. At 10 s, r2.1 is worse than r1 on 6 of 24 jobs in family F4 (better on 2) and better on 6 of 24 in family F2 (worse on 2). Restarts or clause deletion probably cost r2.1 on F4, but no ablation has tested this yet. The r1 rerun matches the scored r1 run within its intervals, so the machine itself was stable.
+Most of the Arm A 30 s failure comes from one job, f4-frontier-01, where r2.1 finds a cost of 35 against r1's 23. At 10 s, r2.1 is worse than r1 on 6 of 24 jobs in family F4 (better on 2) and better on 6 of 24 in family F2 (worse on 2). A pre-registered ablation ([evidence/f4_ablation/](evidence/f4_ablation/README.md), 240 runs) traces the F4 loss to learned-clause reduction at both budgets, and to Luby restarts at 30 s. With both switched off, r2.1 beats r1 on F4. The likely mechanism is that r2.1 no longer re-seeds its workers: each runs one search for the whole budget, where r1 started hundreds of fresh searches seeded with the shared incumbent. A periodic re-search with reduction kept on has not been tested yet. The r1 rerun matches the scored r1 run within its intervals, so the machine itself was stable.
 
 ## Known limits of this result
 
