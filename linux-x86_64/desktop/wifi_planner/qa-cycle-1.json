@@ -1,0 +1,31 @@
+{
+  "application": "Home Wi-Fi Planner",
+  "version": "0.1.0",
+  "system": {
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "architecture": "x86_64",
+    "python": "3.14.4",
+    "gtk": "4.22.4",
+    "pygobject": "3.56.2",
+    "networkmanager": "1.54.3"
+  },
+  "artifacts": {
+    "build/home-wifi-planner_0.1.0_all.deb": "2827e8940505dda810323e17bdbc61ae029f2361120cf89ed78b9392efe053c5",
+    "build/native-preview.png": "78b359bc6773b56393f315c375d62c92752aadc45de30a499e5d0e870662afb6"
+  },
+  "checks": [
+    {"command": "/usr/bin/python3 -B -m unittest -v test_planner", "tests_passed": 6},
+    {"command": "./test-on-private-display.sh", "tests_passed": 1, "display": "Xvfb 1250x940x24, GTK X11 and Cairo", "exercised": "Home selection, router channel toggles, manual entry acceptance and rejection, report availability"},
+    {"command": "./build-deb.sh", "result": "Two builds from the same source produced byte-identical packages."},
+    {"check": "Staged package entry point", "result": "Extracted with dpkg-deb; desktop-file-validate passed and the usr/bin launcher opened the GTK application."},
+    {"check": "Native window inspection", "size_pixels": [970, 765], "result": "Inspected example source label, controls, channel scores and recommendation."},
+    {"check": "Read-only local NetworkManager cache", "result": "Read 2.4 GHz observations and distinguished radios outside the modeled band; no radio identifiers recorded."}
+  ],
+  "example": {"channel_scores": {"1": 92, "6": 97, "11": 24}, "current_channel": 6, "preferred_channel": 11, "modeled_point_reduction": 73},
+  "limitations": [
+    "Validated on one Ubuntu host using an extracted package; host-wide installation and additional Ubuntu releases were not tested.",
+    "GTK interaction tests exercise native widgets. Screen-reader end-to-end behavior and compact-window visual layout were not assessed in this cycle.",
+    "The cache and manual examples do not provide throughput measurements. A known non-20 MHz neighboring width blocks ranking; unknown widths are modeled at 20 MHz.",
+    "Read-only cache observations depend on adapter support and freshness. The application does not initiate a scan or write to a router."
+  ]
+}

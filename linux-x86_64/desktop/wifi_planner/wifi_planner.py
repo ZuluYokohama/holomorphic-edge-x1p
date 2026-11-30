@@ -1,0 +1,374 @@
+#!/usr/bin/python3
+"""Home Wi-Fi Planner — GTK4 application for local, user-directed channel planning."""
+from pathlib import Path
+import sys
+import threading
+
+import gi
+gi.require_version("Gtk", "4.0")
+gi.require_version("Gdk", "4.0")
+from gi.repository import Gdk, Gio, GLib, Gtk, Pango
+
+from model import CHANNELS, Survey, clock, compare, example, export_to, manual, points
+from network import load_survey
+
+
+def label(text="", style=None):
+    widget = Gtk.Label(label=text, xalign=0, wrap=True, selectable=False)
+    widget.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+    if style:
+        widget.add_css_class(style)
+    return widget
+
+
+def box(space=8, horizontal=False):
+    return Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL if horizontal else Gtk.Orientation.VERTICAL, spacing=space)
+
+
+def inset(widget, margin):
+    for side in ("top", "bottom", "start", "end"):
+        getattr(widget, "set_margin_" + side)(margin)
+
+
+def button(caption, callback):
+    widget = Gtk.Button(label=caption)
+    widget.connect("clicked", callback)
+    return widget
+
+
+def flow(maximum, minimum=1):
+    widget = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True,
+                         min_children_per_line=minimum, max_children_per_line=maximum,
+                         row_spacing=3, column_spacing=5, activate_on_single_click=False)
+    widget.set_valign(Gtk.Align.START)
+    return widget
+
+
+def add_to_flow(container, widget):
+    container.insert(widget, -1)
+    child = widget.get_parent()
+    child.set_focusable(False)
+
+
+def dropdown(items):
+    return Gtk.DropDown.new_from_strings(items)
+
+
+def name_control(widget, title):
+    widget.update_property([Gtk.AccessibleProperty.LABEL], [title])
+
+
+STATUSES = {
+    "choose_home": ("Identify your home radio", "Select your own access point, or confirm it is absent. Its signal is excluded from the comparison."),
+    "choose_channels": ("Select supported channels", "Check the 20 MHz channels available in your router’s 2.4 GHz settings."),
+    "no_observations": ("No 2.4 GHz observations", "Read Wi-Fi again after NetworkManager refreshes, or enter observations manually."),
+    "stale_home": ("Refresh the home observation", "The selected home radio has an unknown age or was last observed over five minutes ago."),
+    "no_neighbors": ("No fresh neighbors to compare", "The survey has no other usable 2.4 GHz observations. Read a fresh survey before choosing a channel."),
+    "unsupported_width": ("Wider or nonstandard radio present", "A neighboring radio reports a width other than 20 MHz. Its occupied spectrum cannot be determined from this survey."),
+}
+
+
+class Planner(Gtk.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app, title="Home Wi-Fi Planner", default_width=970, default_height=765)
+        self.updating = False
+        self.request = 0
+        self.active_dialog = None
+        self.survey = example()
+        self.report = None
+        self.export_button = button("Export report…", self.save)
+        self.export_button.set_tooltip_text("Save aggregate scores to a local JSON file")
+        bar = Gtk.HeaderBar()
+        bar.set_title_widget(Gtk.Label(label="Home Wi-Fi Planner"))
+        bar.pack_end(self.export_button)
+        self.set_titlebar(bar)
+
+        scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+        self.set_child(scroll)
+        page = box(12)
+        inset(page, 20)
+        scroll.set_child(page)
+        page.append(label("2.4 GHz channel planner", "planner-title"))
+        page.append(label("Compare your router’s 20 MHz channels using the Wi-Fi radios visible from one location."))
+        actions = flow(3)
+        actions.set_halign(Gtk.Align.START)
+        page.append(actions)
+        self.read_button = button("Read local Wi-Fi", self.read_wifi)
+        self.read_button.add_css_class("suggested-action")
+        for w in (self.read_button, button("Enter manually…", self.manual_dialog),
+                  button("Use example", lambda *_: self.set_survey(example()))):
+            add_to_flow(actions, w)
+        self.source_label = label()
+        self.source_label.add_css_class("channel")
+        page.append(self.source_label)
+        self.message = label()
+        self.message.set_visible(False)
+        page.append(self.message)
+
+        panels = box(12, horizontal=True)
+        panels.set_homogeneous(True)
+        page.append(panels)
+
+        def arrange(adjustment):
+            side_by_side = adjustment.get_page_size() >= 760
+            panels.set_orientation(Gtk.Orientation.HORIZONTAL if side_by_side else Gtk.Orientation.VERTICAL)
+            panels.set_homogeneous(side_by_side)
+        scroll.get_hadjustment().connect("changed", arrange)
+        settings = box(8)
+        settings.set_size_request(280, -1)
+        settings.add_css_class("panel")
+        panels.append(settings)
+        settings.append(label("Router settings", "section-title"))
+        settings.append(label("Home access point"))
+        self.home = dropdown(["Choose a radio…"])
+        name_control(self.home, "Home access point")
+        self.home.set_hexpand(True)
+        self.home.connect("notify::selected", self.refresh)
+        settings.append(self.home)
+        self.manual_current = box(4)
+        self.manual_current.append(label("Current router channel"))
+        self.current = dropdown(["Unknown"] + [str(ch) for ch in range(1, 15)])
+        name_control(self.current, "Current router channel")
+        self.current.connect("notify::selected", self.refresh)
+        self.manual_current.append(self.current)
+        settings.append(self.manual_current)
+        settings.append(label("Supported channels", "channel"))
+        settings.append(label("Select only channels offered by your router at 20 MHz.", "footnote"))
+        channels = flow(5)
+        settings.append(channels)
+        self.allowed = {}
+        for ch in CHANNELS:
+            tick = Gtk.CheckButton(label=str(ch))
+            name_control(tick, f"Router supports channel {ch}")
+            tick.connect("toggled", self.refresh)
+            self.allowed[ch] = tick
+            add_to_flow(channels, tick)
+
+        results = box(8)
+        results.set_size_request(280, -1)
+        results.add_css_class("panel")
+        results.add_css_class("result")
+        panels.append(results)
+        results.append(label("Channel comparison", "section-title"))
+        self.headline = label("", "result-title")
+        self.reason = label()
+        results.append(self.headline)
+        results.append(self.reason)
+        self.score_title = label("Overlap points", "channel")
+        results.append(self.score_title)
+        self.rows = box(4)
+        results.append(self.rows)
+        self.details = label("", "footnote")
+        results.append(self.details)
+        method = Gtk.Expander(label="How the score is calculated")
+        explanation = label("Each neighboring radio contributes its signal quality (0–100) multiplied by the fraction of its modeled 20 MHz band overlapping the candidate. The planner tests every selected channel. Lower scores indicate less modeled overlap. Unknown widths are assumed to be 20 MHz. Airtime, interference from other devices and throughput are not measured. Home radio identifiers stay in memory. Exports contain only aggregate results.")
+        inset(explanation, 8)
+        method.set_child(explanation)
+        page.append(method)
+        self.set_survey(self.survey)
+        self.timer = GLib.timeout_add_seconds(5, self.check_age)
+        self.connect("close-request", self.closing)
+
+    def closing(self, *_):
+        self.request += 1
+        GLib.source_remove(self.timer)
+        return False
+
+    def notice(self, text=""):
+        self.message.set_text(text)
+        self.message.set_visible(bool(text))
+
+    def set_survey(self, survey, note=""):
+        self.request += 1
+        self.read_button.set_sensitive(True)
+        self.updating = True
+        previous = self.survey
+        old_key = self.own_key() if hasattr(self, "keys") else None
+        self.survey = survey
+        self.keys = [None, ""] + [r.key for r in survey.radios]
+        names = ["Choose a radio…", "Home radio is absent"] + [
+            f"{r.label} · ch {r.channel}" + (f" · {r.key}" if survey.source == "NetworkManager" else "")
+            + (" · connected" if r.connected else "") for r in survey.radios]
+        self.home.set_model(Gtk.StringList.new(names))
+        same_live = previous.source == survey.source == "NetworkManager"
+        chosen = "home" if survey.source == "example" else old_key if same_live and old_key in self.keys else None
+        self.home.set_selected(self.keys.index(chosen))
+        if not same_live:
+            self.current.set_selected(0)
+            for ch, tick in self.allowed.items():
+                tick.set_active(survey.source == "example" and ch in (1, 6, 11))
+        self.source_label.set_text({"example": "Example survey  ·  fictional radios",
+                                    "manual": "Manual survey  ·  entered on this device",
+                                    "NetworkManager": "Local survey  ·  NetworkManager cache"}[survey.source])
+        self.notice(note)
+        self.updating = False
+        self.refresh()
+
+    def own_key(self):
+        i = self.home.get_selected()
+        return self.keys[i] if i < len(self.keys) else None
+
+    def check_age(self):
+        if self.survey.source != "example":
+            self.refresh()
+        return True
+
+    def refresh(self, *_):
+        if self.updating:
+            return
+        own = self.own_key()
+        self.manual_current.set_visible(own == "")
+        report = compare(self.survey, [ch for ch, w in self.allowed.items() if w.get_active()],
+                         own, self.current.get_selected() or None, clock())
+        if report == self.report:
+            return
+        self.report = report
+        while child := self.rows.get_first_child():
+            self.rows.remove(child)
+        ranked = report["status"] == "ranked"
+        self.export_button.set_sensitive(ranked)
+        self.score_title.set_visible(ranked)
+        if ranked:
+            preferred = report["preferred_channel"]
+            winners = report["best_channels"]
+            current = report["current_channel"]
+            if len(winners) == len(report["scores"]) and len(winners) > 1:
+                head = "All selected channels tie"
+            elif preferred == current:
+                head = f"Keep channel {current}"
+            else:
+                head = f"Channel {preferred}"
+            delta = report["reduction_twentieths"]
+            if len(report["scores"]) == 1:
+                why = "Only one supported channel is selected."
+            elif len(winners) > 1:
+                why = "Tied lowest: channels " + ", ".join(map(str, winners)) + "."
+            else:
+                why = "Lowest modeled overlap among your selected channels."
+            if delta is not None and delta > 0:
+                why += f" {points(delta)} points below current channel {current}."
+            elif current is not None and delta is None:
+                why += f" Current channel {current} is outside the selected set."
+            elif current is None:
+                why += " Current channel is unknown."
+            peak = max(entry["score_twentieths"] for entry in report["scores"]) or 1
+            for entry in report["scores"]:
+                ch, score = entry["channel"], entry["score_twentieths"]
+                row = box(6, horizontal=True)
+                ch_label = label(f"Ch {ch:>2}")
+                ch_label.set_width_chars(5)
+                row.append(ch_label)
+                meter = Gtk.ProgressBar(fraction=score / peak, hexpand=True, valign=Gtk.Align.CENTER)
+                name_control(meter, f"Channel {ch}, {points(score)} overlap points")
+                row.append(meter)
+                value = label(points(score), "channel")
+                value.set_width_chars(6)
+                value.set_xalign(1)
+                row.append(value)
+                self.rows.append(row)
+        else:
+            head, why = STATUSES[report["status"]]
+        self.headline.set_text(head)
+        self.reason.set_text(why)
+        c = report["counts"]
+        notes = [f"{c['neighbors']} fresh neighboring radio{'s' if c['neighbors'] != 1 else ''}" if self.survey.source != "example" else f"{c['neighbors']} example neighbors"] if own is not None else []
+        for key, caption in (("expired", "older than 5 min"), ("unknown_age", "unknown age"),
+                             ("unknown_width", "assumed 20 MHz"), ("other_width", "non-20 MHz"),
+                             ("other_band", "outside 2.4 GHz"), ("unreadable", "unreadable")):
+            if c[key]:
+                notes.append(f"{c[key]} {caption}")
+        self.details.set_text(" · ".join(notes))
+
+    def read_wifi(self, *_):
+        self.request += 1
+        token = self.request
+        self.read_button.set_sensitive(False)
+        self.notice("Reading the local Wi-Fi cache…")
+
+        def worker():
+            try:
+                survey, note = load_survey(), ""
+            except RuntimeError as exc:
+                survey, note = Survey("NetworkManager", ()), str(exc)
+            def done():
+                if self.request == token:
+                    self.set_survey(survey, note)
+                return False
+            GLib.idle_add(done)
+        threading.Thread(target=worker, daemon=True).start()
+
+    def manual_dialog(self, *_):
+        dialog = Gtk.Dialog(title="Enter observations", transient_for=self, modal=True)
+        self.active_dialog = dialog
+        dialog.set_default_size(460, 320)
+        dialog.add_button("Cancel", Gtk.ResponseType.CANCEL)
+        dialog.add_button("Use observations", Gtk.ResponseType.OK)
+        content = dialog.get_content_area()
+        inset(content, 14)
+        content.set_spacing(7)
+        content.append(label("Enter one 20 MHz radio per line, including your home radio if observed."))
+        content.append(label("Use channel, signal percentage, and optional age in seconds. For example, 6, 75, 20.", "footnote"))
+        text = Gtk.TextView(monospace=True, wrap_mode=Gtk.WrapMode.WORD_CHAR)
+        name_control(text, "Radio observations")
+        scroll = Gtk.ScrolledWindow(vexpand=True, min_content_height=90)
+        scroll.set_child(text)
+        content.append(scroll)
+        error = label()
+        content.append(error)
+
+        def response(_, response_id):
+            if response_id == Gtk.ResponseType.OK:
+                buf = text.get_buffer()
+                try:
+                    survey = manual(buf.get_text(*buf.get_bounds(), True), clock())
+                except ValueError as exc:
+                    error.set_text(str(exc))
+                    return
+                self.set_survey(survey)
+            dialog.destroy()
+            self.active_dialog = None
+        dialog.connect("response", response)
+        dialog.present()
+
+    def save(self, *_):
+        self.refresh()
+        if self.report["status"] != "ranked":
+            return
+        report = self.report
+        chooser = Gtk.FileChooserNative.new("Save aggregate channel report", self, Gtk.FileChooserAction.SAVE, "Save", "Cancel")
+        self.active_dialog = chooser
+        chooser.set_current_name("wifi-channel-report.json")
+
+        def response(_, answer):
+            if answer == Gtk.ResponseType.ACCEPT:
+                file = chooser.get_file()
+                path = file.get_path() if file else None
+                try:
+                    if not path:
+                        raise ValueError("Choose a local file.")
+                    export_to(path, report)
+                    self.notice("Saved the aggregate report.")
+                except (OSError, ValueError):
+                    self.notice("Could not save the report. Choose a writable local file.")
+            chooser.destroy()
+            self.active_dialog = None
+        chooser.connect("response", response)
+        chooser.show()
+
+
+class Application(Gtk.Application):
+    def __init__(self):
+        super().__init__(application_id="org.missionlab.HomeWifiPlanner", flags=Gio.ApplicationFlags.FLAGS_NONE)
+
+    def do_activate(self):
+        window = self.get_active_window()
+        if not window:
+            style = Gtk.CssProvider()
+            style.load_from_path(str(Path(__file__).with_name("style.css")))
+            Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            window = Planner(self)
+        window.present()
+
+
+if __name__ == "__main__":
+    sys.exit(Application().run(sys.argv))

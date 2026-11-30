@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Home Wi-Fi Planner
+Comment=Compare supported 2.4 GHz channels using a local radio survey
+Exec=home-wifi-planner
+Icon=network-wireless
+Terminal=false
+Categories=Network;
+Keywords=Wi-Fi;Wireless;Router;Channel;
+StartupNotify=true

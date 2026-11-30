@@ -1,0 +1,11 @@
+window { background: @theme_bg_color; }
+headerbar { box-shadow: none; }
+.planner-title { font-size: 24pt; font-weight: 800; }
+.section-title { font-size: 14pt; font-weight: 700; }
+.result-title { font-size: 21pt; font-weight: 800; }
+.panel { border: 1px solid alpha(currentColor, .18); border-radius: 14px; padding: 16px; }
+.result { background-color: alpha(@theme_selected_bg_color, .10); }
+.channel { font-weight: 700; }
+progressbar trough { min-height: 9px; border-radius: 6px; background-color: alpha(currentColor, .13); }
+progressbar progress { min-height: 9px; border-radius: 6px; }
+.footnote { font-size: .92em; }
