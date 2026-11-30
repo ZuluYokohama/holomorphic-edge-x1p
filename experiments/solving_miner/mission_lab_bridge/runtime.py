@@ -41,6 +41,26 @@ def atomic_json(path, value):
             os.unlink(name)
 
 
+def atomic_npz(path, **arrays):
+    """Publish bounded numeric arrays atomically; object/pickle payloads are forbidden."""
+    import numpy as np
+    values={key:np.asarray(value) for key,value in arrays.items()}
+    if any(value.dtype.hasobject or value.dtype.kind not in 'biufc' for value in values.values()):
+        raise ValueError('numeric pickle-free arrays required')
+    if sum(value.nbytes for value in values.values())>16*1024*1024:raise ValueError('numeric trace cap exceeded')
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    fd,name=tempfile.mkstemp(dir=path.parent,prefix='.pending-')
+    try:
+        with os.fdopen(fd,'wb') as out:
+            np.savez_compressed(out,**values);out.flush();os.fsync(out.fileno())
+        os.replace(name,path)
+        directory=os.open(path.parent,os.O_DIRECTORY)
+        try:os.fsync(directory)
+        finally:os.close(directory)
+    finally:
+        if os.path.exists(name):os.unlink(name)
+
+
 def raw_ns():
     return time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
 
@@ -124,8 +144,15 @@ class ProcessFailure(RuntimeError):
         self.returncode=code;self.stdout=stdout;self.stderr=stderr
 
 
-def bounded_process(argv, timeout, input_data=None, **kwargs):
+def process_identity(pid):
+    try:mask=sorted(os.sched_getaffinity(pid))
+    except ProcessLookupError:mask=None
+    return {'cpu_affinity_mask':mask,'affinity_observed':mask is not None}
+
+
+def bounded_process(argv, timeout, input_data=None, process_metadata=None, **kwargs):
     p = subprocess.Popen(guarded_argv(argv), start_new_session=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)
+    if process_metadata is not None:process_metadata.update(process_identity(p.pid))
     try:
         deadline=time.monotonic()+timeout
         while True:
@@ -187,9 +214,11 @@ def ram_scratch(required_bytes):
 def _solve_staged(instance,flags,seed,propagation_fuel,conflict_fuel,wall_ns,guide):
     from mission_lab_bridge.build_identity import require_binary
     binary,binary_hash = require_binary('solver_runner')
+    metadata={}
     output, _ = bounded_process([str(binary), str(instance), str(flags), str(seed), str(propagation_fuel),
-                                str(conflict_fuel), str(wall_ns), str(int(guide))], timeout=5)
+                                str(conflict_fuel), str(wall_ns), str(int(guide))], timeout=5,process_metadata=metadata)
     r = json.loads(output)
+    r.update(metadata)
     r["status"] = decode("archive-r4", r["raw_status"])
     r["binary_sha256"] = binary_hash
     if r["status"] in ("feasible", "optimum_reported"):

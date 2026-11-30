@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import re
 import subprocess
 import tempfile
 import time
@@ -11,7 +12,36 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from mission_lab_bridge.runtime import Budget, atomic_json, solve_verified
+from mission_lab_bridge.runtime import Budget, atomic_json, atomic_npz, solve_verified
+
+
+def numeric_record(record,path):
+    """Keep assignments in typed NPZ; JSON receipts retain their hashes."""
+    import numpy as np
+    value=dict(record);model=value.pop('model','')
+    if not isinstance(model,str) or set(model)-{'0','1'}:raise ValueError('invalid witness trace')
+    cost=int(value.get('cost','0'))
+    if not 0<=cost<1<<128:raise ValueError('invalid trace cost')
+    atomic_npz(path,model=np.array([1 if bit=='1' else -1 for bit in model],dtype=np.int8),
+               cost_u64=np.array([cost&((1<<64)-1),cost>>64],dtype=np.uint64),
+               timing_ns=np.array([value.get('elapsed_ns',0),value.get('pcg_ns',0)],dtype=np.uint64))
+    value['trace_npz_sha256']=hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return value
+
+
+def load_numeric_record(path):
+    import numpy as np
+    value=json.loads(Path(path).read_text());trace=Path(path).with_suffix('.npz')
+    if hashlib.sha256(trace.read_bytes()).hexdigest()!=value['trace_npz_sha256']:raise ValueError('cached numeric trace corrupted')
+    with np.load(trace,allow_pickle=False) as arrays:
+        model=arrays['model'];cost=arrays['cost_u64'];timing=arrays['timing_ns']
+        if model.dtype!=np.int8 or model.ndim!=1 or not np.all((model==1)|(model==-1)):
+            raise ValueError('invalid cached model encoding')
+        if cost.dtype!=np.uint64 or cost.shape!=(2,) or int(cost[0])+(int(cost[1])<<64)!=int(value['cost']):
+            raise ValueError('cached cost parity failed')
+        if timing.dtype!=np.uint64 or timing.tolist()!=[value['elapsed_ns'],value['pcg_ns']]:
+            raise ValueError('cached timing parity failed')
+    return value
 
 FEATURES = {"blocker":2,"core":4,"minimize":8,"one_flip":16,"strata":32,"two_flip":64,"probe":128,"guidance":256}
 
@@ -68,7 +98,8 @@ def oracle_suite(out):
                     r=solve_verified(path,flags=flags,wall_ns=2_000_000_000,propagation_fuel=5_000_000,conflict_fuel=500000,
                                      guide=bool(flags&256))
                     good=(r['status']=='unsat_reported') if expected is None else (r['status']=='optimum_reported' and int(r['cost'])==expected and r['independent_witness'])
-                    if not good: failures.append({'case':name,'config':config,'expected':expected,'actual':r})
+                    if not good: failures.append({'case':name,'config':config,'expected':expected,
+                        'actual':numeric_record(r,out/f'failed-{name}-{config}.npz')})
                 except Exception as e:
                     good=False;failures.append({'case':name,'config':config,'error':str(e)})
                 totals[config]['passed' if good else 'failed']+=1
@@ -105,12 +136,13 @@ def ablations(out):
                     for arm,f,g in order:
                         receipt=trials/f'{stage}-{seed}-{name}-{arm}.json'
                         if receipt.exists():
-                            record=json.loads(receipt.read_text())
+                            record=load_numeric_record(receipt)
                         else:
                             result=solve_verified(path,flags=f,seed=seed,propagation_fuel=20000,conflict_fuel=2000,
                                                   wall_ns=500_000_000,guide=g)
-                            record={'stage':stage,'seed':seed,'configuration':name,'arm':arm,
+                            record=numeric_record({'stage':stage,'seed':seed,'configuration':name,'arm':arm,
                                     'instance_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),**result}
+                                    ,receipt.with_suffix('.npz'))
                             atomic_json(receipt,record)
                         records.append(record)
                         atomic_json(out/'ablations.json',{'schema':'hx1p.ablations.v1','evidence':'SYNTHETIC_LOCAL_ONLY','records':records})
@@ -161,22 +193,32 @@ def campaign_identity():
     return identity.hexdigest()
 
 
+def safe_epoch(value):
+    if value!='initial' and (not isinstance(value,str) or re.fullmatch('[0-9a-f]{64}',value) is None):
+        raise ValueError('invalid cached source epoch')
+    return value
+
+
 def main():
     campaign=campaign_identity()
     out=ROOT/'results/qualification'
     if out.exists():
-        old=json.loads((out/'identity.json').read_text())['sha256'] if (out/'identity.json').exists() else 'initial'
+        old=safe_epoch(json.loads((out/'identity.json').read_text())['sha256']) if (out/'identity.json').exists() else 'initial'
         if old!=campaign:
             archive=ROOT/'results/history';archive.mkdir(exist_ok=True)
             out.rename(archive/f'{old}-{time.time_ns()}')
     out.mkdir(parents=True,exist_ok=True)
+    if (out/'manifest.json').exists():
+        from mission_lab_bridge.admission import verify_files
+        verify_files(out,json.loads((out/'manifest.json').read_text())['files'])
     atomic_json(out/'identity.json',{'sha256':campaign})
     budget=Budget();budget.reserve(600)
     try:
         oracle=json.loads((out/'oracle.json').read_text()) if (out/'oracle.json').exists() else oracle_suite(out)
         if oracle['failures']:raise RuntimeError('oracle falsified candidate; no promotion')
         ablations(out);isa_audit(out)
-        files={str(p.relative_to(out)):hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob('*.json') if p.name!='manifest.json'}
+        files={str(p.relative_to(out)):hashlib.sha256(p.read_bytes()).hexdigest() for p in out.rglob('*')
+               if p.is_file() and p.suffix in ('.json','.npz') and p!=out/'manifest.json'}
         atomic_json(out/'manifest.json',{'files':files,'sha256':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()})
     finally:
         budget.settle();budget.close()

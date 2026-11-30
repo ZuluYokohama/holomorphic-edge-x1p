@@ -36,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
         allowed={'/':ROOT/'studio/index.html',
                  '/results/qualification/ablation_summary.json':ROOT/'results/qualification/ablation_summary.json',
                  '/results/control_execution_graph.json':ROOT/'results/control_execution_graph.json',
+                 '/results/gpu_hardware.json':ROOT/'results/gpu_hardware.json',
+                 '/results/gpu_performance.json':ROOT/'results/gpu_performance.json',
                  '/results/nightly/latest.json':ROOT/'results/nightly/latest.json'}
         path=allowed.get(self.path)
         if path is None or not path.is_file():self.send_error(404);return

@@ -15,6 +15,13 @@ a=p.parse_args();cmd=a.command[1:] if a.command[:1]==['--'] else a.command
 if not cmd or not 0<a.seconds<=7190:p.error('bounded command required')
 budget=Budget();budget.reserve(a.seconds+2)
 try:
+    checked='check-inner' in cmd
+    building=checked or any(t in cmd for t in ('build-inner','cuda-offer-inner','cuda-device-inner'))
+    if building:
+        from mission_lab_bridge.build_identity import inputs_digest
+        from mission_lab_bridge.admission import pipeline_digest
+        before_inputs=inputs_digest()
+        before_pipeline=pipeline_digest() if checked else None
     if 'check-inner' in cmd:
         profile=next((x.split('=',1)[1] for x in cmd if x.startswith('PROFILE=')),'portable')
         (ROOT/f'.private/check-admission-{profile}.json').unlink(missing_ok=True)
@@ -23,6 +30,10 @@ try:
         sys.stdout.buffer.write(exc.stdout);sys.stderr.buffer.write(exc.stderr)
         raise SystemExit(exc.returncode if 0<exc.returncode<256 else 1)
     sys.stdout.buffer.write(stdout);sys.stderr.buffer.write(stderr)
+    if building and (inputs_digest()!=before_inputs or (checked and pipeline_digest()!=before_pipeline)):
+        profile='experimental-cuda' if any(t in cmd for t in ('cuda-offer-inner','cuda-device-inner')) else next((x.split('=',1)[1] for x in cmd if x.startswith('PROFILE=')),'portable')
+        (ROOT/'build'/profile/'build_identity.json').unlink(missing_ok=True)
+        raise RuntimeError('source changed during build/check; admission invalidated')
     if 'check-inner' in cmd:
         from mission_lab_bridge.build_identity import inputs_digest
         from mission_lab_bridge.admission import pipeline_digest

@@ -28,13 +28,20 @@ def require_oracle():
     if json.loads((folder/'identity.json').read_text())['sha256']!=campaign_identity():
         raise RuntimeError('oracle qualification is stale')
     manifest=json.loads((folder/'manifest.json').read_text())
-    for name,digest in manifest['files'].items():
-        if Path(name).name!=name or hashlib.sha256((folder/name).read_bytes()).hexdigest()!=digest:
-            raise RuntimeError('qualification manifest failed')
+    verify_files(folder,manifest['files'])
     oracle=json.loads((folder/'oracle.json').read_text())
     if oracle['failures'] or not oracle['configurations']['r4_full']['passed'] or any(v['failed'] for v in oracle['configurations'].values()):
         raise RuntimeError('independent oracle prerequisite failed')
     return hashlib.sha256((folder/'manifest.json').read_bytes()).hexdigest()
+
+
+def verify_files(folder,files):
+    base=Path(folder).resolve()
+    for name,digest in files.items():
+        path=(base/name).resolve()
+        if Path(name).is_absolute() or not path.is_relative_to(base) or path==base:
+            raise RuntimeError('qualification manifest escaped its directory')
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:raise RuntimeError('qualification manifest failed')
 
 
 def active_engine():

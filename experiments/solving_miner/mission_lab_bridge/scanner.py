@@ -9,7 +9,7 @@ import signal
 import time
 
 from mission_lab_bridge.build_identity import require_binary
-from mission_lab_bridge.runtime import guarded_argv, canonical
+from mission_lab_bridge.runtime import guarded_argv, canonical, process_identity
 
 ENGINES=('cdcl','r4','enumerate')
 
@@ -69,6 +69,7 @@ class ScannerSession:
         async with self.lock:
             if self.process is None or self.process.returncode is not None:raise RuntimeError('scanner session closed')
             started=time.perf_counter_ns()
+            identity=process_identity(self.process.pid)
             self.process.stdin.write(payload)
             await self.process.stdin.drain()
             try:line=await asyncio.wait_for(self.process.stdout.readline(),self.timeout)
@@ -80,6 +81,7 @@ class ScannerSession:
             if result.get('engine')!=self.engine or result.get('repetitions')!=self.repetitions:raise ValueError('scanner protocol mismatch')
             result.update(process_wall_ns=time.perf_counter_ns()-started,session_startup_ns=self.startup_ns,
                           binary_sha256=self.binary_sha256,observation_sha256=hashlib.sha256(canonical(values)).hexdigest())
+            result.update(identity)
             return result
 
     async def close(self):

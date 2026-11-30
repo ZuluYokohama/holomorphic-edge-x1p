@@ -7,11 +7,12 @@ CFLAGS = -O3 $(ISA_$(PROFILE)) -std=c11 -Wall -Wextra -Werror -ffp-contract=off 
 CORE = src/hx1p_types.c src/hx1p_wcnf.c src/hx1p_oryon_cdcl_wmaxsat.c
 NUMERIC = src/hx1p_oryon_neon_ir.c
 BIN = build/$(PROFILE)
+EXECUTABLES = hhx_wcnf_verify test_cpu_selftest test_numeric_selftest zec_l2g_scanner hx1p_ast_innovator solver_runner runtime_numeric_test hx1p_exec_guard test_offer_contract
 .PHONY: all build-inner check check-inner native-check clean
 all:
 	$(PYTHON) tools/budget_exec.py --seconds 120 -- $(MAKE) PROFILE=$(PROFILE) build-inner
-build-inner: $(BIN)/hhx_wcnf_verify $(BIN)/test_cpu_selftest $(BIN)/test_numeric_selftest $(BIN)/zec_l2g_scanner $(BIN)/hx1p_ast_innovator $(BIN)/solver_runner $(BIN)/runtime_numeric_test $(BIN)/hx1p_exec_guard $(BIN)/test_offer_contract build/libl2g_ring.so
-	$(PYTHON) tools/check_isa.py $(PROFILE)
+build-inner: $(addprefix $(BIN)/,$(EXECUTABLES)) build/libl2g_ring.so
+	$(PYTHON) tools/check_isa.py $(PROFILE) $(EXECUTABLES)
 $(BIN)/hhx_wcnf_verify $(BIN)/test_cpu_selftest $(BIN)/test_numeric_selftest $(BIN)/zec_l2g_scanner $(BIN)/hx1p_ast_innovator $(BIN)/solver_runner $(BIN)/runtime_numeric_test $(BIN)/r21_ref.o: $(wildcard include/*.h) Makefile
 $(BIN):
 	mkdir -p $@
@@ -67,6 +68,14 @@ cuda-offer-inner:
 	$(NVCC) -O3 -arch=sm_61 -std=c++17 -ccbin $(CUDA_HOST_CXX) -Xcompiler=-march=x86-64,-mno-avx512f,-Wall,-Wextra,-Werror -Iinclude -c cuda/hx1p_incumbent_host.cu -o build/experimental-cuda/offer.o
 	$(MAKE) $(CUDA_C_OBJECTS)
 	$(NVCC) -arch=sm_61 -ccbin $(CUDA_HOST_CXX) $(CUDA_C_OBJECTS) build/experimental-cuda/offer.o -lm -o build/experimental-cuda/solver_runner
-	$(PYTHON) tools/check_isa.py experimental-cuda
+	$(PYTHON) tools/check_isa.py experimental-cuda solver_runner
 build/experimental-cuda/%.o: src/%.c $(wildcard include/*.h) Makefile
 	$(CC) -O3 -march=x86-64 -mtune=skylake -std=c11 -Wall -Wextra -Werror -ffp-contract=off -fno-lto -DHX1P_CUDA_OFFER -Iinclude -c $< -o $@
+
+.PHONY: cuda-device-contract cuda-device-inner
+cuda-device-contract:
+	$(PYTHON) tools/budget_exec.py --seconds 120 -- $(MAKE) cuda-device-inner
+cuda-device-inner: cuda-offer-inner
+	$(NVCC) -O3 -arch=sm_61 -std=c++17 -ccbin $(CUDA_HOST_CXX) -Xcompiler=-march=x86-64,-mno-avx512f,-Wall,-Wextra,-Werror -DHX1P_GPU_FAULT_TEST -Iinclude -c cuda/hx1p_incumbent_host.cu -o build/experimental-cuda/offer_fault.o
+	$(NVCC) -O3 -arch=sm_61 -std=c++17 -ccbin $(CUDA_HOST_CXX) -Xcompiler=-march=x86-64,-mno-avx512f,-Wall,-Wextra,-Werror -DHX1P_GPU_FAULT_TEST -Iinclude cuda/hx1p_device_contract.cu $(filter-out build/experimental-cuda/solver_runner.o,$(CUDA_C_OBJECTS)) build/experimental-cuda/offer_fault.o -lm -o build/experimental-cuda/test_gpu_device
+	$(PYTHON) tools/check_isa.py experimental-cuda solver_runner test_gpu_device

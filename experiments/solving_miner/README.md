@@ -53,13 +53,15 @@ The shared budget is 7,200 seconds per America/Chicago calendar day. Atomic rese
 
 `LIVE_TRADING_ENABLED` is permanently false in this release. Setting its environment variable to true raises an error; it cannot enable an absent order transport.
 
-## Unavailable components
+## Optional acceleration and remaining prerequisites
 
 The optional `cuda/hx1p_incumbent_host.cu` implements an experimental sm_61 offer path with 2,048 chains, a 128-MiB total explicit-device-allocation ceiling, a 1.5-ms admission window, a 256-variable / 4,096-clause limit, wide-cost rejection and exact CPU witness checks. Both readbacks are queued to registered caller-arena host buffers before the ready event, so the callback performs no blocking readback. GPU preparation and cleanup are charged. Disposal precedes arena reuse. A C11 contract test checks the bit codec, device allocation arithmetic, expiry, corrupted costs and 256-bit edge, and exhaustively checks 672 incumbent/cutoff/policy combinations.
 
 The incumbent hook now rejects witnesses at or above its strict cutoff and offers that do not improve an existing incumbent. A historical regression reproduced the old core returning cost 15 as optimal when the true optimum was 9 and the strict cutoff was 9. The fixed core reports no solution strictly below that cutoff. This restricted UNSAT result must not be interpreted as original-formula UNSAT.
 
-The optional executable now **compiles and links** with NVIDIA CUDA 12.9.86 and GCC 13.4 against a build-only Ubuntu 24.04 sysroot. Its sm_61 cubins, host ISA and CPU fallback were checked; **no GPU kernel has been executed or admitted**. Hardware correctness, allocation-failure, deadline, reset and paired performance qualification remain outstanding. No GPU speedup is claimed.
+The optional executable compiles and links with NVIDIA CUDA 12.9.86 and GCC 13.4 against a build-only Ubuntu 24.04 sysroot. Actual GTX 1060 diagnostics now exercise packed widths 1–256, real resource allocation with injected API failures, late-offer rejection, fresh arena disposal, normal no-witness output and SIGTERM/context cleanup. Every accepted assignment is checked out of process. Numerical coverage across runs does not establish broad-workload optimality or stable latency. Individual 1.5-ms window misses are retained, and cold per-solve setup failed the 8-ms budget. **GPU acceleration remains unadmitted and disabled in the default pipeline.**
+
+`results/gpu_hardware.json` reports current safety/coverage results and retains same-binary failures. `results/gpu_performance.json` records the rejected cold-process screening with two development pairs; holdout stayed unopened. Cold context setup and cleanup are billed, and explicit device allocations are counted independently of driver/context overhead. Diagnostics use synthetic clauses and establish no venue-income result.
 
 The compiler/runtime live only in `/home/jt0/.cache/holomorphic-edge/cuda-12.9.1`; the build sysroot lives in the adjacent `cuda-noble-sysroot`. They were extracted from checksum-verified NVIDIA redistributables and Ubuntu packages without executing package installation scripts. Host packages, loader, PATH and drivers were not changed. `results/cuda_build.json` records component hashes and the exact build/fallback evidence. CUDA 13 removed Pascal offline compilation, and CUDA 12.9 does not qualify this host's native Ubuntu 26.04/glibc headers. The isolated sysroot avoids the observed native math-declaration conflicts; the result remains experimental, not vendor qualification of Ubuntu 26.04.
 
@@ -73,6 +75,10 @@ make cuda-offer-object \
 ```
 
 This does not run the GPU and is excluded from default `all`/`check`.
+
+`make cuda-device-contract` accepts the same compiler arguments and only builds the separate fault-injection test executable. An explicit `python tools/qualify_gpu.py --seconds 90` runs it after current CPU checks, independent oracle qualification and a measured solver-share gate above 15%. The diagnostic uses a warmed context, records cold startup, and never promotes a GPU policy. Fault injection is excluded from the optional production object.
+
+Current solver assignments and numeric traces are written as atomic compressed NPZ with numeric dtypes; JSON receipts retain hashes and summary fields. Resume checks reject corrupt trace bytes and cost/timing mismatches. The qualification manifest covers nested receipts and NPZ files. Child CPU affinity is observed and recorded. Build/check source snapshots invalidate admission if code changes during execution, and ISA receipts list only the executables actually rebuilt.
 
 The offline APEX guest launcher requests four vCPUs, 6 GiB RAM, no NIC and virtio-serial over a private Unix socket. QEMU and a provisioned locked image are absent; no guest or official APEX evaluation has run. No driver, PRIME, network, kernel or disk configuration was changed. Node sync, full market execution, CoW/NEAR submission and TIG reward integration are outside this release's validated behavior.
 
@@ -91,3 +97,5 @@ The offline APEX guest launcher requests four vCPUs, 6 GiB RAM, no NIC and virti
 The original archive has no independently established license. Keep its solver internals and derived patches local. The private GitHub delivery contains integration tooling, receipts and hashes, not those source files or raw market traces.
 
 The GitHub snapshot is therefore not a standalone solver distribution: the locally modified archive core and headers identified by `results/source_manifest.json` are required for the build. The original ZIP alone does not contain the new fuel/dispatch interfaces. `REPORT.md` records the current finite qualification results and rejected candidates.
+
+See `READY_FOR_DATA.md` for the inputs needed to advance from synthetic screening to the production-data validation stage.

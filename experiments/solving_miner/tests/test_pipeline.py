@@ -18,6 +18,24 @@ from feeds.snapshot import SnapshotAssembler
 
 
 class PipelineTests(unittest.TestCase):
+    def test_numeric_trace_is_atomic_and_pickle_free(self):
+        import numpy as np
+        from mission_lab_bridge.runtime import atomic_npz
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'trace.npz'
+            atomic_npz(path,model=np.array([-1,1],dtype=np.int8))
+            with np.load(path,allow_pickle=False) as trace:self.assertEqual(trace['model'].tolist(),[-1,1])
+            before=path.read_bytes()
+            with self.assertRaises(ValueError):atomic_npz(path,model=np.array([{'unsafe':True}],dtype=object))
+            self.assertEqual(path.read_bytes(),before)
+            self.assertFalse(list(Path(temp).glob('.pending-*')))
+
+    def test_child_affinity_is_observed_and_recorded(self):
+        metadata={}
+        bounded_process([sys.executable,'-c','import time;time.sleep(.02)'],2,process_metadata=metadata)
+        self.assertTrue(metadata['affinity_observed'])
+        self.assertEqual(metadata['cpu_affinity_mask'],sorted(os.sched_getaffinity(0)))
+
     def test_failed_command_retains_safe_diagnostics(self):
         from mission_lab_bridge.runtime import ProcessFailure
         with self.assertRaises(ProcessFailure) as context:
