@@ -1,0 +1,27 @@
+{
+  "version": "historical-propagation-v1",
+  "question": "Can bounded channel-domain propagation reduce verified caller latency on observed pre-auction UHF clearing requests?",
+  "workload": "frequency_repack_historical April 2017 historical channel changes",
+  "development": "Measure all five predeclared development states using one known-feasible historical clearance and its impossible-cap control per state.",
+  "confirmation": "Reserve the other selected states. Freeze training decisions, source digests, study schedule and verifier before opening confirmation. Reproduce the unchanged candidate twice.",
+  "deadline_ms": 2000,
+  "seeds": [
+    20261130,
+    20261201
+  ],
+  "controls": [
+    "greedy",
+    "cp_sat",
+    "sat_pb"
+  ],
+  "candidate": "repair",
+  "ordering": "One trial per arm and case in each run. Shuffle the case order with the published run seed. Rotate the solver order and reverse it in the second run. Use one warm worker per method and report cold startup separately.",
+  "clock": "From caller serialization of the complete request through an independently verified answer at the caller. All methods receive identical data, deadline and cap. Record request delivery, solve/service outcome, first verified response and cleanup. Count positive requests with no valid on-time answer at the full deadline.",
+  "quality": "Require an in-domain complete plan that obeys all recorded directed interference constraints, frozen boundary rules and the case-specific retune cap. Report exact retunes per plan and matched cost comparisons. Qualification requires no higher retune count on any matched successful request against the fastest baseline.",
+  "correctness_controls": "All e0 requests have an independently checked historical feasible certificate. Every e3 cap is strictly below a forced-retune lower bound. Count every e0 request in latency, including misses. A false feasibility or infeasibility report fails correctness.",
+  "selection": "Nearest-rank p95 separately in each run. Require candidate p95 at most 0.75 times the lowest baseline p95, all controls available and independently validated, zero erroneous returned plans, a valid on-time answer on every request solved by any baseline, and a strict observed speed gain in both runs. Cover each region and report misses and results by scenario. Never count a baseline crash, unsupported dependency, timeout on an impossible negative, or fixture replay as a commercial win.",
+  "publication": "Publish revisions and SHA-256 identities for protocol, data, source, verification, results and prior corrections. Report cold setup, environment and sample size. Model cost using observed total time and explicitly assumed buyer volume and compute prices.",
+  "workload_module": "experiments.frequency_repack_historical.benchmark",
+  "candidate_module": "experiments.frequency_search.propagation",
+  "admission": "At the caller-to-worker boundary replace public facility IDs with zero-based offsets and case labels with an opaque content digest. The published reference assignment is available only to the source-side oracle."
+}

@@ -47,6 +47,41 @@ class FrozenGateTests(unittest.TestCase):
                 self.assertTrue(entry.isfile())
                 self.assertEqual(hashlib.sha256(tar.extractfile(entry).read()).hexdigest(), expected[entry.name])
 
+    def test_recorded_worker_request_is_the_historical_blinded_payload(self):
+        _, _, historical, candidate = study.configuration(Path("protocol-historical-v1.json"))
+        self.assertEqual(candidate, "experiments.frequency_search.propagation")
+        service = object.__new__(study.Service)
+        service.name = "repair"
+        service.workload = historical
+        class Capture:
+            def send_bytes(self, data):
+                self.packet = json.loads(data)
+            def poll(self, _):
+                return True
+            def recv_bytes(self):
+                return b'{"kind":"done","status":"UNKNOWN"}'
+        service.pipe = Capture()
+        case = {"id": "development-r01-e3", "stations": [56579, 72612], "prior": [40, 43],
+                "domains": [[14], [15]], "forbidden": [], "max_retunes": 1}
+        began = study.time.monotonic_ns()
+        record, done = service.trial(case, None, 2_000_000_000, began)
+        transmitted = service.pipe.packet["case"]
+        self.assertTrue(done)
+        self.assertEqual(transmitted["stations"], [0,1])
+        self.assertEqual(transmitted, historical.solver_input(case))
+        self.assertNotEqual(transmitted["id"], case["id"])
+        self.assertEqual(record["payload_sha256"], study.digest(study.canonical(transmitted)))
+
+    def test_false_infeasibility_on_a_certified_positive_blocks_historical_gate(self):
+        rows = example_rows()
+        row = next(r for r in rows if r["arm"] == "cp_sat")
+        row.update(plan=None, retunes=None, verified_ns=None, service_status="INFEASIBLE")
+        report = summary(rows, certified_positive=True)
+        self.assertEqual(report["cp_sat"]["false_infeasibility_reports"], 1)
+        self.assertFalse(report["candidate_meets_run_gate"])
+        row["service_status"] = "UNKNOWN"
+        self.assertTrue(summary(rows, certified_positive=True)["candidate_meets_run_gate"])
+
     def test_only_fastest_control_sets_cost_limit(self):
         rows = example_rows()
         passed = summary(rows)
