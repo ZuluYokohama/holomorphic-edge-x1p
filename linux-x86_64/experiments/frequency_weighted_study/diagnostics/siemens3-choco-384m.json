@@ -1,0 +1,23 @@
+{
+  "purpose": "Reproduce a v1 Choco process exit on a development input after the two timed passes",
+  "case": "SIEMENS3",
+  "source_archive_sha256": "079e8f1d84505c3007b0b41075b7fd404a6ef4c4b85ca7acf24322c6883af188",
+  "normalized_request_sha256": "62d51b6bb8c6004dc932156e4aa1e59215047d288a0782441b8689a78b3053b9",
+  "deadline_ms": 10000,
+  "jvm_flags": ["-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-Xms32m", "-Xmx384m"],
+  "status": "EOFError",
+  "jvm_return_code_before_cleanup": 1,
+  "jvm_final_return_code": 1,
+  "elapsed_to_failure_ms": 6597.2167,
+  "elapsed_scope": "Direct diagnostic call including normalized serialization and JSON decoding, JVM model construction and response read; cold process preparation excluded",
+  "jvm_process_peak_rss_kib": 445816,
+  "stderr_line_count": 20,
+  "stderr_first_line": "Exception in thread \"main\" java.lang.OutOfMemoryError: Java heap space",
+  "stderr_stack_observations": [
+    "org.chocosolver.memory.trailing.trail.flatten.StoredLongTrail.resizeUpdateCapacity",
+    "org.chocosolver.solver.constraints.nary.sum.IntLinCombFactory.reduce",
+    "org.chocosolver.solver.constraints.IIntConstraintFactory.scalar"
+  ],
+  "verified_plan_count": 0,
+  "scope": "SIEMENS3 only; the SIEMENS2 pass-two EOFError was not independently reproduced"
+}

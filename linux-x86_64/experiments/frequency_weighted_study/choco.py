@@ -16,6 +16,7 @@ from experiments.frequency_choco import engine as transport
 from experiments.frequency_choco import setup
 
 SOURCE = Path(__file__).with_name('FrequencyChoco.java')
+JVM_FLAGS = ('-XX:ActiveProcessorCount=1', '-XX:+UseSerialGC', '-Xms32m', '-Xmx2g')
 
 
 def prepare():
@@ -30,7 +31,7 @@ def prepare():
             staging.replace(classes)
     info = {'java':str(jdk/'bin/java'), 'jar':str(jar), 'classes':str(classes), 'jdk_sha256':setup.JDK_SHA,
             'jar_sha256':setup.JAR_SHA, 'java_source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),
-            'jvm_flags':list(setup.JVM_FLAGS), 'javac_flags':list(setup.JAVAC_FLAGS),
+            'jvm_flags':list(JVM_FLAGS), 'javac_flags':list(setup.JAVAC_FLAGS),
             'class_sha256':sha256((classes/'FrequencyChoco.class').read_bytes()).hexdigest(),
             'setpriv':shutil.which('setpriv')}
     if not info['setpriv']:

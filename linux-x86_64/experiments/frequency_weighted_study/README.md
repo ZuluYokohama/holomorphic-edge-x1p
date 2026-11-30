@@ -18,4 +18,19 @@ Run the control checks with the pinned environment:
 
 The exhaustive control check covers 210 random tiny weighted CSPs per method, signed domains, all three hard predicates, self and duplicate cost rows, positive and zero budgets, int32/int63 boundary carries, empty domains, deadline expiry and transport reuse. It validates correctness; no source network is solved by this test.
 
-Benchmark instructions and outcomes will accompany the measured source freeze. Passing this historical test would justify a broader pilot, not demonstrate buyer or consumer value.
+Both original Siemens development passes failed: every solver missed all four quality targets, and Choco had three worker errors. The [full development report](siemens-development-v1.md) contains the frozen source archive, all 24 outcomes and replay instructions. Passing a future historical confirmation would justify a broader pilot; buyer or consumer value needs actual operating evidence.
+
+## Choco heap on the Siemens development cases
+
+The original 384 MiB weighted Choco run recorded three worker errors across two passes. A separate reproduction on Siemens 3 captured a Java heap exhaustion during scalar constraint construction. The cause of the original Siemens 2 error remains unconfirmed. [Original results](siemens-development-v1.md) · [384 MiB diagnostic](diagnostics/siemens3-choco-384m.json)
+
+The weighted control now starts with a 2 GiB maximum JVM heap. A single ten-second development pass verified the live heap setting and the synthetic warmup. All four Siemens requests reached the deadline without a verified plan. Each JVM produced zero stderr bytes and the caller recorded zero worker errors.
+
+| Request | Recorded status | Peak sampled JVM RSS, KiB | JVM main thread sampled around four seconds |
+| --- | --- | ---: | --- |
+| Siemens 1 | UNKNOWN | 373,512 | Constraint solver |
+| Siemens 2 | INTERRUPTED | 1,256,908 | Weighted scalar construction |
+| Siemens 3 | UNKNOWN | 823,388 | Constraint solver |
+| Siemens 4 | INTERRUPTED | 1,742,224 | Request or model construction |
+
+On Siemens 2 and 4, deadline cleanup killed the live JVM and started a fresh worker. Each stack sample locates a single instant. This health pass compares neither speed nor quality across solvers. The source archive reconstructs the four requests from the owner's private COST259 cache. [2 GiB health receipt](diagnostics/siemens-choco-2g.json) · [Frozen diagnostic sources](diagnostics/siemens-choco-2g-sources.tar.gz)

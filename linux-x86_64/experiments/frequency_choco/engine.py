@@ -88,7 +88,8 @@ def start():
         raise RuntimeError('Prepare Choco before starting a JVM')
     close()
     info = _prepared
-    command = [info['setpriv'], '--pdeathsig', 'KILL', '--', info['java'], *setup.JVM_FLAGS, '-cp',
+    jvm_flags = list(info.get('jvm_flags', setup.JVM_FLAGS))
+    command = [info['setpriv'], '--pdeathsig', 'KILL', '--', info['java'], *jvm_flags, '-cp',
                os.pathsep.join((info['classes'], info['jar'])), 'FrequencyChoco', str(os.getpid())]
     started = monotonic_ns()
     _process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
@@ -100,7 +101,7 @@ def start():
     except BaseException:
         close()
         raise
-    return {'startup_ns': monotonic_ns() - started, 'pid': _process.pid, 'jvm_flags': list(setup.JVM_FLAGS)}
+    return {'startup_ns': monotonic_ns() - started, 'pid': _process.pid, 'jvm_flags': jvm_flags}
 
 
 def _payload(case, deadline_ns):

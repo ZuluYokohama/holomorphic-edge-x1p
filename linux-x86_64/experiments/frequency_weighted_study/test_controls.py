@@ -1,6 +1,10 @@
 """Exhaustive projected-model checks for independent weighted controls."""
 from itertools import product
+import json
+from pathlib import Path
 import random
+import subprocess
+import sys
 import time
 import unittest
 
@@ -20,8 +24,8 @@ def valid(case, plan):
 class WeightedControlTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        choco.prepare()
-        choco.start()
+        cls.build = choco.prepare()
+        cls.startup = choco.start()
 
     @classmethod
     def tearDownClass(cls):
@@ -36,6 +40,32 @@ class WeightedControlTests(unittest.TestCase):
             self.assertEqual(len(plans), int(feasible))
             if plans:
                 self.assertTrue(valid(case, plans[0]))
+
+    def test_real_jvm_uses_weighted_heap_and_original_control_keeps_its_default(self):
+        def heap(arguments):
+            return [arg for arg in arguments if arg.startswith('-Xmx')]
+
+        actual = Path(f"/proc/{self.startup['pid']}/cmdline").read_bytes().decode().split('\0')
+        self.assertEqual(heap(actual), ['-Xmx2g'])
+        self.assertEqual(heap(self.build['jvm_flags']), heap(actual))
+        self.assertEqual(heap(self.startup['jvm_flags']), heap(actual))
+
+        # Production controls use separate spawned workers, each with its own prepared class.
+        # Check the original control in a fresh interpreter so it loads its own Java implementation.
+        script = """
+import json
+from pathlib import Path
+from experiments.frequency_choco import engine
+build = engine.prepare()
+try:
+    ready = engine.start()
+    command = Path(f"/proc/{ready['pid']}/cmdline").read_bytes().decode().split(chr(0))
+    print(json.dumps([build['jvm_flags'], ready['jvm_flags'], command]))
+finally:
+    engine.close()
+"""
+        old = json.loads(subprocess.check_output([sys.executable, '-B', '-c', script], text=True))
+        self.assertEqual([heap(args) for args in old], [['-Xmx384m']] * 3)
 
     def test_weighted_distance_predicates_against_exhaustive_enumeration(self):
         rng = random.Random(271828)
