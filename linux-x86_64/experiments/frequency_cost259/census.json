@@ -1,0 +1,1132 @@
+{
+  "scenarios": {
+    "BRADFORD-0-EPLUS": {
+      "carriers": 1886,
+      "cells": 1886,
+      "directed_rows": 300155,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-0-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "1.103118770",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-0-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "0.596525012",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-0-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "0.796513152",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-0-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "0.906817436",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-0-EPLUS/ASSIGNMENTS/siemens_1.ass.gz": {
+          "raw_downlink_interference": "1.019634730",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD-0-FREE": {
+      "carriers": 1886,
+      "cells": 1886,
+      "directed_rows": 131521,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "witnessed",
+      "plans": {
+        "data/BRADFORD-0-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "assignment_sha256": "850b38c7bf4c6f136fbae8b0235e04a4f2fd2fcf580b06b975134eb1b643f8ce",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD-0-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "71423383e44c04af1862d7c3b09bc28e345b45603b9e8d56c78ebe31b084bb08",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD-0-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "c0a911cfc65de63f5294114edbfa6cf3b4d73a2f61236904c1da9455b2a1c18a",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD-0-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "ac4cfd44ac13566ceafa2d392b3776729283ae1a019e0af9a889a8d85da53689",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        }
+      },
+      "preflight": {
+        "compact_payload_bytes": 2354647,
+        "domain_entries": 141450,
+        "max_domain_size": 75,
+        "rule_counts": {
+          "gt": 100391
+        },
+        "shift_ffi_plus_arena_bytes_x86_64": 9598202
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD-0-RACE": {
+      "carriers": 1886,
+      "cells": 1886,
+      "directed_rows": 105915,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "witnessed",
+      "plans": {
+        "data/BRADFORD-0-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "assignment_sha256": "ef622fecd873d1cf8af17886f247c5d9ec5fd37a4eeb7fa6704777affd47019b",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD-0-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "faef5c7db5ee294b26fe5c16970d544e44d8cdf99d2393d8fd7e7b806895a130",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD-0-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "853df931005ac894419a8fd29cba51453e13afa44b888deed0539012dcdcd117",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD-0-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "ca2fa559de7e7afaed7680c3371c79df3e64051b3989d46ca0be20b0ae22678e",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        }
+      },
+      "preflight": {
+        "compact_payload_bytes": 2001633,
+        "domain_entries": 141450,
+        "max_domain_size": 75,
+        "rule_counts": {
+          "gt": 80748
+        },
+        "shift_ffi_plus_arena_bytes_x86_64": 8301748
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD-1-EPLUS": {
+      "carriers": 2947,
+      "cells": 1878,
+      "directed_rows": 300147,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-1-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "56.331860259",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "33.801772604",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "33.994588291",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "40.520022553",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 645,
+      "split": "confirmation"
+    },
+    "BRADFORD-1-FREE": {
+      "carriers": 2947,
+      "cells": 1878,
+      "directed_rows": 131513,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-1-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "1.512075248",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "0.119381267",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "0.160220466",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "0.195169049",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-FREE/ASSIGNMENTS/siemens_1.ass.gz": {
+          "raw_downlink_interference": "0.295329492",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 645,
+      "split": "confirmation"
+    },
+    "BRADFORD-1-RACE": {
+      "carriers": 2947,
+      "cells": 1878,
+      "directed_rows": 105907,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-1-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "0.158966682",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "0.015034487",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "0.034842078",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "0.039771899",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-RACE/ASSIGNMENTS/siemens_1.ass.gz": {
+          "raw_downlink_interference": "0.077880156",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-1-RACE/ASSIGNMENTS/telefonica.ass.gz": {
+          "reason": "Directed minimum separation violated",
+          "status": "invalid_or_incomplete"
+        }
+      },
+      "sites": 645,
+      "split": "confirmation"
+    },
+    "BRADFORD-10-EPLUS": {
+      "carriers": 4871,
+      "cells": 1876,
+      "directed_rows": 300145,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-10-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "reason": "Co-cell separation violated",
+          "status": "invalid_or_incomplete"
+        },
+        "data/BRADFORD-10-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "reason": "Unrecognized COST record suffix",
+          "status": "invalid_or_incomplete"
+        },
+        "data/BRADFORD-10-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "400.003066681",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-10-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "435.275994919",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 644,
+      "split": "confirmation"
+    },
+    "BRADFORD-10-FREE": {
+      "carriers": 4871,
+      "cells": 1876,
+      "directed_rows": 131511,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-10-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "reason": "Co-cell separation violated",
+          "status": "invalid_or_incomplete"
+        },
+        "data/BRADFORD-10-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "113.689680536",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-10-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "117.799863398",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-10-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "127.331581165",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 644,
+      "split": "confirmation"
+    },
+    "BRADFORD-10-RACE": {
+      "carriers": 4871,
+      "cells": 1876,
+      "directed_rows": 105905,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-10-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "62.345131182",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-10-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "27.389948753",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-10-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "30.218967539",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-10-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "32.604379299",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 644,
+      "split": "confirmation"
+    },
+    "BRADFORD-2-EPLUS": {
+      "carriers": 3406,
+      "cells": 1876,
+      "directed_rows": 300145,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-2-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "123.919598537",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "79.382957312",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "80.029561457",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "89.961308852",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-EPLUS/ASSIGNMENTS/telefonica.ass.gz": {
+          "reason": "Co-site separation violated",
+          "status": "invalid_or_incomplete"
+        }
+      },
+      "sites": 644,
+      "split": "confirmation"
+    },
+    "BRADFORD-2-FREE": {
+      "carriers": 3406,
+      "cells": 1876,
+      "directed_rows": 131511,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-2-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "12.934079821",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "2.694418176",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "2.948439236",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "3.691029301",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-FREE/ASSIGNMENTS/siemens_1.ass.gz": {
+          "raw_downlink_interference": "4.238034609",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-FREE/ASSIGNMENTS/telefonica.ass.gz": {
+          "reason": "Co-site separation violated",
+          "status": "invalid_or_incomplete"
+        }
+      },
+      "sites": 644,
+      "split": "confirmation"
+    },
+    "BRADFORD-2-RACE": {
+      "carriers": 3406,
+      "cells": 1876,
+      "directed_rows": 105905,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-2-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "1.449354824",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "0.325299547",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "0.424662551",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "0.421664766",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-2-RACE/ASSIGNMENTS/siemens_1.ass.gz": {
+          "raw_downlink_interference": "0.799552005",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 644,
+      "split": "confirmation"
+    },
+    "BRADFORD-4-EPLUS": {
+      "carriers": 3996,
+      "cells": 1886,
+      "directed_rows": 300155,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-4-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "253.051279911",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "167.007074962",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "167.700343530",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "185.416329504",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD-4-FREE": {
+      "carriers": 3996,
+      "cells": 1886,
+      "directed_rows": 131521,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-4-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "60.895549224",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "19.996292055",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "22.091434021",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "31.024447727",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD-4-RACE": {
+      "carriers": 3996,
+      "cells": 1886,
+      "directed_rows": 105915,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD-4-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "10.245646944",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "2.936846808",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "3.041691179",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD-4-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "3.297536832",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-1-EPLUS": {
+      "carriers": 1971,
+      "cells": 1886,
+      "directed_rows": 300155,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "1.784864754",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "0.856276420",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "1.039786850",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "1.101570420",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "0.859550457",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-1-FREE": {
+      "carriers": 1971,
+      "cells": 1886,
+      "directed_rows": 131521,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "witnessed",
+      "plans": {
+        "data/BRADFORD_NT-1-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "assignment_sha256": "8dcf2c074f5bf6c473b30656f94817695458be13e9dd6d89f50b467078a41bb2",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-1-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "590a83dfd66801159c4fccaf761b83369ac5ebb463963bca04877b588e877105",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-1-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "1b457d323a156846becd766a824416cb536fa40855cb0051a5aef6cebdc4206e",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-1-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "5059f9172e26baab1c11c9d2f9962b5ec3a6b9f13e210663c6e2402da3b14411",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        }
+      },
+      "preflight": {
+        "compact_payload_bytes": 2540473,
+        "domain_entries": 147825,
+        "max_domain_size": 75,
+        "rule_counts": {
+          "gt": 109098
+        },
+        "shift_ffi_plus_arena_bytes_x86_64": 10306788
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-1-RACE": {
+      "carriers": 1971,
+      "cells": 1886,
+      "directed_rows": 105915,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "witnessed",
+      "plans": {
+        "data/BRADFORD_NT-1-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "assignment_sha256": "f939bd561379dbfde004a2857b86a11e2ed25fab55664c669e0f89aeb2c6b3c6",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-1-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "67d7f194faed9aa70fcc40e3dbf5208f256c7af72ddab7131034a5996246a666",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-1-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "ba655105e8b657bfda6805272a48e95a4ba24fb6226c1a82821a01c96b9efe0e",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-1-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "95d801e73c87ef2c691da1e0adbac235124be8ff87c82efb9c6201859e69fb4a",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        }
+      },
+      "preflight": {
+        "compact_payload_bytes": 2148593,
+        "domain_entries": 147825,
+        "max_domain_size": 75,
+        "rule_counts": {
+          "gt": 87384
+        },
+        "shift_ffi_plus_arena_bytes_x86_64": 8873664
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-10-EPLUS": {
+      "carriers": 4145,
+      "cells": 1886,
+      "directed_rows": 300155,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "208.138347016",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "144.937171318",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "148.122264897",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "158.658943841",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "146.198988413",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-10-FREE": {
+      "carriers": 4145,
+      "cells": 1886,
+      "directed_rows": 131521,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "15.338586606",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "5.422349395",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "8.625054468",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "7.593088228",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "5.862529352",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-10-RACE": {
+      "carriers": 4145,
+      "cells": 1886,
+      "directed_rows": 105915,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "4.392432192",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "1.093955024",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "1.727835031",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "1.729071733",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "1.073773101",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-2-EPLUS": {
+      "carriers": 2214,
+      "cells": 1886,
+      "directed_rows": 300155,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "6.233766503",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "3.204083400",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "3.785986264",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "4.074063766",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "3.167903217",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-2-FREE": {
+      "carriers": 2214,
+      "cells": 1886,
+      "directed_rows": 131521,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "witnessed",
+      "plans": {
+        "data/BRADFORD_NT-2-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "assignment_sha256": "241bf82abe26ed67b9e2ae0542ab4736fc160d94bee49757485324b391fb8879",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-2-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "79656eb4ec1b51f1232e39d4d6ee98f706b9a578480372f82774c632ed2738e8",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-2-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "cf9aaef5a1cf103ad0d5a2b4579d5e91759a547295b9c2cf28700b3187ba2faa",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-2-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "21072783bae5379ce206d2109ea042dacad71b800b2ae8504b80caa7b1a58e9b",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        }
+      },
+      "preflight": {
+        "compact_payload_bytes": 3153726,
+        "domain_entries": 166050,
+        "max_domain_size": 75,
+        "rule_counts": {
+          "gt": 138453
+        },
+        "shift_ffi_plus_arena_bytes_x86_64": 12627222
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-2-RACE": {
+      "carriers": 2214,
+      "cells": 1886,
+      "directed_rows": 105915,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "witnessed",
+      "plans": {
+        "data/BRADFORD_NT-2-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "assignment_sha256": "864cec815aa75a35dac09e40a3fb51c0548a73fbee3665a6ade0275767d78ec9",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-2-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "c5e431d1b66bdb8bc0a9ecbb82e7efa9f8ec03087ef1e8f941f3a4c12850e7f8",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-2-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "b8b3653fb8fff476b03ae9a2bdff1f666f6308e845ddfeb10a071175c69baeb7",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-2-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "830310e1c791c3399257730ea33b65a4d01a6d7a5a21f2c4123e3efc46fffcd9",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        }
+      },
+      "preflight": {
+        "compact_payload_bytes": 2641188,
+        "domain_entries": 166050,
+        "max_domain_size": 75,
+        "rule_counts": {
+          "gt": 110256
+        },
+        "shift_ffi_plus_arena_bytes_x86_64": 10766204
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-4-EPLUS": {
+      "carriers": 2775,
+      "cells": 1886,
+      "directed_rows": 300155,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "raw_downlink_interference": "29.165213039",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "17.722015205",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "19.003087890",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "19.510330682",
+          "status": "positive_cost"
+        },
+        "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "17.727946796",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-4-FREE": {
+      "carriers": 2775,
+      "cells": 1886,
+      "directed_rows": 131521,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "witnessed",
+      "plans": {
+        "data/BRADFORD_NT-4-FREE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "assignment_sha256": "cad95b311aefbfa83aa0c0bef8d2b11cd3784f63e731e1c10e1ea5f38a859f9f",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-4-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "d70d1e16f1801071fef1fa078419b43c90cd6e31fc471edc272fce9019fb6aa3",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-4-FREE/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "7571c9d3fa3e7c07ef722c6f2babc68e2057485dd64a0d165459a2bfaf8aa6b9",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-4-FREE/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "ce5c78cb0855644915362baa0c44e32fae3c0f49f7c876db2327ebf9bf44945e",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        }
+      },
+      "preflight": {
+        "compact_payload_bytes": 4773856,
+        "domain_entries": 208125,
+        "max_domain_size": 75,
+        "rule_counts": {
+          "gt": 216820
+        },
+        "shift_ffi_plus_arena_bytes_x86_64": 18683544
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "BRADFORD_NT-4-RACE": {
+      "carriers": 2775,
+      "cells": 1886,
+      "directed_rows": 105915,
+      "fixed_channels": 0,
+      "group": "Bradford",
+      "label": "witnessed",
+      "plans": {
+        "data/BRADFORD_NT-4-RACE/ASSIGNMENTS/DC5_IM.ass.gz": {
+          "assignment_sha256": "cf634983b143ab4422df524c95ff4665148875f264992a4339db423486b13f37",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-4-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "assignment_sha256": "5abc8dafe3fe2aca5d54b7fef44ec40a9f7fd0aaed826c98664ddebc9195a9e6",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-4-RACE/ASSIGNMENTS/TUHH.ass.gz": {
+          "assignment_sha256": "11976ab88c48335a441231637409e3b91284a982fd6d02947ed9e60d3fbad6b2",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        },
+        "data/BRADFORD_NT-4-RACE/ASSIGNMENTS/frent.ass.gz": {
+          "assignment_sha256": "7f2a1d8e08d82af48f81af606449a8a297687b107503189722deb211371f11a0",
+          "raw_downlink_interference": "0",
+          "status": "zero_cost"
+        }
+      },
+      "preflight": {
+        "compact_payload_bytes": 3975907,
+        "domain_entries": 208125,
+        "max_domain_size": 75,
+        "rule_counts": {
+          "gt": 173316
+        },
+        "shift_ffi_plus_arena_bytes_x86_64": 15812280
+      },
+      "sites": 649,
+      "split": "confirmation"
+    },
+    "K": {
+      "carriers": 267,
+      "cells": 264,
+      "directed_rows": 27124,
+      "fixed_channels": 0,
+      "group": "K",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/K/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "raw_downlink_interference": "0.447226184",
+          "status": "positive_cost"
+        },
+        "data/K/ASSIGNMENTS/TA-Siemens.ass.gz": {
+          "raw_downlink_interference": "0.458466515",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 92,
+      "split": "confirmation"
+    },
+    "SIEMENS1": {
+      "carriers": 930,
+      "cells": 506,
+      "directed_rows": 20524,
+      "fixed_channels": 0,
+      "group": "Siemens",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/SIEMENS1/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "2.6791441463582",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS1/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "3.1580237560762",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS1/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "2.987073794010",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS1/ASSIGNMENTS/min_sum_10min.ass.gz": {
+          "raw_downlink_interference": "3.791026127820",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS1/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "2.7952544100492",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 179,
+      "split": "confirmation"
+    },
+    "SIEMENS2": {
+      "carriers": 977,
+      "cells": 254,
+      "directed_rows": 31032,
+      "fixed_channels": 0,
+      "group": "Siemens",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/SIEMENS2/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "raw_downlink_interference": "16.357719410328",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "16.364258586960",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "17.368431319421",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "17.135825142479",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/min_sum_10min.ass.gz": {
+          "raw_downlink_interference": "19.310882073551",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS2/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "16.810741846499",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 86,
+      "split": "confirmation"
+    },
+    "SIEMENS3": {
+      "carriers": 1623,
+      "cells": 894,
+      "directed_rows": 65371,
+      "fixed_channels": 0,
+      "group": "Siemens",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/SIEMENS3/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "raw_downlink_interference": "6.393681590316",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "reason": "Unassigned or blocked channel",
+          "status": "invalid_or_incomplete"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "7.718866969823",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "6.830129860694",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/min_sum_12min.ass.gz": {
+          "raw_downlink_interference": "9.525546693937",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS3/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "6.465203954617",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 366,
+      "split": "confirmation"
+    },
+    "SIEMENS4": {
+      "carriers": 2785,
+      "cells": 760,
+      "directed_rows": 113658,
+      "fixed_channels": 0,
+      "group": "Siemens",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/SIEMENS4/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "raw_downlink_interference": "87.13020026153613668",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/MaOrRi02.ass.gz": {
+          "raw_downlink_interference": "82.47966978770583489",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "94.18517265790263254",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "88.81631787754150536",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/min_sum_13min.ass.gz": {
+          "raw_downlink_interference": "110.85267683963730893",
+          "status": "positive_cost"
+        },
+        "data/SIEMENS4/ASSIGNMENTS/siemens_2.ass.gz": {
+          "raw_downlink_interference": "86.17822705315294357",
+          "status": "positive_cost"
+        }
+      },
+      "sites": 276,
+      "split": "confirmation"
+    },
+    "SWISSCOM": {
+      "carriers": 310,
+      "cells": 148,
+      "directed_rows": 1238,
+      "fixed_channels": 39,
+      "group": "SWISSCOM",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/SWISSCOM/ASSIGNMENTS/Glamorgan.ass.gz": {
+          "raw_downlink_interference": "27.211",
+          "status": "positive_cost"
+        },
+        "data/SWISSCOM/ASSIGNMENTS/Swisscom.ass.gz": {
+          "reason": "Incomplete or mismatched carrier assignment",
+          "status": "invalid_or_incomplete"
+        },
+        "data/SWISSCOM/ASSIGNMENTS/TUHH.ass.gz": {
+          "raw_downlink_interference": "27.357",
+          "status": "positive_cost"
+        },
+        "data/SWISSCOM/ASSIGNMENTS/frent.ass.gz": {
+          "raw_downlink_interference": "29.515",
+          "status": "positive_cost"
+        },
+        "data/SWISSCOM/ASSIGNMENTS/siemens_2.ass.gz": {
+          "reason": "Fixed initial assignment violated",
+          "status": "invalid_or_incomplete"
+        }
+      },
+      "sites": 87,
+      "split": "confirmation"
+    },
+    "TINY": {
+      "carriers": 12,
+      "cells": 7,
+      "directed_rows": 22,
+      "fixed_channels": 0,
+      "group": "TINY",
+      "label": "no_verified_zero_witness",
+      "plans": {
+        "data/TINY/ASSIGNMENTS/feasible.ass.gz": {
+          "raw_downlink_interference": "0.02",
+          "status": "positive_cost"
+        },
+        "data/TINY/ASSIGNMENTS/original.ass.gz": {
+          "reason": "Co-site separation violated",
+          "status": "invalid_or_incomplete"
+        }
+      },
+      "sites": 3,
+      "split": "development"
+    }
+  }
+}

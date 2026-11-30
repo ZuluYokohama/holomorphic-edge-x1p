@@ -1,0 +1,462 @@
+{
+  "BRADFORD-0-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-0-EPLUS_assignments.html",
+    "page_sha256": "90f15b34a7922947099fa205349fbfc053cfd23dec8780e770354792f572fbad",
+    "plans": {
+      "data/BRADFORD-0-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "7e521567fd24eec01e19785dc93a5d17538d46f93fda544b37ad655ad1c63194",
+      "data/BRADFORD-0-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "81147a4c8cc050cdf53768dbd7e094a36cb3589a2491ebb1b4c088765348fede",
+      "data/BRADFORD-0-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "f7652f1e02ad7a0723b6ef0a80b9dc08cf79b5647d3a716e1e47b772cc348b43",
+      "data/BRADFORD-0-EPLUS/ASSIGNMENTS/frent.ass.gz": "eac9c6548a1a2f60cc047cf8fad070a5051b6492e4b679b5220be93f994741b5",
+      "data/BRADFORD-0-EPLUS/ASSIGNMENTS/siemens_1.ass.gz": "0e8216b2545766aa01b2ae6d83251397bcd36a5eb718c282768faf13bad94658"
+    },
+    "sha256": "a5e786b9ba1c71e9e75dc78f94335ce595418de1302db95ba3fbd39e5cfec408",
+    "source": "data/BRADFORD-0-EPLUS/bradford-0-eplus.gz"
+  },
+  "BRADFORD-0-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-0-FREE_assignments.html",
+    "page_sha256": "8a93c336385fdb01696d0b4afc477dc2e5092ebc86864bb59cfb5a0d594d6c94",
+    "plans": {
+      "data/BRADFORD-0-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "bc99de99e5b71d864920c81b0a6a9d5d4b4d6de9e0c21df38427f2e21379da59",
+      "data/BRADFORD-0-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "c6629313438f374eb00d0eeb29599f1d6199885462c1f1092d8e6a649a119432",
+      "data/BRADFORD-0-FREE/ASSIGNMENTS/TUHH.ass.gz": "bde8bc7aecdbb037371bc636b9f53208ab8829fa8bc12d6b347bf716ff132ff6",
+      "data/BRADFORD-0-FREE/ASSIGNMENTS/frent.ass.gz": "e14db5a5491eb75581ee56a9ab103909f4090f9f683b4202180edfb716c3ea91"
+    },
+    "sha256": "bc4285b9e6e56a771c8444481381a8897ac041f93ad759a585e5f4c4022ce785",
+    "source": "data/BRADFORD-0-FREE/bradford-0-free.gz"
+  },
+  "BRADFORD-0-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-0-RACE_assignments.html",
+    "page_sha256": "6adea7d47ddfa218ae8318b590d0f5885da59251e2751158e1b753b126f9a58b",
+    "plans": {
+      "data/BRADFORD-0-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "77b8969a466a06819d6ab7955f6eb2e95d7b3ec4dc9a69f001aae22ef7b6d50b",
+      "data/BRADFORD-0-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "8cc89defc02c714384b1f96ec50fd226bd199b02f16ac8c9e20601b535b3f70f",
+      "data/BRADFORD-0-RACE/ASSIGNMENTS/TUHH.ass.gz": "43dd2c76d106828f84a1efd528d1b7767f75024c208ff7160f9a728f0550422f",
+      "data/BRADFORD-0-RACE/ASSIGNMENTS/frent.ass.gz": "cd3757dfb1cc15ee2c404cb5161401930a3660c3f0b938041fc039705a32e206"
+    },
+    "sha256": "8672d3cd5f99c840ea04e50be419de9493dedec05476ab22aa83e55d00521813",
+    "source": "data/BRADFORD-0-RACE/bradford-0-race.gz"
+  },
+  "BRADFORD-1-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-1-EPLUS_assignments.html",
+    "page_sha256": "8f22aead3d693a573ba1a1fa80df0cc71990815ce3eeaa3c5d3a8ab84e2b39bf",
+    "plans": {
+      "data/BRADFORD-1-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "a10a63ce144fb59f8e2cc341bd81d3b3a54129f1bed7b73b061c66c14e7962ff",
+      "data/BRADFORD-1-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "9f358ad4b900cc5d9b32254ebf7ba449b6937cb03f15c746f3eebed36884e56f",
+      "data/BRADFORD-1-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "cba2b6a1bae08a41101c0f3877fd12f5c13fbcf42f5d1c163516ef3fb936b3a5",
+      "data/BRADFORD-1-EPLUS/ASSIGNMENTS/frent.ass.gz": "a26fc087ac02c4b471a25e2e1c5b9c0cb8c17ef48b8b5fd2dafd63154884a78b"
+    },
+    "sha256": "7cf39529ae9560f9f419f4db73f9f891a3c758f452429e6bc0cb04117dd75eea",
+    "source": "data/BRADFORD-1-EPLUS/bradford-1-eplus.gz"
+  },
+  "BRADFORD-1-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-1-FREE_assignments.html",
+    "page_sha256": "cc3974bcab449d718084aa3d7c888b697782030e467a362237276beda91c6cac",
+    "plans": {
+      "data/BRADFORD-1-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "d874dfbb06947e75e543de26cbec4ce37a2e845fabfc2b222f19e9b8b3f778e2",
+      "data/BRADFORD-1-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "d5e1b525d6414863b78c62337fc47e3b5e9660f6bb0bf57bc688cfe00a64604d",
+      "data/BRADFORD-1-FREE/ASSIGNMENTS/TUHH.ass.gz": "26044d8c51538fb502b6a2cde75cd6236fec822509654d94798eb6474c4b9931",
+      "data/BRADFORD-1-FREE/ASSIGNMENTS/frent.ass.gz": "1a4b7a5fd1a855e59e17a9739695bc8bac23122fd70fef349627c2308b466db0",
+      "data/BRADFORD-1-FREE/ASSIGNMENTS/siemens_1.ass.gz": "793a886e6ca6cbfa2bb48bb136f0cb22d8cfb97bae0dc190adc558cc0930d945"
+    },
+    "sha256": "9b0507ab81e65ed068f1d761912f0cc24c07728b9ace4bf453500830e003966b",
+    "source": "data/BRADFORD-1-FREE/bradford-1-free.gz"
+  },
+  "BRADFORD-1-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-1-RACE_assignments.html",
+    "page_sha256": "f248b5820b56890130fe32a5258f411acfae739f3eefa562cf81eda8d1134c1b",
+    "plans": {
+      "data/BRADFORD-1-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "ffdc59a92e4015f1d303872af25d74a578b92946e13f4dd74d054d5487f14a01",
+      "data/BRADFORD-1-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "8e7a4a1a99b743bd5a11b1229d66b9e87d89c8a64ce146665d57eaec8ae99b63",
+      "data/BRADFORD-1-RACE/ASSIGNMENTS/TUHH.ass.gz": "60cf050e2ee5d0932bcee98ca9ea1f4eedd96c914f1ef02a06d11d7da89bd311",
+      "data/BRADFORD-1-RACE/ASSIGNMENTS/frent.ass.gz": "d87c6aadca31e860d1d2a5f677baec41b2a53849c1067bb8cd26458c4fb6ba14",
+      "data/BRADFORD-1-RACE/ASSIGNMENTS/siemens_1.ass.gz": "928ad1b06c9eec73e21d808e27d3b7df6a302f2c0492a6737070d27587956eb8",
+      "data/BRADFORD-1-RACE/ASSIGNMENTS/telefonica.ass.gz": "c3eec7d274ee2a2df3ab50b879cf7055736386088d05f64e3eaae4ff2554af14"
+    },
+    "sha256": "4f0cfb04c8b8bea36c4c8f97d9702ff04eb67625c7f784a3cd0d3b0b81e7ae75",
+    "source": "data/BRADFORD-1-RACE/bradford-1-race.gz"
+  },
+  "BRADFORD-10-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-10-EPLUS_assignments.html",
+    "page_sha256": "a7e75848a66e93dc28d9d08a38840b45ee97cfb8f8c74c83970eaec3019126ca",
+    "plans": {
+      "data/BRADFORD-10-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "371c71d4a151ff14d39a656821e4951c13c8371dbfb7fb4b797252e9e2e89df9",
+      "data/BRADFORD-10-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "ad9290ebaca482f0f473528b6f09b4a74959256eb32addc878cdf893864bb8dc",
+      "data/BRADFORD-10-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "84ad6a7e0aa67ad4efd13bd0d2090ba3056c28c5d54850b06dce0cc41bd3d885",
+      "data/BRADFORD-10-EPLUS/ASSIGNMENTS/frent.ass.gz": "05426cd1172e091d05703625aed425206811eb812efa8b9133c3f61abacaac99"
+    },
+    "sha256": "2ea416ae2494acb30b99dc2ee44bf5a6fd36b1c55d839c611e31408344735880",
+    "source": "data/BRADFORD-10-EPLUS/bradford-10-eplus.gz"
+  },
+  "BRADFORD-10-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-10-FREE_assignments.html",
+    "page_sha256": "34be4d4624b28733747403fefd7f7cd5f308dace20f650d614fe1fcb6e1f7f1f",
+    "plans": {
+      "data/BRADFORD-10-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "d5b07b5639479895f4a9d1cf95f28f143ccf0462d9f142c877cbfacec7355313",
+      "data/BRADFORD-10-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "c8be743dec664d35965b865ce30739fe8cc980cb551f1d354f94bb55dc4295a3",
+      "data/BRADFORD-10-FREE/ASSIGNMENTS/TUHH.ass.gz": "7352b2553884630ac1d86936c76965f1886c8737e66548ea5a5a64ffe36ad80f",
+      "data/BRADFORD-10-FREE/ASSIGNMENTS/frent.ass.gz": "0761231259bebc9bc090764410c641b5fba44197655a58f8e77fa4a6a463e0c8"
+    },
+    "sha256": "112af62af538526be37a30e58b2dc876c0df1d96b1f0621b3dc11bd1ba9c536f",
+    "source": "data/BRADFORD-10-FREE/bradford-10-free.gz"
+  },
+  "BRADFORD-10-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-10-RACE_assignments.html",
+    "page_sha256": "edb069a152cb7c782932af440e0fd253a2f06e0a352580af3f695dd851b4cdde",
+    "plans": {
+      "data/BRADFORD-10-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "fdc1ea2f1d369367d99f46f2e9920d5ff5ce4a984f1319af407fa42e8137b702",
+      "data/BRADFORD-10-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "00feb585a436f7ce7bb8b6de9637e296ff394b935aead0c3506bafaa25593f35",
+      "data/BRADFORD-10-RACE/ASSIGNMENTS/TUHH.ass.gz": "ce2330b6c389d7699e6588d5b7842ec377b6ccbe2dcd6ac78975923ba7069df9",
+      "data/BRADFORD-10-RACE/ASSIGNMENTS/frent.ass.gz": "c649586091f59be5904c17cbce130c4c7eeba1a3cff19972a10e9153539f7fa8"
+    },
+    "sha256": "c82c00813b93a61ccf1fb2a6a102b6dcbffee5a3075917a3165ffcb9f1e75d44",
+    "source": "data/BRADFORD-10-RACE/bradford-10-race.gz"
+  },
+  "BRADFORD-2-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-2-EPLUS_assignments.html",
+    "page_sha256": "8b239a426b06a0306386f2e1a1b3a5d890946444e9d5ce3a62ff45ef71638ed7",
+    "plans": {
+      "data/BRADFORD-2-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "e2a2a6b075a10e322ed5c5cf7e66cb6250563419ef62a6890fcc467b3c779829",
+      "data/BRADFORD-2-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "2da5df1035cde83fb71da3b241b5843bee820a4de90c4c6b438e4232dc4500cf",
+      "data/BRADFORD-2-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "eb8bbaf407352a86978a49d976d787db341e485cb092dcac9c14d1e0333f30ce",
+      "data/BRADFORD-2-EPLUS/ASSIGNMENTS/frent.ass.gz": "d2460a10afffbdc65d47d33dde4175b283a29354ad9dd08563a0f40e98f83318",
+      "data/BRADFORD-2-EPLUS/ASSIGNMENTS/telefonica.ass.gz": "d641ddb42a274e9fc104f46e3e7330496613803f3fa6cd6968ce7a3345fed472"
+    },
+    "sha256": "74419751a81143b7eff51a97fa328f57d94be441f65ce7ec52fa6259193b9674",
+    "source": "data/BRADFORD-2-EPLUS/bradford-2-eplus.gz"
+  },
+  "BRADFORD-2-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-2-FREE_assignments.html",
+    "page_sha256": "d88f300e449e64db0ff4302bff182dcc23051435e459897c53d598dfc5d41978",
+    "plans": {
+      "data/BRADFORD-2-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "18e25e6d44e4bfa68219d594f1a62f4cae11f84bfa29b2231c3bec6624827842",
+      "data/BRADFORD-2-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "a71dc3e474070b4da40cfdcaf63a281b77629e711e3c9a4f3134e8fd21c088b4",
+      "data/BRADFORD-2-FREE/ASSIGNMENTS/TUHH.ass.gz": "d424ce13b3d02f0e66b137c3b41e1eb6c0939dd9bd30bdf011f03045b6beae4f",
+      "data/BRADFORD-2-FREE/ASSIGNMENTS/frent.ass.gz": "bf23de54fe2f683859e4a69e61243609e2ce99884eb249e981443d4c3816333a",
+      "data/BRADFORD-2-FREE/ASSIGNMENTS/siemens_1.ass.gz": "925b7bb11a158cabf9ade0b86f038567a518de22030a0a2be52081d57370ca5f",
+      "data/BRADFORD-2-FREE/ASSIGNMENTS/telefonica.ass.gz": "e7f841648b443057e7d45e1cb2cf488fdd871c31dca17717863f9ecfd38545d0"
+    },
+    "sha256": "1cd321c7483a8f9edfee5ffeb85c309cdbf13d2729cba15dcc08fd33743b0d51",
+    "source": "data/BRADFORD-2-FREE/bradford-2-free.gz"
+  },
+  "BRADFORD-2-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-2-RACE_assignments.html",
+    "page_sha256": "2e77027ae38398418b92cc9ce7ce8646e86bd65bdbfce4a0cc7003f2525a222a",
+    "plans": {
+      "data/BRADFORD-2-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "19362ff2fa718a92880cc7212158393703c84fab747f6b99fe2cd312365b8bfa",
+      "data/BRADFORD-2-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "0727aaf1d2d762de9d3b2621843f07a9f387cbb7855a64b82870a0004c260996",
+      "data/BRADFORD-2-RACE/ASSIGNMENTS/TUHH.ass.gz": "fddf438a09274f89484befc8efc15770c72c0a712b7812c5c8a248381d81a3cf",
+      "data/BRADFORD-2-RACE/ASSIGNMENTS/frent.ass.gz": "718a6164689fd89cb88db412097f027d85f3a47e15672ac0cb13bbfde3e69091",
+      "data/BRADFORD-2-RACE/ASSIGNMENTS/siemens_1.ass.gz": "4522df4a6a710cd0bb7d5c7f6a636a1ec2892130251b2d07133a0bd1f8440f27"
+    },
+    "sha256": "48e6c1c7385003e040fdcc27c5edfec5cd46ddfe6bdaae9729148dcd8b645bd2",
+    "source": "data/BRADFORD-2-RACE/bradford-2-race.gz"
+  },
+  "BRADFORD-4-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-4-EPLUS_assignments.html",
+    "page_sha256": "29ee2c9f15e3e98f2c1f95d85aed674320301d044bb1728cd113dbf83bebe07d",
+    "plans": {
+      "data/BRADFORD-4-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "a7e48e4f6c79ca7f970484b5d4eb2e318849fe3c363b1eedb7858eed6be41575",
+      "data/BRADFORD-4-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "82c59443423a477706e56323f32f1689343355b08b9b12fa999e3d0c3ddc6af0",
+      "data/BRADFORD-4-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "bda3e03c039a3efe5f5c22a339d31101a14b82c32411eae0113e1968c21686f6",
+      "data/BRADFORD-4-EPLUS/ASSIGNMENTS/frent.ass.gz": "ee5eb7169cdd4d84a1f96aa81ca54ee94ec1f805675a0c67e1e18c51f6c5fe53"
+    },
+    "sha256": "034f8392b324f2c337f2c65bf1d91196d614880c258343f99d27012155d9dc24",
+    "source": "data/BRADFORD-4-EPLUS/bradford-4-eplus.gz"
+  },
+  "BRADFORD-4-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-4-FREE_assignments.html",
+    "page_sha256": "a68e4ff384565cc7c0c2db5a0a0bb0343619e84472c3423b03e433573675deb3",
+    "plans": {
+      "data/BRADFORD-4-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "47f9d717c2b656075c64e4add68489f659f57530e0ebd439a3b456af6e567da9",
+      "data/BRADFORD-4-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "ed925387a238f07db39ea4db9b76ec4917652f359b7cc19f61da898c1b31d885",
+      "data/BRADFORD-4-FREE/ASSIGNMENTS/TUHH.ass.gz": "6d388c8d01055ef699c441594d7ae2dadf8b691ab705db53981f93598bb85d0e",
+      "data/BRADFORD-4-FREE/ASSIGNMENTS/frent.ass.gz": "b9b00eeaa5ad8b27819c614289269249fd9c97cc15820502a68e0cf8722c308d"
+    },
+    "sha256": "93f8cee35344170c30249ce53f3b69084cedd95c2875779d8aafb34e7b709e4b",
+    "source": "data/BRADFORD-4-FREE/bradford-4-free.gz"
+  },
+  "BRADFORD-4-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD-4-RACE_assignments.html",
+    "page_sha256": "2e06f17f1f8c87e3a1e97f58e68b3b0f9c490a7fc0abd6a38deaf20f093c761e",
+    "plans": {
+      "data/BRADFORD-4-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "0ea7f6231752e8a914796d173f9ae27b8bab961fb15101a6db9154943ade0f25",
+      "data/BRADFORD-4-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "8191b33d7bb597a7fbffda2e534bb1a579d9d97a3f3177ba5e1b0ad9a6bb1b76",
+      "data/BRADFORD-4-RACE/ASSIGNMENTS/TUHH.ass.gz": "02a75d2353ab2e7b78c59d7c5f082a6f64a7c96c0ff618a33906de62ba693afd",
+      "data/BRADFORD-4-RACE/ASSIGNMENTS/frent.ass.gz": "c0772e93eb3bdf5e1249fdf06d8227bd53f8f83203166115fde0367d0106b23a"
+    },
+    "sha256": "5ee16aeeb01c957cf23c23d2161d8d388580f1e130694c171728266dee54fb51",
+    "source": "data/BRADFORD-4-RACE/bradford-4-race.gz"
+  },
+  "BRADFORD_NT-1-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-1-EPLUS_assignments.html",
+    "page_sha256": "a7c5400c417fe30ba999ec379932237d22e82b0fcf807d35efa7f9abee18865d",
+    "plans": {
+      "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "5609d4aebe363dd015af9cb89e426dc7e9c776fa29b194f218328cf2b0a1ef71",
+      "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "d3699d0c41bc3bc211fb710325e19d74cd9c293048fcb54b0801ccc88634db0e",
+      "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "59414ad46e69cc324ff6a5f55e49473d996e42f25086e41f86179d06413d096a",
+      "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/frent.ass.gz": "ba494ffefd193f76805b68f3e57247359b3099364c210e8350b11c4ac6ce011f",
+      "data/BRADFORD_NT-1-EPLUS/ASSIGNMENTS/siemens_2.ass.gz": "97bb19bc27c436e3092f2a320691484d44035dbe0a9e7fb2236ea3e382ab3739"
+    },
+    "sha256": "1b2ef560926cc189453ae780dfb6173892f8e0438f2ea7e8e3da9b257302cb35",
+    "source": "data/BRADFORD_NT-1-EPLUS/bradford_nt-1-eplus.gz"
+  },
+  "BRADFORD_NT-1-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-1-FREE_assignments.html",
+    "page_sha256": "a61db9e0a8df003c72757b73ddd705d3bed655f501f3518ec9f47366d23d9826",
+    "plans": {
+      "data/BRADFORD_NT-1-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "176d68ae73656939e275dedc57979bc49a2638084af532dec367f3f6f9154340",
+      "data/BRADFORD_NT-1-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "b42ab493e884248cae357c3bfa6e3c6da0b5527517fe541780b41bf743877386",
+      "data/BRADFORD_NT-1-FREE/ASSIGNMENTS/TUHH.ass.gz": "2bd1fb090a3df56aa4a47798f7173263cee094b8d26b0898848f1a6599ca643a",
+      "data/BRADFORD_NT-1-FREE/ASSIGNMENTS/frent.ass.gz": "bf5dbc5f7260f0023aab1bf3764ddf16e8f44cc8d199f4c435e2a46f069af611"
+    },
+    "sha256": "51d52f927a737937e82abaf4879a41a9de7e6b993e0a1e66b583082f06f62d03",
+    "source": "data/BRADFORD_NT-1-FREE/bradford_nt-1-free.gz"
+  },
+  "BRADFORD_NT-1-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-1-RACE_assignments.html",
+    "page_sha256": "a23cdc3b47ecdf645fcdd2dc6dcd8a2c70f8615396cb356e782ca669cf92a604",
+    "plans": {
+      "data/BRADFORD_NT-1-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "18b9c102d9b093fae7a98ad277a793882f13f1fb50f58c63ec081495abea911c",
+      "data/BRADFORD_NT-1-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "5fbdc121d32146c2ff0be60a04708a7ecdbffc475c93b9418665a3422d894e0c",
+      "data/BRADFORD_NT-1-RACE/ASSIGNMENTS/TUHH.ass.gz": "50c8b754331a6a53f2063a1789d5e9f5154bddcb74d419170a6b6bc7e7b4e6c6",
+      "data/BRADFORD_NT-1-RACE/ASSIGNMENTS/frent.ass.gz": "e2a0e75313b3ebdf0c6c1c699132d0f7a2e3e24959a73af7e046de3aa506d421"
+    },
+    "sha256": "1468d4fbe1c08d5739cb4e4960a39d251dfad4ac671c24c9ffcefa7d1ef244cb",
+    "source": "data/BRADFORD_NT-1-RACE/bradford_nt-1-race.gz"
+  },
+  "BRADFORD_NT-10-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-10-EPLUS_assignments.html",
+    "page_sha256": "ee9ba07ae3a7f0813b0fcab8d60a32031f2a3e745ff9dc732327e4f30c3f7b8e",
+    "plans": {
+      "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "c1bf6dd5bd199ed39469631f458cac75c8f473ad9cb08ae6423f4db95b7c0e45",
+      "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "d6d4c90f54007911b03791eee2be9cf1dd166c95c2dcbed489cbfba86fdc70e0",
+      "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "4984cb2789eb4029db5bb8870c45fc81aac0e5667997da3c8236a43abaf8f309",
+      "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/frent.ass.gz": "21e715c66804d95c9f5904a4172ef0f9a950662080f62131f04e0d671da94aae",
+      "data/BRADFORD_NT-10-EPLUS/ASSIGNMENTS/siemens_2.ass.gz": "2f4bf41d8a663f155735611135ff2d6c3cdb46fce4b527b4fcc056a625db6fde"
+    },
+    "sha256": "77957f07b8eddd7533bb3441e31c9e81d04e4800b87dc95c6b92d2986463cc63",
+    "source": "data/BRADFORD_NT-10-EPLUS/bradford_nt-10-eplus.gz"
+  },
+  "BRADFORD_NT-10-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-10-FREE_assignments.html",
+    "page_sha256": "d1da5aa0477f1ba14d3014e997cc6f3f3d95ad6d6ec35ccca8a16400291b72a5",
+    "plans": {
+      "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "3469174759b2e8416186c0387486e8623715e01bd917d9671ce24c2cfff71eac",
+      "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "b00a2711822e2005dfc4d14fad4ab306d6446f2468a8ade00d43c2c884acc64e",
+      "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/TUHH.ass.gz": "f1304377073a3e90a94e290b91bf09922187e4159a83360ff3a2125e022f77e8",
+      "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/frent.ass.gz": "0f5dd21a708566877a97ac6186b08c41a442f815790f0a53371cde23c7cf10d5",
+      "data/BRADFORD_NT-10-FREE/ASSIGNMENTS/siemens_2.ass.gz": "6385639131e10f54557d382750e2ec40a5e42662430fb663765b32894374b533"
+    },
+    "sha256": "612731f390caf0011032f73578eded4efe0ff3db5df453cb72de3bef0a198644",
+    "source": "data/BRADFORD_NT-10-FREE/bradford_nt-10-free.gz"
+  },
+  "BRADFORD_NT-10-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-10-RACE_assignments.html",
+    "page_sha256": "1581019f6eb47d524044eee212d608ff4d5364bd3b6f7e1ff64dc6e06d6ebd7d",
+    "plans": {
+      "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "1aa3adab71a60d7ac18f699a2c8a314aa9bd11a9f35fd6c32e44f26ae27c5b9d",
+      "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "b8cbb249f208e799b0d81312cf26f0f3c03db3be2ea8f19d416f7e8820d77eb6",
+      "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/TUHH.ass.gz": "3e1f71a7c97cdaec45aa6f77e98782dc1410ad2e72d180e53aabf0fa012f0104",
+      "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/frent.ass.gz": "d76a0b6d3c87199b135a5f80f8af592e2799b7ca90e415a04b475042cff59f6b",
+      "data/BRADFORD_NT-10-RACE/ASSIGNMENTS/siemens_2.ass.gz": "43de6203464468572535f0ff99f247a53cc0b6d68bcc5a363004fc22f29d2e54"
+    },
+    "sha256": "675d7a8edf0371c91769b546fb8a7c77fa553bf6e44862035e92d488910ecca5",
+    "source": "data/BRADFORD_NT-10-RACE/bradford_nt-10-race.gz"
+  },
+  "BRADFORD_NT-2-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-2-EPLUS_assignments.html",
+    "page_sha256": "fdb8fb8921a5352bc2d4ae7f5a6051363f40151578c19e4dd24cbb2f4fdd4fb5",
+    "plans": {
+      "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "f08a40c8fe1a2cda3b66650b66c404c10afc70cfdeba21b98a6f303c3dd674c1",
+      "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "91663c99c79d08763d03d0f83d2cffe74ed6ef37182eb59d187d69e8e792742c",
+      "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "8f95673af65e9e23b9468faf7c32be453a0776096e18b99d500a382a5fc53f6d",
+      "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/frent.ass.gz": "2aca8e02c584754e39630685aa17d06215db82172c1aa6ed8f3da050f0c60cd5",
+      "data/BRADFORD_NT-2-EPLUS/ASSIGNMENTS/siemens_2.ass.gz": "e301b9691dcb7c288ff6c9ac8eeb595365446d864114affd7ba79ff3da416b9d"
+    },
+    "sha256": "f1f2420bd711d2a24a20be97a9f79eea7632b90fc8d1a3d82483c63a107751a5",
+    "source": "data/BRADFORD_NT-2-EPLUS/bradford_nt-2-eplus.gz"
+  },
+  "BRADFORD_NT-2-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-2-FREE_assignments.html",
+    "page_sha256": "d451ec050bcb1f8be1fbfd6894c26d46945f03f9157f6cddf9dbb59a5a3ec829",
+    "plans": {
+      "data/BRADFORD_NT-2-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "581c91e51fc9e6c4a09f597570176f9bd203cf488dde828e02f715d4965121eb",
+      "data/BRADFORD_NT-2-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "6675ee96a7f16f8f9e88751fadf97bf7e69282072cf5de67401370ec2ec682eb",
+      "data/BRADFORD_NT-2-FREE/ASSIGNMENTS/TUHH.ass.gz": "36c4e29613e885985ba92fe5a727ab46f0f690b86ddc535bbdeee6ba5167c13a",
+      "data/BRADFORD_NT-2-FREE/ASSIGNMENTS/frent.ass.gz": "7841b7a6a770d270944ec60753e3d8c51627e6090c544025b6c759e7248a125d"
+    },
+    "sha256": "f7225339a0612be60c52b6b690fe72edac78847883dd53a1a86ce4912db4d429",
+    "source": "data/BRADFORD_NT-2-FREE/bradford_nt-2-free.gz"
+  },
+  "BRADFORD_NT-2-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-2-RACE_assignments.html",
+    "page_sha256": "6c456053819f9a36b39452ab851c21b28140be85ba40b8162bfa937ca037eb9b",
+    "plans": {
+      "data/BRADFORD_NT-2-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "a0753107d0dd1d22030f7b262f4a8776972612d234c24052cc2d8b1cd02dee90",
+      "data/BRADFORD_NT-2-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "cc9bddd857af794b9dd2123105263fb1f4032ac928ec081e40d95392bfc6d8ce",
+      "data/BRADFORD_NT-2-RACE/ASSIGNMENTS/TUHH.ass.gz": "d99883744e72cf368d1242109b969020ca0c1af698c3bab4a9ea7efcf8da0228",
+      "data/BRADFORD_NT-2-RACE/ASSIGNMENTS/frent.ass.gz": "b4a5514e9ca0fcdc4046093f926ae15d0306dc939b4dad57b1aa901db8e7224f"
+    },
+    "sha256": "6e93efe421f5690d8a9440e64ec724923e155ac0eb0da5045b0d7b799e838193",
+    "source": "data/BRADFORD_NT-2-RACE/bradford_nt-2-race.gz"
+  },
+  "BRADFORD_NT-4-EPLUS": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-4-EPLUS_assignments.html",
+    "page_sha256": "46cf708e13ebc1e3ee1236c2f539a1faab9210bfd63db929f537482b87bd87e7",
+    "plans": {
+      "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/DC5_IM.ass.gz": "5ab856241860dd689b2973f5c66397671ac8878683cad3eded7c99ea1278136b",
+      "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/MaOrRi02.ass.gz": "975d52a6c792925b86c286bf37732a24faab0fb05a44f3fd2074697cc3719264",
+      "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/TUHH.ass.gz": "964990a6112f8b2210f60e717f9fc108696a8ab1b562ba701814dc320682eea1",
+      "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/frent.ass.gz": "5567667b1ea909e44ac1a1bd20c409c207cb753680425556d7baa96a37043d1d",
+      "data/BRADFORD_NT-4-EPLUS/ASSIGNMENTS/siemens_2.ass.gz": "29e57a2c43bf51f98a09b368ca98f9703fbc5f8a91bbd3362ff9716f5cec9c83"
+    },
+    "sha256": "21f8cfb2cffdc22c801263a2dc34596f55150c077ca42ca36c34292de15cb0bb",
+    "source": "data/BRADFORD_NT-4-EPLUS/bradford_nt-4-eplus.gz"
+  },
+  "BRADFORD_NT-4-FREE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-4-FREE_assignments.html",
+    "page_sha256": "bf2e4f020651b3f7ce4f438e2fcbd987f34c50f89f37a268b5841079adce2146",
+    "plans": {
+      "data/BRADFORD_NT-4-FREE/ASSIGNMENTS/DC5_IM.ass.gz": "861ef6acf697c32651f2724878e069b0fe004b6117ad168a96f6c28332d386fe",
+      "data/BRADFORD_NT-4-FREE/ASSIGNMENTS/MaOrRi02.ass.gz": "31c5ccb8132275bfdfb9c387f66ce0b9b36ef17936f9f414ae5e1a213f27c730",
+      "data/BRADFORD_NT-4-FREE/ASSIGNMENTS/TUHH.ass.gz": "d7b23ab9d5229cac1420deb6c59d1e877b2e1016bf8cd5e8da0d344d587e2eb5",
+      "data/BRADFORD_NT-4-FREE/ASSIGNMENTS/frent.ass.gz": "965038be2e859fedc6d9a08e6038b81578f98439aa806221ad0ee176bb0ce973"
+    },
+    "sha256": "0a8948118ac2f9408753a1c65e1aa5dbd7ec4770514eba6fb1c3a196b080ad37",
+    "source": "data/BRADFORD_NT-4-FREE/bradford_nt-4-free.gz"
+  },
+  "BRADFORD_NT-4-RACE": {
+    "group": "Bradford",
+    "page": "scenarios/BRADFORD_NT-4-RACE_assignments.html",
+    "page_sha256": "32f398d56ead52322fd1a3af31c251be232d381fc471e300d187724feadb4fce",
+    "plans": {
+      "data/BRADFORD_NT-4-RACE/ASSIGNMENTS/DC5_IM.ass.gz": "8948a88d2442c8af2af3d66db3fe9472fa1c55810a428e0dde034946b6a53793",
+      "data/BRADFORD_NT-4-RACE/ASSIGNMENTS/MaOrRi02.ass.gz": "e82dce7b74ce740143f27ba2b21e5a5d5eda9f9e84b9d888437c35dea033a667",
+      "data/BRADFORD_NT-4-RACE/ASSIGNMENTS/TUHH.ass.gz": "44e41149f8d0a9ea15d3a3c74cb6b075e6ecf3b49be6dd1b5f771d0b4130c199",
+      "data/BRADFORD_NT-4-RACE/ASSIGNMENTS/frent.ass.gz": "f2ce606afc9158e4cd763a30874df3a92eb0a9759e0d412b38f4a28290ac98a5"
+    },
+    "sha256": "f84c77c24d604bdc406b0d35ed65f7f0d231bc836ee421b923b6bb6ce94f87f4",
+    "source": "data/BRADFORD_NT-4-RACE/bradford_nt-4-race.gz"
+  },
+  "K": {
+    "group": "K",
+    "page": "scenarios/K_assignments.html",
+    "page_sha256": "f8c09ea5e91b01c9a763e9d7ba281a8ad86f8348157fcc08ca887c244e21fa21",
+    "plans": {
+      "data/K/ASSIGNMENTS/Glamorgan.ass.gz": "f3da38dd707ca965857e9739135669f8846e8ca062c2dcaf6a874742aa9f72d6",
+      "data/K/ASSIGNMENTS/TA-Siemens.ass.gz": "9e33c488b961e2881c22f9978a41f68a651d02e55e7f914d16c95c598f6ef0c3"
+    },
+    "sha256": "c13bf7b98b281f80006b52db61cea48ca7f4cfd1da63a5ba9f3189026b1554c0",
+    "source": "data/K/K.gz"
+  },
+  "SIEMENS1": {
+    "group": "Siemens",
+    "page": "scenarios/SIEMENS1_assignments.html",
+    "page_sha256": "a898d712b5c752efac6e0301ebb3d096d3a7e8926fe61eae9ab29616fbed876a",
+    "plans": {
+      "data/SIEMENS1/ASSIGNMENTS/MaOrRi02.ass.gz": "8f8778bfbb64739ac5fbf9d141380c0105ff16b5826c13d69fec1ea0e4283cc5",
+      "data/SIEMENS1/ASSIGNMENTS/TUHH.ass.gz": "4473f27e913091b6a70cfc601105ae033211e7ad9a4693a185d144bbbc87797b",
+      "data/SIEMENS1/ASSIGNMENTS/frent.ass.gz": "480d1d9c2fc08b64f78ff60a880785d4ca52fbf4b8c3065bc8cbef50e9dedccf",
+      "data/SIEMENS1/ASSIGNMENTS/min_sum_10min.ass.gz": "5dd9a15791abd70f97bc51cffe7dd6c82b415de720ad30a43840c5b215a3ea64",
+      "data/SIEMENS1/ASSIGNMENTS/siemens_2.ass.gz": "fa0026e73f0f4542444a7f9a6e097f38c72d68b95c4b4839b6df017f56e3ea07"
+    },
+    "sha256": "7a642c708059618c2c41c4f0341820e35bbc50a0b21c701fc559568824f170c7",
+    "source": "data/SIEMENS1/siemens1.gz"
+  },
+  "SIEMENS2": {
+    "group": "Siemens",
+    "page": "scenarios/SIEMENS2_assignments.html",
+    "page_sha256": "c08e54dd47d4daa28e6708ad60ada0837918d05d620658c120ca83343c25c815",
+    "plans": {
+      "data/SIEMENS2/ASSIGNMENTS/Glamorgan.ass.gz": "ace7660989554a961d41f91a0b3a83f82df2c46c2a5c6733e66e87f5c1830acf",
+      "data/SIEMENS2/ASSIGNMENTS/MaOrRi02.ass.gz": "0356d51aa166fac00f9a48f77e19907e80e1513f0b78e821550e8e2f97f23a53",
+      "data/SIEMENS2/ASSIGNMENTS/TUHH.ass.gz": "f9ab3da0867656049041188f71cec4523b9948520297ba563615a4cef8f5642b",
+      "data/SIEMENS2/ASSIGNMENTS/frent.ass.gz": "de1c76dda14762ba7bfedcc9c1c222516dd2820a76e5cc205205e6054f898942",
+      "data/SIEMENS2/ASSIGNMENTS/min_sum_10min.ass.gz": "4d55735210f722dddb5df062937abd868922718205e4bf6ed1f52ed4fc7dea7b",
+      "data/SIEMENS2/ASSIGNMENTS/siemens_2.ass.gz": "8752a284b58c72da688c5700e010bf910a4db77e61a57122ea63477d43b1a1ea"
+    },
+    "sha256": "5f6a3b17ec9a3b69ad9b2bd7a7e4162b9ff8d06bb3e8a9cb8ab8d248172ed0a2",
+    "source": "data/SIEMENS2/siemens2.gz"
+  },
+  "SIEMENS3": {
+    "group": "Siemens",
+    "page": "scenarios/SIEMENS3_assignments.html",
+    "page_sha256": "6a878ef63c7c6247603926b53d3c68916235856614d3a0b216a14dba5b023541",
+    "plans": {
+      "data/SIEMENS3/ASSIGNMENTS/Glamorgan.ass.gz": "b4fb76fbd1018fc71279b6ceaf29206c95c2c7f7944ddb21904a995cd66ee602",
+      "data/SIEMENS3/ASSIGNMENTS/MaOrRi02.ass.gz": "c4a19c0ee67a3deeb3f192d44ae2f50a0275a79177023910fcab50e3f1c57d01",
+      "data/SIEMENS3/ASSIGNMENTS/TUHH.ass.gz": "55055581593c808e3fb6d0515103d1453805018a28891a44cb0dca11766fb852",
+      "data/SIEMENS3/ASSIGNMENTS/frent.ass.gz": "a3e11900bbefed65620a77d30904dea5f1e1a9dc55b3ae3f5fe61b0875ade752",
+      "data/SIEMENS3/ASSIGNMENTS/min_sum_12min.ass.gz": "e5d7f19b313899f6f1c7605bab093a65c1911d7339609f8999fafef8aa08d6fd",
+      "data/SIEMENS3/ASSIGNMENTS/siemens_2.ass.gz": "52bf311e334d5ff05e94f60fc332e098a911a9b3d33fc5856e5968466097d52c"
+    },
+    "sha256": "3adaecd3f7b5156c50b296a7aa1031be0754056a7586f5d273eec69212dd3f83",
+    "source": "data/SIEMENS3/siemens3.gz"
+  },
+  "SIEMENS4": {
+    "group": "Siemens",
+    "page": "scenarios/SIEMENS4_assignments.html",
+    "page_sha256": "fdea73d85711e0832ddd629d153dbd975fbeab72f64cd5fdd303aa82efdc19fd",
+    "plans": {
+      "data/SIEMENS4/ASSIGNMENTS/Glamorgan.ass.gz": "f7c7b3037a598ea2971db8f276c4186b84a0c289c086c41f7c13e33e1861e383",
+      "data/SIEMENS4/ASSIGNMENTS/MaOrRi02.ass.gz": "3670e1d7f87f5c7ff57ecbb15e4866d908009a87f039fe7c590acfeb7c2f5851",
+      "data/SIEMENS4/ASSIGNMENTS/TUHH.ass.gz": "7251a0844e485b8b98bc33e0e6aa6fc02f726093b7b57ad19f93b8db131bfd0e",
+      "data/SIEMENS4/ASSIGNMENTS/frent.ass.gz": "df03759d1f782558a3368027217e384c49d3b5b3b6e2269e062bf7f29889c914",
+      "data/SIEMENS4/ASSIGNMENTS/min_sum_13min.ass.gz": "fcd86b12dd0d09a3b32c9d2e63d6898aac081d0190a02cbe6950bbd3aa94084d",
+      "data/SIEMENS4/ASSIGNMENTS/siemens_2.ass.gz": "7ad618f4b8752c6ee9e5938191b671f54564be9de8b96e72ceddf3df265ab453"
+    },
+    "sha256": "fb06327cac72ff38e87cc8f97bd1cbca879ed4982473abf810e0e414f1cbd100",
+    "source": "data/SIEMENS4/siemens4.gz"
+  },
+  "SWISSCOM": {
+    "group": "SWISSCOM",
+    "page": "scenarios/SWISSCOM_assignments.html",
+    "page_sha256": "f1abea873f02b5790002d702621f21ffda3735f3faab14f42208122f152721f2",
+    "plans": {
+      "data/SWISSCOM/ASSIGNMENTS/Glamorgan.ass.gz": "ca3a16aecf50e0bf3cf0d3b350f8b5b8ddf1da0cac05bd4f7840410fba917e7c",
+      "data/SWISSCOM/ASSIGNMENTS/Swisscom.ass.gz": "3289692a3dcbb89f29e3a3f3fe794f9bb9d76b682e2c797bbb9e3d5c6520c041",
+      "data/SWISSCOM/ASSIGNMENTS/TUHH.ass.gz": "66e20e8db7f4de002c45332c5183ef34ff221da4527eca15e2d8098e397feb68",
+      "data/SWISSCOM/ASSIGNMENTS/frent.ass.gz": "be51540990741b447ee87b183c6805ccc8044d5ecf5cadf4fe7c5770f92aa103",
+      "data/SWISSCOM/ASSIGNMENTS/siemens_2.ass.gz": "a52716f79d6e2debef0274aade49c1afe430778df1d4b70f6a3185a2797d0998"
+    },
+    "sha256": "8761f3360ad1b1c62a66fc442e88b23040b9604211bc090447c2a6b7ffa71aaa",
+    "source": "data/SWISSCOM/Swisscom.gz"
+  },
+  "TINY": {
+    "group": "TINY",
+    "page": "scenarios/TINY_assignments.html",
+    "page_sha256": "44b5360586163701fc965faa1c4e131359dd08a1fd44b4ddb0933d7b37b1d4d3",
+    "plans": {
+      "data/TINY/ASSIGNMENTS/feasible.ass.gz": "78fe5a13bd699fabd8936889eeaae96ddfda73c2c2583beb269137a754a5d947",
+      "data/TINY/ASSIGNMENTS/original.ass.gz": "0d7a2e5b3cefaf4dcfa4b160dc20029cd64db196efe5ca8acc969760f225e0ed"
+    },
+    "sha256": "5748dc702109887e6750581630fa42542fc30a3e855c28911cf2fd2fb2261099",
+    "source": "data/TINY/Tiny.gz"
+  }
+}
