@@ -56,3 +56,9 @@ The [early-guidance study](experiments/early_guidance/README.md) applies diagona
 Run the Linux commands from this directory. The port uses the system OpenCL headers and ICD loader, GCC, GNU Make, Python 3 and Clang 18. The boundary-map numerical reference also uses NumPy. The pinned oversight sources and their notices are staged under `.deps/`.
 
 The branch includes the study inputs, source, protocols, gate reports and both experimental verdicts. The signed raw capture trees, host binaries and operator keys are stored on the qualification host. The authenticated historical replay commands above use that host's evidence. For a fresh baseline on compatible hardware, use `python3 -B tools/qualify.py run` with a new output directory.
+
+## Frequency-planner evolution
+
+The evolution branch contains a native Linux Wi-Fi planner and the source-verified frequency-planning studies. Home Wi-Fi Planner 0.1.2 supports cached or manual observations, a compact accessible interface, a readable text plan and aggregate JSON export. Its channel scores model spectral overlap. Throughput validation is pending. [Ubuntu package](desktop/wifi_planner/build/home-wifi-planner_0.1.2_all.deb) · [Desktop usage and QA](desktop/wifi_planner/README.md)
+
+The historical FCC studies preserve unsuccessful candidates, their per-request results and the exact sources used to replay them. Propagation missed both held-out p95 gates, and presolving before SAT made the Texas tail slower. The RLFAP study uses an independently witnessed corpus and a bounded native distance solver. Its GRAPH qualification remains reserved pending the stronger baseline comparison. [Evolution results](experiments/frequency_search/README.md) · [Immutable historical evidence](experiments/frequency_search/artifacts/README.md) · [Native kernel](experiments/frequency_native/README.md) · [RLFAP admission and split](experiments/frequency_rlfap/README.md)
