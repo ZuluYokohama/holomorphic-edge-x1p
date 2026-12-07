@@ -28,3 +28,32 @@ Parse headerless and legacy WCNF. Apply hard unit propagation before building th
 | 4 | 27 matched systems across three weight ratios. Compare HTP Schur + NEON IR, Adreno Schur + NEON IR, and NEON Jacobi. Retain QNN profiles, independent residuals below `1e-12`, ill-conditioning fallback, and cold and amortized 20-step times. Report all Jacobi wins. |
 
 The checked-in control graph is sequential. A signed passing predecessor enables its successor. The local JoVin adapter binds native source, AST, hardware, executable, and raw evidence identities with HMAC-SHA256. Mission Lab-style offline replay recomputes the gate predicates and checks the authenticated chain head. The Gate 0 software range and partition controls establish prerequisites for later hardware gates.
+
+## Amendment R2 (2026-11-29): scaling revision
+
+Gate 5a found that r1 produced a verified witness on only 7 of 32 MSE24 instances in a 5-second screen. The cause is fixed limits sized for Gate 3 fixtures. r2 changes only resource management and CDCL bookkeeping. The 64 MiB total cap, exact 128-bit costs, independent separate-process verification, and the Adreno kernel source (and therefore Gate 2 numerics) are unchanged. The r1 binaries and evidence remain the scored Gate 0–3 record. r2 has to earn its own evidence.
+
+- **Unified budget.** The fixed 32 MiB host window and the fixed 3 MiB worker, 8 MiB Adreno and 8 MiB HTP slices are replaced by `plan_budget()`. It works from one pool: `HX1P_ARENA_LIMIT` minus the verifier charge. The pool is sized from the loaded formula and gives 1–4 CDCL workers and an Adreno chain stride of 8, 4, 2 or 1. The run degrades to one engine instead of failing, and reports `memory.budget` with a reason. Accounting uses committed host bytes plus explicit OpenCL buffers plus the verifier charge, all ≤ 64 MiB. Small formulas keep r1's 3 MiB worker slices.
+- **CDCL.**
+  - Original hard clauses are watched in place in the shared, read-only formula. Only learned clauses are copied.
+  - Learned clauses are reduced by glue and activity, with compaction and renumbering. Locked reasons are never deleted. Capacities forced below 64 keep r1's stop-at-capacity behavior.
+  - Luby restarts with a 128-conflict unit.
+  - An O(1) incremental falsified-soft-weight bound, from a shared occurrence index, replaces the per-decision full rescan.
+  - VSIDS bumps now re-sift the heap. This was a latent r1 defect.
+  - Every published candidate is still recomputed with `hx1p_exact_witness` and verified by the separate process.
+- **Adreno dispatch.** Segmented runs start at one step per dispatch and adapt between 1 and `shard_steps` toward a 50–250 ms host window. The 1 s fatal guard is unchanged.
+- **Acceptance for r2:**
+  1. `hx1p_cpu_selftest` passes, with the r1 checks plus 24 oracle-checked reduction-stress cases.
+  2. Gate 0 is unchanged.
+  3. A Gate 3 regression subset is not below the r1 intervals.
+  4. The Gate 5a HX arms are rerun on the frozen sample under Amendment A1, and r1 and r2 are reported side by side.
+
+### R2.1 (2026-11-30): fix and acceptance outcome
+
+- **Fix.** The Adreno trace check in `collect_slice` required `eval_count == ceil(steps / 8)`. The unchanged kernel evaluates after every 8th step and after the final step. Adaptive dispatches can end mid-octet without reaching `max_steps`, so the check is now `steps / 8 + (steps % 8 != 0 && steps == max_steps)`. The original r2 Arm C regression rows (99 of 108 runs stopped at `map_read_adreno_shard_fence`) are archived. Only the r2.1 rows are scored.
+- **Self-test.** The self-test adds a heavy tier: 8 cases with 22 variables and 165 rows, run against the exhaustive oracle. Its pass bar requires at least 8 reductions and more than 0 restarts. The restart bar was lowered from ≥ 8 after the first run, which produced 6. All checks pass.
+- **Acceptance.**
+  - Items 1, 2 and 4 pass.
+  - Item 3 passes for Arm A 10 s, Arm C 10 s and Arm C 30 s. It **fails** for Arm A 30 s: r2.1 scores 0.967 against an r1 lower bound of 0.983.
+  - No cell loses a witness.
+  - See [GATE5A_VERDICT.md](GATE5A_VERDICT.md). r2.1 is reported as a research revision. It does not replace r1 as the scored Gate 0–3 record.

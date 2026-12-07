@@ -9,6 +9,9 @@ Gate 0 **pass** on native Windows ARM64.
 | 2 | Adreno dispatch determinism | pass |
 | 3 | Resumable study | pass |
 | 4 | Tri-silicon numerical comparison | pending |
+| 5a | MaxSAT Evaluation pilot against 6 external solvers | pass (evidence complete). HX does not lead. See [GATE5A_VERDICT.md](GATE5A_VERDICT.md). |
+
+On the 18 instances where every solver ran cleanly, HX r2.1 scores 0.47 [0.31, 0.64]. That is level with HiGHS at 0.55 and well behind tt-open-wbo-inc, SPB and NuWLS at 0.92–0.94. The scored r1 build scores 0.09. On all 32 instances, HX r2.1 scores 0.38 [0.26, 0.51], against 0.90–0.93 for the leaders.
 
 | Gate 0 check | State |
 | --- | --- |

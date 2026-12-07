@@ -725,7 +725,11 @@ static bool collect_slice(device_t *gpu, cl_mem buffer, const active_t *active,
             HX1P_ADRENO_STAGNATED_48 | HX1P_ADRENO_REVERSE_USED;
         report->finite = report->finite && (trace.flags & HX1P_ADRENO_NONFINITE) == 0;
         valid = report->finite && trace.steps != 0 && trace.steps <= target_steps &&
-            trace.eval_count == (trace.steps + 7u) / 8u && (trace.flags & ~possible_flags) == 0 &&
+            /* The kernel evaluates after every 8th step and after the final step. r1's fixed 16-step
+               shards made this equal to ceil(steps / 8); r2's adaptive shards can stop mid-octet. */
+            trace.eval_count == trace.steps / 8u +
+                ((trace.steps % 8u != 0 && trace.steps == options->max_steps) ? 1u : 0u) &&
+            (trace.flags & ~possible_flags) == 0 &&
             trace.steps == (stalled ? 48u : target_steps) &&
             trace.seed_bits == hx1p_chain_splitmix64(options->seed, trace.chain_id, 9) &&
             (!segmented || out[14u * stride + lane] == target_steps) &&
@@ -803,6 +807,27 @@ static bool source_disables_contraction(const char *source)
 static size_t page_charge(size_t bytes)
 {
     return (bytes + 4095u) & ~(size_t)4095u;
+}
+
+size_t hx1p_adreno_host_bytes(const hx1p_wcnf_t *formula)
+{
+    /* Mirrors the arena allocations at the top of hx1p_adreno_solve, with 64-byte alignment slack. */
+    const size_t vars = (size_t)formula->variables + 1u;
+    return vars * (1u + 4u + 1u + 1u + 4u + 4u + 4u + 4u + 8u) + SOURCE_LIMIT + 1u + 12u * 64u + 4096u;
+}
+
+size_t hx1p_adreno_device_bytes(const hx1p_wcnf_t *formula, uint32_t batch_stride, bool segmented)
+{
+    size_t rows = formula->clauses, hard = 0, max_degree = 0;
+    for (uint32_t i = 0; i < formula->clauses; ++i) {
+        hard += formula->rows[i].weight == 0 ? 1u : 0u;
+        if (formula->rows[i].count > max_degree) max_degree = formula->rows[i].count;
+    }
+    const size_t vars = formula->variables;
+    const size_t formula_words = 1u + rows + (size_t)formula->literal_count + 3u * (rows - hard);
+    const size_t slice_words = 2u * GUARD_WORDS + vars + (size_t)batch_stride *
+        (8u * vars + 2u * (hard + max_degree) + (segmented ? SEGMENTED_PLANES : OUTPUT_PLANES));
+    return page_charge(formula_words * sizeof(uint32_t)) + 2u * page_charge(slice_words * sizeof(uint32_t));
 }
 
 hx1p_result_t hx1p_adreno_solve(const hx1p_wcnf_t *formula, hx1p_arena_t *arena,
@@ -919,6 +944,9 @@ hx1p_result_t hx1p_adreno_solve(const hx1p_wcnf_t *formula, hx1p_arena_t *arena,
 
     /* Also bounds the signed per-variable polarity tally used for confidence. */
     const uint32_t chain_limit = options->continuous ? INT32_MAX : options->chains;
+    /* r2: segmented runs start with one step per dispatch and adapt toward a 50-250 ms
+       host window, so large instances stay far below the fatal 1 s dispatch guard. */
+    uint32_t adaptive_shard = segmented ? 1u : options->max_steps;
     for (uint32_t offset = 0; offset < chain_limit;) {
         if (options->deadline_qpc != 0 && qpc_now() >= options->deadline_qpc) {
             report->deadline_reached = true;
@@ -937,12 +965,20 @@ hx1p_result_t hx1p_adreno_solve(const hx1p_wcnf_t *formula, hx1p_arena_t *arena,
         ++report->batches;
         const hx1p_chain_winner_t prior = selection.winner;
         uint32_t steps = 0;
-        const uint32_t shard = segmented ? options->shard_steps : options->max_steps;
         while (steps < options->max_steps) {
-            const uint32_t target = min(options->max_steps, steps + shard);
+            const uint32_t target = min(options->max_steps, steps + adaptive_shard);
             report->stage = "execute_adreno_swarm";
+            const uint64_t window_before = report->host_dispatch_ns;
             if (!execute_slice(&gpu, slice, &active, options, offset, count, steps, target,
                                (uint64_t)frequency.QuadPart, report)) goto cleanup;
+            if (segmented) {
+                const uint64_t window = report->host_dispatch_ns - window_before;
+                if (window > UINT64_C(250000000) && adaptive_shard > 1u) {
+                    adaptive_shard /= 2u;
+                } else if (window < UINT64_C(50000000) && adaptive_shard * 2u <= options->shard_steps) {
+                    adaptive_shard *= 2u;
+                }
+            }
             report->stage = target == options->max_steps ? "map_read_exact_witness_election" : "map_read_adreno_shard_fence";
             if (!collect_slice(&gpu, slice, &active, options, offset, count, target, slice_words,
                                &selection, assignment, report)) goto cleanup;
