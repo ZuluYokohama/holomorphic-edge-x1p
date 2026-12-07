@@ -21,7 +21,9 @@ typedef struct {
     void (*candidate)(void *context, const int8_t *assignment, hx1p_u128_t cost);
     bool (*incumbent)(void *context, int8_t *assignment, hx1p_u128_t *cost);
     const int8_t *assumptions;
-    /* A restricted replay with this cutoff proves whether it can improve it. */
+    /* Restricted query: is there a model whose cost is strictly below this value?
+       A model at or above the cutoff is not an answer. HX1P_UNSAT from that query
+       means nothing improves on the cutoff; it is not an original-formula proof. */
     const hx1p_u128_t *strict_cutoff;
     uint32_t max_learned;
 } hx1p_search_hooks_t;
