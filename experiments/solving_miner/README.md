@@ -2,6 +2,10 @@
 
 This is an isolated integration of the user-supplied Kaby Lake archive. It does not replace the production solver, Wi-Fi application or older campaigns. No live order, wallet or transaction transport exists. Monetary outputs in the imported demonstrations are assumptions, not realized profit. Large-instance optimum statuses are solver reports; only the small-instance enumeration suite independently establishes optimality.
 
+## Missing archive sources
+
+`results/source_manifest.json` names 22 solver, header, and CUDA files that are not in this git tree (`src/hx1p_oryon_cdcl_wmaxsat.c`, `src/hx1p_oryon_cdcl_r21_ref.c`, `src/solver_runner.c`, `include/hx1p_gpu_offer.h`, the other `include/hx1p_*.h` copies, `src/zec_l2g_scanner.c`, and `cuda/hx1p_*.cu` under this directory). They are not recoverable from git history. The qualification receipts hash those bytes, and `make check` cannot rebuild them from this clone. The location of the private archive is still being confirmed. Do not treat the manifest hashes as a stand-in for the missing sources.
+
 ## Environment
 
 The dedicated Python 3.12 environment is `/home/jt0/.cache/holomorphic-edge/solving-miner-venv`. Its packages are pinned in `requirements.lock`. Run commands from this directory:
