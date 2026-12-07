@@ -1,0 +1,167 @@
+[
+ {
+  "name": "add2",
+  "reference": {
+   "toffoli": 1,
+   "t": 0,
+   "ancilla": 0,
+   "source": "kickmix iadd n=2"
+  },
+  "qubits": 4,
+  "worlds": 16,
+  "steps": 4,
+  "vars": 692,
+  "clauses": 12556,
+  "optimum_toffoli": 1,
+  "lower_bound": 1,
+  "checked": true,
+  "counts": {
+   "toffoli": 1,
+   "t": 0,
+   "ancilla": 0
+  },
+  "seconds": 0.052,
+  "stopped": null,
+  "calls": [
+   {
+    "cutoff": 3,
+    "status": "optimum",
+    "cost": 1,
+    "seconds": 0.052,
+    "returncode": 30
+   }
+  ],
+  "gates": [
+   "CCX q0 q2 q1",
+   "CX q3 q1",
+   "CX q2 q0"
+  ]
+ },
+ {
+  "name": "add3",
+  "reference": {
+   "toffoli": 2,
+   "t": 0,
+   "ancilla": 1,
+   "source": "kickmix iadd n=3, uses one HMR ancilla"
+  },
+  "qubits": 6,
+  "worlds": 64,
+  "steps": 6,
+  "vars": 5574,
+  "clauses": 319374,
+  "optimum_toffoli": null,
+  "lower_bound": 7,
+  "checked": false,
+  "counts": null,
+  "seconds": 242.2,
+  "stopped": null,
+  "calls": [
+   {
+    "cutoff": 4,
+    "status": "unsat",
+    "cost": null,
+    "seconds": 93.146,
+    "returncode": 20
+   },
+   {
+    "cutoff": 6,
+    "status": "unsat",
+    "cost": null,
+    "seconds": 74.902,
+    "returncode": 20
+   },
+   {
+    "cutoff": 7,
+    "status": "unsat",
+    "cost": null,
+    "seconds": 74.151,
+    "returncode": 20
+   }
+  ],
+  "gates": null
+ },
+ {
+  "name": "gf2^2",
+  "reference": {
+   "toffoli": 3,
+   "t": 0,
+   "ancilla": 0,
+   "source": "kickmix ixor_gf2_mul m=2"
+  },
+  "qubits": 6,
+  "worlds": 16,
+  "steps": 5,
+  "vars": 1171,
+  "clauses": 17042,
+  "optimum_toffoli": 5,
+  "lower_bound": 5,
+  "checked": true,
+  "counts": {
+   "toffoli": 5,
+   "t": 0,
+   "ancilla": 0
+  },
+  "seconds": 0.754,
+  "stopped": null,
+  "calls": [
+   {
+    "cutoff": 3,
+    "status": "unsat",
+    "cost": null,
+    "seconds": 0.256,
+    "returncode": 20
+   },
+   {
+    "cutoff": 5,
+    "status": "unsat",
+    "cost": null,
+    "seconds": 0.25,
+    "returncode": 20
+   },
+   {
+    "cutoff": 6,
+    "status": "optimum",
+    "cost": 5,
+    "seconds": 0.248,
+    "returncode": 30
+   }
+  ],
+  "gates": [
+   "CCX q3 q4 q1",
+   "CCX q2 q5 q1",
+   "CCX q3 q5 q1",
+   "CCX q3 q5 q0",
+   "CCX q2 q4 q0"
+  ]
+ },
+ {
+  "name": "gf2^3",
+  "reference": {
+   "toffoli": 7,
+   "t": 0,
+   "ancilla": 0,
+   "source": "kickmix ixor_gf2_mul m=3"
+  },
+  "qubits": 9,
+  "worlds": 64,
+  "steps": 12,
+  "vars": 15204,
+  "clauses": 601932,
+  "optimum_toffoli": null,
+  "lower_bound": 0,
+  "checked": false,
+  "counts": null,
+  "seconds": 180.057,
+  "stopped": "timeout",
+  "calls": [
+   {
+    "cutoff": 7,
+    "status": "timeout",
+    "seconds": 180.057,
+    "stdout": ""
+   }
+  ],
+  "gates": null
+ }
+]

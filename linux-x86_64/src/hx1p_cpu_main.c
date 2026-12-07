@@ -2,8 +2,8 @@
 
 int main(int argc, char **argv)
 {
-    if (argc != 2) {
-        fputs("usage: hx1p_cpu <instance.wcnf>\n", stderr);
+    if (argc != 2 && argc != 3) {
+        fputs("usage: hx1p_cpu <instance.wcnf> [strict_cutoff]\n", stderr);
         return 2;
     }
     hx1p_arena_t arena;
@@ -20,8 +20,25 @@ int main(int argc, char **argv)
     }
     int8_t *model = hx1p_arena_alloc(&arena, (size_t)formula.variables + 1, 1, 1);
     hx1p_search_result_t result = {0};
+    hx1p_u128_t cutoff = {0};
+    bool restricted = false;
+    if (argc == 3) {
+        if (!hx1p_cost_parse(argv[2], &cutoff)) {
+            hx1p_arena_destroy(&arena);
+            fputs("s UNKNOWN\n", stdout);
+            return 2;
+        }
+        restricted = true;
+    }
     if (model != NULL) {
-        result = hx1p_cpu_solve(&formula, &arena, model);
+        if (restricted) {
+            /* Cost must be strictly below the cutoff. UNSAT means nothing is cheaper;
+               it is not an original-formula proof. */
+            hx1p_search_hooks_t hooks = {.strict_cutoff = &cutoff};
+            result = hx1p_cpu_solve_hooked(&formula, &arena, model, &hooks);
+        } else {
+            result = hx1p_cpu_solve(&formula, &arena, model);
+        }
     }
     if (!hx1p_arena_ok(&arena)) {
         hx1p_arena_destroy(&arena);
