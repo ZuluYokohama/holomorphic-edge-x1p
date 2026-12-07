@@ -364,6 +364,12 @@ static bool seed_hard(solver_t *s)
     return true;
 }
 
+/* strict_cutoff asks for a model strictly cheaper than the cutoff. */
+static bool below_cutoff(const hx1p_u128_t *cutoff, hx1p_u128_t cost)
+{
+    return cutoff == NULL || hx1p_cost_cmp(cost, *cutoff) < 0;
+}
+
 static void ingest_incumbent(solver_t *s, int8_t *assignment, const hx1p_search_hooks_t *hooks)
 {
     hx1p_u128_t hint_cost;
@@ -372,6 +378,11 @@ static void ingest_incumbent(solver_t *s, int8_t *assignment, const hx1p_search_
     }
     hx1p_u128_t actual;
     if (!hx1p_exact_witness(s->formula, s->hint, &actual) || hx1p_cost_cmp(actual, hint_cost) != 0) {
+        return;
+    }
+    /* An offer that does not beat the cutoff must not become the incumbent.
+       Otherwise a root bound of `cutoff` promotes that worse cost to OPTIMUM. */
+    if (!below_cutoff(hooks->strict_cutoff, actual)) {
         return;
     }
     memcpy(s->phases, s->hint, (size_t)s->formula->variables + 1);
@@ -438,7 +449,8 @@ hx1p_search_result_t hx1p_cpu_solve_hooked(const hx1p_wcnf_t *formula, hx1p_aren
                     hooks->candidate(hooks->context, assignment, bound);
                 }
             }
-            if (s.result.status == HX1P_FEASIBLE && s.result.cost.lo == 0 && s.result.cost.hi == 0) {
+            if (s.result.status == HX1P_FEASIBLE && s.result.cost.lo == 0 && s.result.cost.hi == 0 &&
+                below_cutoff(cutoff, s.result.cost)) {
                 s.result.status = HX1P_OPTIMUM;
                 return s.result;
             }
@@ -455,7 +467,10 @@ hx1p_search_result_t hx1p_cpu_solve_hooked(const hx1p_wcnf_t *formula, hx1p_aren
         if (literals != NULL) {
             ++s.result.conflicts;
             if (s.depth == 0) {
-                s.result.status = s.result.status == HX1P_FEASIBLE ? HX1P_OPTIMUM : HX1P_UNSAT;
+                /* Feasible cost that is not strictly under the cutoff does not answer the
+                   restricted query. That UNSAT result is not an original-formula proof. */
+                bool proven = s.result.status == HX1P_FEASIBLE && below_cutoff(cutoff, s.result.cost);
+                s.result.status = proven ? HX1P_OPTIMUM : HX1P_UNSAT;
                 return s.result;
             }
             uint32_t jump;
